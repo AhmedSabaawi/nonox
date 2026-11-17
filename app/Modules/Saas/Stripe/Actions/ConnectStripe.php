@@ -41,8 +41,8 @@ use SensitiveParameter;
  *   its customer links, and reads the account in full again.
  * - On the hosted service only terms and DPA 1.9 cover Stripe. A company
  *   still on an earlier version, before 1.9 applies to everyone, accepts 1.9
- *   here ($acceptAgreement); that moves the company to 1.9 in the same
- *   transaction (AgreementVersion).
+ *   here ($acceptAgreement); that records 1.9 as explicitly accepted in the
+ *   same transaction, on a locked and re-read company row (AgreementVersion).
  */
 class ConnectStripe
 {

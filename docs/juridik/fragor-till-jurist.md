@@ -167,10 +167,20 @@ Svaren förs in i respektive dokument eller ADR, och frågan stryks här. Öppna
 
 ### Planering och biträdesavtalet 1.9
 
-**35. Konsekvensbedömning för schemaläggning av personal.**
-*Bakgrund:* Biträdesavtalet 1.9 beskriver modulen Planering: pass, tillgänglighet, frånvaro som bara "Frånvarande", schemaförslag med mått på hur arbetet fördelas, avbockade uppgifter, schemat över flera företag och meddelanden med läskvitton ([ADR-037](../adr/ADR-037-nonox-planering.md), tillägget 2026-11-17). De registrerade är anställda i beroendeställning. Avtalet säger att den personuppgiftsansvarige bör bedöma om en konsekvensbedömning krävs (artikel 35) och att biträdet hjälper till (punkt 7), men inte att en sådan krävs.
-*Fråga:* Kräver schemaförslagen, avbockningarna eller läskvittona en konsekvensbedömning enligt artikel 35 (IMY:s förteckning: systematisk övervakning av anställda, utvärdering av personer i beroendeställning)? Ska avtalet säga det tydligare, och ska tjänsten visa en upplysning när modulen eller schemaförslagen slås på?
+**36. Konsekvensbedömning för schemaläggning av personal.**
+*Bakgrund:* Biträdesavtalet 1.9 beskriver modulen Planering: pass, tillgänglighet, frånvaro som bara "Frånvarande", schemaförslag med delpoäng per föreslagen person, avbockade uppgifter och schemat över flera företag ([ADR-037](../adr/ADR-037-nonox-planering.md), tillägget 2026-11-17). Meddelanden till personalen med läskvitton (paket P4) byggs fortfarande och läggs till i avtalet när de är klara. De registrerade är anställda i beroendeställning. Avtalet säger att den personuppgiftsansvarige bör bedöma om en konsekvensbedömning krävs (artikel 35) och att biträdet hjälper till (punkt 7), men inte att en sådan krävs.
+*Fråga:* Kräver schemaförslagen eller avbockningarna, och senare läskvittona, en konsekvensbedömning enligt artikel 35 (IMY:s förteckning: systematisk övervakning av anställda, utvärdering av personer i beroendeställning)? Ska avtalet säga det tydligare, och ska tjänsten visa en upplysning när modulen eller schemaförslagen slås på?
 *Varför det spelar roll:* Arbetsgivaren ansvarar för bedömningen; ett biträdesavtal som är för vagt kan göra att ingen gör den.
+
+**37. Planering under version 1.7 och 1.8.**
+*Bakgrund:* Modulen Planering används redan av kunder som har godkänt villkoren och biträdesavtalet 1.7 eller 1.8. De versionerna nämner inte modulen; ändamålet är "Att tillhandahålla tjänsten" med en uppräkning av moduler där Planering saknas. Version 1.9, som räknar upp Planering, gäller för befintliga kunder först från 3 februari 2027.
+*Fråga:* Räcker "Att tillhandahålla tjänsten", tillsammans med att kunden själv slår på modulen (avtalet punkt 2: "de val den personuppgiftsansvarige gör i tjänsten utgör instruktionerna"), som dokumenterad instruktion enligt artikel 28.3 a fram till dess? Eller behöver de kunder som använder Planering godkänna 1.9 tidigare, till exempel med en ruta när modulen slås på, som för Stripe?
+*Varför det spelar roll:* Biträdet får bara behandla personuppgifter enligt dokumenterade instruktioner, och uppräkningen i avtalet kan läsas som uttömmande.
+
+**38. Schemat över flera företag och ändamålsbegränsningen.**
+*Bakgrund:* Den som får se schemat i flera av sina företag kan se veckans pass i dem bredvid varandra (`/mina-foretag/schema`). NONOX varnar när samma person, igenkänd genom samma inloggning, har överlappande pass eller för kort dygnsvila mellan två av företagen. Passen samlades in av varje företag för dess egen planering (registerförteckningen, "Planering: schema över flera företag"; `app/Domain/Firm/ChainSchedule.php`).
+*Fråga:* Är det förenligt med ändamålet för insamlingen (artikel 6.4) att läsa en anställds pass i ett annat företag för kontrollen av arbetstidsreglerna? Vilken information enligt artikel 13 behöver anställda med en inloggning i flera företag få, och av vilket företag?
+*Varför det spelar roll:* Varje företag är personuppgiftsansvarigt för sina egna pass; kontrollen läser över gränsen mellan dem.
 
 ## Del B. Bokföring, moms, skatt och lön (TODO(legal-verify) i koden)
 

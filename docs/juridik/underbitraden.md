@@ -2,6 +2,8 @@
 
 Version {version} · {giltighet}
 
+{tidigare}
+
 <!-- Open source-mall: texten är skriven för den driftade tjänsten på nonox.app och är inte granskad av jurist. Den som använder texten i sin egen verksamhet, eller kör NONOX i egen drift med egna villkor, ska låta en jurist kontrollera den först. -->
 
 De här underbiträdena behandlar personuppgifter för {foretag} när vi driftar NONOX på {webbplats}. Vi meddelar ändringar minst 30 dagar i förväg.
@@ -30,7 +32,7 @@ De här underbiträdena behandlar personuppgifter för {foretag} när vi driftar
 
 **Kalenderlänk i CRM:** en kalenderlänk som en användare prenumererar på hämtas av den kalendertjänst användaren själv väljer. Den tjänsten är användarens eget val och inte vårt underbiträde.
 
-**Inte underbiträde: Stripe.** När ett företag kopplar sitt eget Stripe-konto i Återkommande intäkter hämtar NONOX företagets kunder och prenumerationer därifrån med företagets egen nyckel, som bara kan läsa. Stripe är företagets egen leverantör och inte vårt underbiträde, och NONOX lämnar inga uppgifter till Stripe.
+**Inte underbiträde: Stripe.** När ett företag kopplar sitt eget Stripe-konto i Återkommande intäkter hämtar NONOX företagets kunder och prenumerationer därifrån med företagets egen nyckel, som bara kan läsa. Stripe är företagets egen leverantör och inte vårt underbiträde, och NONOX lämnar inte ut uppgifter ur NONOX till Stripe.
 
 <!-- Förberett för Peppol e-faktura (ADR-050). Läggs in i tabellen "Bara om företaget själv slår på det" när avtalet med operatören är tecknat, samtidigt som versionen höjs (LegalPageController::VERSION) och kunderna får 30 dagars besked:
 | Qvalia Group AB (modulen Peppol e-faktura) | Peppol-operatör (accesspunkt): skickar företagets kundfakturor som e-faktura via Peppol, tar emot leverantörsfakturor till företaget och registrerar företaget som mottagare i Peppols adressbok efter sin egen kontroll av vem företaget är | Sverige (EU) |

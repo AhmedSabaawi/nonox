@@ -8,6 +8,7 @@ use App\Support\Landing\LandingPage;
 use App\Support\Status\SecurityPolicy;
 use App\Support\Status\SecurityTxt;
 use Carbon\CarbonImmutable;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -51,6 +52,24 @@ class LegalPageController
     /** Swedish month names, whatever the locale of the request. */
     private const array MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
 
+    /**
+     * Earlier versions kept readable while they still apply to someone
+     * (docs/juridik/arkiv/<version>/<file>.md): frozen copies of the text as
+     * published, with the operator's details of that time written in, so a
+     * later change of a placeholder never changes them. Newest first.
+     */
+    public const array ARCHIVE = [
+        '1.8' => ['terms', 'dpa', 'subprocessors'],
+        '1.7' => ['terms', 'dpa', 'subprocessors'],
+    ];
+
+    /** Document => the route of its earlier versions. */
+    private const array ARCHIVE_ROUTES = [
+        'terms' => 'legal.termsVersion',
+        'dpa' => 'legal.dpaVersion',
+        'subprocessors' => 'legal.subprocessorsVersion',
+    ];
+
     /** Route name => file in docs/juridik and page title. */
     public const array DOCUMENTS = [
         'privacy' => ['file' => 'integritetspolicy', 'title' => 'Integritetspolicy'],
@@ -76,6 +95,49 @@ class LegalPageController
         ]);
     }
 
+    /** An earlier version of the terms, the DPA or the sub-processor list (route version "1-8"). */
+    public function archived(Request $request): View
+    {
+        // Read by name: Laravel passes route parameters and defaults by position.
+        $document = (string) $request->route('document');
+        $version = str_replace('-', '.', (string) $request->route('version'));
+        abort_unless(in_array($document, self::ARCHIVE[$version] ?? [], true), 404);
+
+        $meta = self::DOCUMENTS[$document];
+
+        return view('start.legal', [
+            ...LandingPage::data(),
+            'html' => self::archivedHtml($document, $version),
+            'pageTitle' => "{$meta['title']}, version {$version} – NONOX",
+            'pageDescription' => "{$meta['title']} för tjänsten NONOX, tidigare version {$version}.",
+        ]);
+    }
+
+    /** The frozen text: no placeholders are filled in, so nothing about it changes later. */
+    public static function archivedHtml(string $document, string $version): string
+    {
+        $markdown = (string) file_get_contents(base_path("docs/juridik/arkiv/{$version}/".self::DOCUMENTS[$document]['file'].'.md'));
+
+        return Str::markdown($markdown, ['html_input' => 'escape', 'allow_unsafe_links' => false]);
+    }
+
+    /** The "Tidigare versioner" line under the heading; empty for a document without earlier versions. */
+    public static function earlierVersions(string $document): string
+    {
+        if (! isset(self::ARCHIVE_ROUTES[$document])) {
+            return '';
+        }
+
+        $links = [];
+
+        // Every archived version holds all three documents that have an archive route.
+        foreach (array_keys(self::ARCHIVE) as $version) {
+            $links[] = "[{$version}](".route(self::ARCHIVE_ROUTES[$document], ['version' => str_replace('.', '-', (string) $version)]).')';
+        }
+
+        return 'Tidigare versioner: '.implode(', ', $links).'.';
+    }
+
     public static function html(string $document): string
     {
         $markdown = (string) file_get_contents(base_path('docs/juridik/'.self::DOCUMENTS[$document]['file'].'.md'));
@@ -93,6 +155,11 @@ class LegalPageController
     {
         if ($document === 'privacy') {
             return 'gäller från '.self::longDate(self::PRIVACY_EFFECTIVE);
+        }
+
+        // Information pages that no one accepts: they apply from the day they are published.
+        if (! in_array($document, ['terms', 'dpa'], true)) {
+            return 'gäller från '.self::longDate(self::EFFECTIVE_NEW);
         }
 
         return 'gäller för nya kunder från '.self::longDate(self::EFFECTIVE_NEW).' och för befintliga kunder från '.self::longDate(self::EFFECTIVE);
@@ -131,6 +198,7 @@ class LegalPageController
             '{version}' => $document === 'privacy' ? self::PRIVACY_VERSION : self::VERSION,
             '{datum}' => $document === 'privacy' ? self::PRIVACY_EFFECTIVE : self::EFFECTIVE,
             '{giltighet}' => self::validity($document),
+            '{tidigare}' => self::earlierVersions($document),
             '{session}' => (string) config('session.lifetime'),
             '{pub}' => route('legal.dpa'),
             '{integritet}' => route('legal.privacy'),

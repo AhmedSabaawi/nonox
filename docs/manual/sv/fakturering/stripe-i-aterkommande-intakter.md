@@ -41,7 +41,7 @@ Stripe beskriver begränsade nycklar på sin egen sida om restricted API keys (d
 3. Klistra in nyckeln i **Begränsad nyckel** och tryck på **Koppla Stripe**.
 
 > [!NOTE]
-> Det är version 1.9 av villkoren och personuppgiftsbiträdesavtalet som beskriver hur NONOX läser ditt Stripe-konto. Den gäller för nya kunder från 5 december 2026 och för alla från 3 februari 2027. Har ditt företag en tidigare version visas rutan **Jag godkänner villkoren och personuppgiftsbiträdesavtalet version 1.9 för företaget** under nyckeln. Bocka i den för att koppla Stripe; då gäller version 1.9 för hela företaget från i dag. Länkarna i rutan öppnar villkoren och avtalet.
+> Det är version 1.9 av villkoren och personuppgiftsbiträdesavtalet som beskriver hur NONOX läser ditt Stripe-konto. Den gäller för nya kunder från 5 december 2026 och för alla från 3 februari 2027. Har ditt företag en tidigare version visas rutan **Jag godkänner villkoren och personuppgiftsbiträdesavtalet version 1.9 för företaget och intygar att jag får företräda företaget** under nyckeln. Bocka i den för att koppla Stripe; då gäller version 1.9 för hela företaget från i dag. Länkarna i rutan öppnar villkoren och avtalet.
 
 ![Rutan för att godkänna villkoren och personuppgiftsbiträdesavtalet version 1.9 under nyckeln.](/bilder/manual/fakturering/stripe-i-aterkommande-intakter-villkor.webp)
 

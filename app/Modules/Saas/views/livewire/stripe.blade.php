@@ -111,9 +111,9 @@
                             <div data-testid="stripe-agreement">
                                 <label class="flex items-start gap-3">
                                     <x-checkbox wire:model="acceptAgreement" class="mt-0.5" />
-                                    <span class="text-sm text-gray-700">{!! __('Jag godkänner :terms och :dpa version :version för företaget. De gäller då för företaget från i dag, i stället för från :date.', [
-                                        'terms' => '<a href="'.e(route('legal.terms')).'" target="_blank" class="font-medium text-accent-600 underline">'.e(__('villkoren')).'</a>',
-                                        'dpa' => '<a href="'.e(route('legal.dpa')).'" target="_blank" class="font-medium text-accent-600 underline">'.e(__('personuppgiftsbiträdesavtalet')).'</a>',
+                                    <span class="text-sm text-gray-700">{!! __('Jag godkänner :terms och :dpa version :version för företaget och intygar att jag får företräda företaget. De gäller då för företaget från i dag, i stället för från :date.', [
+                                        'terms' => '<a href="'.e(route('legal.terms')).'" target="_blank" rel="noopener" class="font-medium text-accent-600 underline">'.e(__('villkoren')).'</a>',
+                                        'dpa' => '<a href="'.e(route('legal.dpa')).'" target="_blank" rel="noopener" class="font-medium text-accent-600 underline">'.e(__('personuppgiftsbiträdesavtalet')).'</a>',
                                         'version' => e(LegalPageController::VERSION),
                                         'date' => e(LegalPageController::longDate(LegalPageController::EFFECTIVE)),
                                     ]) !!}</span>

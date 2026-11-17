@@ -152,3 +152,14 @@ it('moves only the company that accepted, never another company', function () {
     expect($first->fresh()->agreement_version)->toBe('1.9')
         ->and($second->fresh()->agreement_version)->toBe('1.8');
 });
+
+it('records an acceptance once, on the locked row, without changing the caller\'s model', function () {
+    $stale = $this->company;
+
+    AgreementVersion::accept($stale, $this->owner, 'stripe');
+    AgreementVersion::accept($stale, $this->owner, 'stripe');
+
+    expect($stale->agreement_version)->toBe('1.8')
+        ->and($stale->fresh()->agreement_version)->toBe('1.9')
+        ->and(AuditLog::query()->where('action', 'company.agreement_accepted')->count())->toBe(1);
+});

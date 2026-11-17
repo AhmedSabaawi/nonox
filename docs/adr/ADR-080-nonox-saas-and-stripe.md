@@ -836,8 +836,12 @@ transactions, payouts, fee accounts, series S, drafts and bank reconciliation
   sub-processor page say Stripe is the company's own supplier. 1.9 applies to new customers from
   2026-12-05 and to existing customers from 2027-02-03; an existing company that connects Stripe
   before then accepts 1.9 with a checkbox in the connect form (`AgreementVersion`,
-  `company.agreement_accepted` with `via = stripe`). The balancing test is in
-  `registerforteckning.md` (review C7).
+  `company.agreement_accepted` with `via = stripe`; the company row is locked and re-read, and
+  a company already on 1.9 is left as it is). `teams.agreement_version` means the version a
+  person explicitly accepted (at creation or in such an opt-in), not the version that applies
+  today: a notice moves existing customers on its date without writing the column. Earlier
+  versions stay readable as frozen copies in `docs/juridik/arkiv/` (/villkor/version/1-8 etc.).
+  The balancing test is in `registerforteckning.md` (review C7).
 - Owner: whether the NONOX Connect switch is the company's (built) or the operator's (HQ).
 
 ### Review fixes 2026-11-15 (security and legal review of step 2)

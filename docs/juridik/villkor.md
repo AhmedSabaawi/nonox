@@ -2,6 +2,8 @@
 
 Version {version} · {giltighet}
 
+{tidigare}
+
 <!-- Open source-mall: texten är skriven för den driftade tjänsten på nonox.app och är inte granskad av jurist. Den som använder texten i sin egen verksamhet, eller kör NONOX i egen drift med egna villkor, ska låta en jurist kontrollera den först. -->
 
 Villkoren gäller när ett företag (**Kunden**) använder tjänsten NONOX som {foretag} ({orgnr}) driftar på {webbplats}. Den som godkänner villkoren intygar att hen får företräda Kunden. Tjänsten är till för företag, föreningar och andra som använder den i sin verksamhet, inte för konsumenter.

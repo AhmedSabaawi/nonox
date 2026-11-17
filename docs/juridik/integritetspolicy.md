@@ -63,7 +63,7 @@ Uppgifterna i företagsregistret visas för alla användare av CRM i tjänsten. 
 
 När funktionen slås på (den är inte tillgänglig ännu) kan en användare, om företaget tillåter det i CRM, koppla sin egen Google- eller Microsoft-kalender. Då skrivs användarens planerade samtal, möten och uppgifter dit, som standard bara med typ och företag. Google och Microsoft är då företagets eller användarens egen leverantör och kan lagra uppgifterna utanför EU/EES; kopplingens åtkomst sparas krypterad och tas bort när kopplingen tas bort. En kalenderlänk som en användare prenumererar på hämtas av den kalendertjänst användaren väljer.
 
-Om ett företag kopplar sitt eget Stripe-konto hämtar NONOX företagets kunder och prenumerationer därifrån med en nyckel som bara kan läsa. Stripe är företagets egen leverantör, och NONOX lämnar inga uppgifter till Stripe.
+Om ett företag kopplar sitt eget Stripe-konto hämtar NONOX företagets kunder och prenumerationer därifrån med en nyckel som bara kan läsa. Stripe är företagets egen leverantör, och NONOX lämnar inte ut uppgifter ur NONOX till Stripe.
 
 Om ett företag själv slår på AI-modulen skickas de underlag företaget väljer, till exempel kvitton och leverantörsfakturor, till den AI-leverantör företaget har valt och med företagets egen nyckel. Leverantören kan finnas utanför EU/EES; företaget ansvarar för att det har stöd för överföringen.
 
