@@ -14731,5 +14731,8 @@
     "inaktivt": "inactive",
     "Kostnadsställe :name": "Cost centre :name",
     "Avdelningens eller anställningens": "The area's or the employment's",
-    "Lönen för passet bokförs här.": "The pay for the shift is booked here."
+    "Lönen för passet bokförs här.": "The pay for the shift is booked here.",
+    "Godkänn villkoren och personuppgiftsbiträdesavtalet version :version för att koppla Stripe.": "Accept the terms and the data processing agreement version :version to connect Stripe.",
+    "Jag godkänner :terms och :dpa version :version för företaget. De gäller då för företaget från i dag, i stället för från :date.": "I accept :terms and :dpa version :version for the company. They then apply to the company from today, instead of from :date.",
+    "Det är version :version som beskriver hur NONOX läser ditt Stripe-konto.": "Version :version is the one that describes how NONOX reads your Stripe account."
 }

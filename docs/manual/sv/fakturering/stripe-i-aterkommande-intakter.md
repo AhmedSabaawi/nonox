@@ -40,6 +40,11 @@ Stripe beskriver begränsade nycklar på sin egen sida om restricted API keys (d
 2. Tryck på **Slå på Stripe i NONOX Connect**, läs priset och tryck på **Ja, slå på**.
 3. Klistra in nyckeln i **Begränsad nyckel** och tryck på **Koppla Stripe**.
 
+> [!NOTE]
+> Det är version 1.9 av villkoren och personuppgiftsbiträdesavtalet som beskriver hur NONOX läser ditt Stripe-konto. Den gäller för nya kunder från 5 december 2026 och för alla från 3 februari 2027. Har ditt företag en tidigare version visas rutan **Jag godkänner villkoren och personuppgiftsbiträdesavtalet version 1.9 för företaget** under nyckeln. Bocka i den för att koppla Stripe; då gäller version 1.9 för hela företaget från i dag. Länkarna i rutan öppnar villkoren och avtalet.
+
+![Rutan för att godkänna villkoren och personuppgiftsbiträdesavtalet version 1.9 under nyckeln.](/bilder/manual/fakturering/stripe-i-aterkommande-intakter-villkor.webp)
+
 NONOX provar att läsa varje del som behövs. Saknas en behörighet säger NONOX vilken, och ingenting sparas. Nyckeln sparas krypterad och visas aldrig igen; på sidan står bara de fyra sista tecknen. Ett Stripe-konto kan vara kopplat till ett företag i taget.
 
 Sedan läser NONOX in kunder, produkter, priser, kuponger och prenumerationer. Det kan ta några minuter. Efter det läses ändringar in varje timme. Under **Inläsningar** ser du varje inläsning, hur många anrop den gjorde och hur många nya versioner av prenumerationer den gav. Stannar en inläsning för att Stripe inte svarar fortsätter nästa inläsning där den slutade.

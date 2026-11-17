@@ -32,6 +32,14 @@
   ],
   "poster": [
     {
+      "id": "2026-11-17-villkor-1-9",
+      "datum": "2026-11-17T22:50:00+01:00",
+      "rubrik": "Villkor och biträdesavtal version 1.9",
+      "beskrivning": "Version 1.9 av villkoren och personuppgiftsbiträdesavtalet tar med Stripe i NONOX Connect, Återkommande intäkter och Planering, och integritetspolicyn säger att Stripe är företagets egen leverantör. Den gäller för nya kunder från 5 december 2026 och för befintliga kunder från 3 februari 2027. Ett befintligt företag som kopplar Stripe före dess godkänner version 1.9 med en ruta i kopplingen.",
+      "typ": "Förbättrat",
+      "omrade": "Connect/API"
+    },
+    {
       "id": "2026-11-17-planering-schemaforslag",
       "datum": "2026-11-17T18:30:00+01:00",
       "rubrik": "Schemaförslag fyller de öppna passen",

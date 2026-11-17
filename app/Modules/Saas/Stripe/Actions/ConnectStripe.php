@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Saas\Stripe\Actions;
 
+use App\Http\Controllers\LegalPageController;
 use App\Models\Company;
 use App\Models\User;
 use App\Modules\Saas\Stripe\Jobs\SyncStripe;
@@ -11,6 +12,7 @@ use App\Modules\Saas\Stripe\Models\StripeConnection;
 use App\Modules\Saas\Stripe\Support\StripeClient;
 use App\Modules\Saas\Stripe\Support\StripeFailure;
 use App\Support\Audit\Audit;
+use App\Support\Legal\AgreementVersion;
 use App\Support\Tenancy\CompanyScope;
 use App\Support\Tenancy\CurrentCompany;
 use Illuminate\Database\QueryException;
@@ -37,6 +39,10 @@ use SensitiveParameter;
  * - A Stripe account is connected to one company at a time; reconnecting the
  *   same account in the same company takes up the earlier connection, with
  *   its customer links, and reads the account in full again.
+ * - On the hosted service only terms and DPA 1.9 cover Stripe. A company
+ *   still on an earlier version, before 1.9 applies to everyone, accepts 1.9
+ *   here ($acceptAgreement); that moves the company to 1.9 in the same
+ *   transaction (AgreementVersion).
  */
 class ConnectStripe
 {
@@ -56,18 +62,28 @@ class ConnectStripe
         '/v1/events' => 'Events',
     ];
 
-    public function __invoke(User $user, Company $company, #[SensitiveParameter] string $key): StripeConnection
+    public function __invoke(User $user, Company $company, #[SensitiveParameter] string $key, bool $acceptAgreement = false): StripeConnection
     {
         StripePermissions::authorizeConnect($user, $company);
+        $optIn = AgreementVersion::requiresOptIn($company);
+
+        if ($optIn && ! $acceptAgreement) {
+            throw ValidationException::withMessages(['acceptAgreement' => __('Godkänn villkoren och personuppgiftsbiträdesavtalet version :version för att koppla Stripe.', ['version' => LegalPageController::VERSION])]);
+        }
+
         $key = trim($key);
         $live = self::checkFormat($key);
 
         // Every request first, outside any transaction (step-1 follow-up).
         $account = $this->verify($key);
 
-        return CurrentCompany::run($company, function () use ($user, $company, $key, $live, $account): StripeConnection {
+        return CurrentCompany::run($company, function () use ($user, $company, $key, $live, $account, $optIn): StripeConnection {
             try {
-                return DB::transaction(function () use ($user, $company, $key, $live, $account): StripeConnection {
+                return DB::transaction(function () use ($user, $company, $key, $live, $account, $optIn): StripeConnection {
+                    if ($optIn) {
+                        AgreementVersion::accept($company, $user, 'stripe');
+                    }
+
                     $active = StripeConnection::query()->where('status', StripeConnection::ACTIVE)->lockForUpdate()->first();
 
                     if ($active !== null) {

@@ -17,6 +17,7 @@ use App\Modules\Saas\Stripe\Models\StripeConnection;
 use App\Modules\Saas\Stripe\Models\StripeCustomerLink;
 use App\Modules\Saas\Stripe\Models\StripeSyncRun;
 use App\Support\Connect\ConnectAddons;
+use App\Support\Legal\AgreementVersion;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -44,6 +45,9 @@ class StripePage extends Component
     public string $key = '';
 
     public string $webhookSecret = '';
+
+    /** Terms and DPA 1.9 accepted in the connect form, when the company is still on an earlier version. */
+    public bool $acceptAgreement = false;
 
     /** @var array<int|string, string> link id => the customer number typed for it */
     public array $numbers = [];
@@ -102,7 +106,8 @@ class StripePage extends Component
 
         $this->attempt(function () use ($connect, $key): string {
             $rotated = StripeConnection::query()->where('status', StripeConnection::ACTIVE)->exists();
-            $connect($this->user(), $this->company(), $key);
+            $connect($this->user(), $this->company(), $key, $this->acceptAgreement);
+            $this->acceptAgreement = false;
 
             return $rotated
                 ? __('Nyckeln är bytt. Den gamla nyckeln kan du nu låta gå ut i Stripe.')
@@ -256,6 +261,7 @@ class StripePage extends Component
             ...$lists,
             'counts' => $counts,
             'canConnect' => $canConnect,
+            'agreementOptIn' => $canConnect && AgreementVersion::requiresOptIn($company),
             'canManage' => $this->canManage(),
             'canSettings' => $this->user()->hasTeamPermission($company, 'settings:manage'),
             // Only for those who set the webhook up (review P3-10).

@@ -1,6 +1,8 @@
 # Integritetspolicy
 
-Version {version} · gäller från {datum}
+Version {version} · {giltighet}
+
+<!-- Open source-mall: texten är skriven för den driftade tjänsten på nonox.app och är inte granskad av jurist. Den som använder texten i sin egen verksamhet, eller kör NONOX i egen drift med egna villkor, ska låta en jurist kontrollera den först. -->
 
 Den här policyn beskriver hur {foretag} ({orgnr}) behandlar personuppgifter i tjänsten NONOX på {webbplats}. Den gäller inte installationer som andra kör själva: där är den som driftar installationen ansvarig, och vi får inga uppgifter därifrån, se [NONOX i egen drift]({egendrift}). NONOX är ett bokförings-, fakturerings- och lönesystem för svenska företag.
 
@@ -60,6 +62,8 @@ Uppgifterna från Skatteverket tas bara emot på servrarna i Sverige. NONOX:s be
 Uppgifterna i företagsregistret visas för alla användare av CRM i tjänsten. Uppgifterna om ett enskilt företag (namn, adress, företagsform, bransch, status, registreringsdatum och storleksklass för anställda och omsättning) visas också för den användare som skriver företagets organisationsnummer i ett formulär. När en användare lägger till ett företag därifrån i sitt CRM, eller sparar uppgifterna i ett formulär, ansvarar användarens företag sedan självt för de uppgifterna.
 
 När funktionen slås på (den är inte tillgänglig ännu) kan en användare, om företaget tillåter det i CRM, koppla sin egen Google- eller Microsoft-kalender. Då skrivs användarens planerade samtal, möten och uppgifter dit, som standard bara med typ och företag. Google och Microsoft är då företagets eller användarens egen leverantör och kan lagra uppgifterna utanför EU/EES; kopplingens åtkomst sparas krypterad och tas bort när kopplingen tas bort. En kalenderlänk som en användare prenumererar på hämtas av den kalendertjänst användaren väljer.
+
+Om ett företag kopplar sitt eget Stripe-konto hämtar NONOX företagets kunder och prenumerationer därifrån med en nyckel som bara kan läsa. Stripe är företagets egen leverantör, och NONOX lämnar inga uppgifter till Stripe.
 
 Om ett företag själv slår på AI-modulen skickas de underlag företaget väljer, till exempel kvitton och leverantörsfakturor, till den AI-leverantör företaget har valt och med företagets egen nyckel. Leverantören kan finnas utanför EU/EES; företaget ansvarar för att det har stöd för överföringen.
 

@@ -1,6 +1,6 @@
 # Frågor till jurist
 
-Senast uppdaterad 2026-11-01. Det här är alla öppna juridiska frågor om NONOX, samlade på ett ställe. Del A gäller dataskydd, AI, säkerhet och avtal och är numrerad i prioritetsordning. Del B samlar de frågor om bokföring, moms, skatt och lön som står som `TODO(legal-verify)` i koden och dokumentationen, med filreferenser.
+Senast uppdaterad 2026-11-17. Det här är alla öppna juridiska frågor om NONOX, samlade på ett ställe. Del A gäller dataskydd, AI, säkerhet och avtal och är numrerad i prioritetsordning. Del B samlar de frågor om bokföring, moms, skatt och lön som står som `TODO(legal-verify)` i koden och dokumentationen, med filreferenser.
 
 Svaren förs in i respektive dokument eller ADR, och frågan stryks här. Öppna beslut följs också upp som ärenden på GitHub.
 
@@ -164,6 +164,13 @@ Svaren förs in i respektive dokument eller ADR, och frågan stryks här. Öppna
 
 **34. Villkor för vidareanvändning av Bolagsverkets data.**
 *Fråga:* Vilka villkor gäller för data från API för värdefulla datamängder (licens, krav på källangivelse, krav på att återge uppgifterna korrekt), och räcker det att källan visas vid varje svar i formuläret? Får uppgifterna sparas i kundens register utan tidsgräns när användaren sparar formuläret? Gäller något särskilt för uppgifter där SCB är dataproducent (postadress, juridisk form)?
+
+### Planering och biträdesavtalet 1.9
+
+**35. Konsekvensbedömning för schemaläggning av personal.**
+*Bakgrund:* Biträdesavtalet 1.9 beskriver modulen Planering: pass, tillgänglighet, frånvaro som bara "Frånvarande", schemaförslag med mått på hur arbetet fördelas, avbockade uppgifter, schemat över flera företag och meddelanden med läskvitton ([ADR-037](../adr/ADR-037-nonox-planering.md), tillägget 2026-11-17). De registrerade är anställda i beroendeställning. Avtalet säger att den personuppgiftsansvarige bör bedöma om en konsekvensbedömning krävs (artikel 35) och att biträdet hjälper till (punkt 7), men inte att en sådan krävs.
+*Fråga:* Kräver schemaförslagen, avbockningarna eller läskvittona en konsekvensbedömning enligt artikel 35 (IMY:s förteckning: systematisk övervakning av anställda, utvärdering av personer i beroendeställning)? Ska avtalet säga det tydligare, och ska tjänsten visa en upplysning när modulen eller schemaförslagen slås på?
+*Varför det spelar roll:* Arbetsgivaren ansvarar för bedömningen; ett biträdesavtal som är för vagt kan göra att ingen gör den.
 
 ## Del B. Bokföring, moms, skatt och lön (TODO(legal-verify) i koden)
 

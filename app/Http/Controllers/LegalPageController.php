@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Support\Landing\LandingPage;
 use App\Support\Status\SecurityPolicy;
 use App\Support\Status\SecurityTxt;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -19,21 +20,36 @@ use Illuminate\View\View;
  */
 class LegalPageController
 {
-    public const string VERSION = '1.8';
+    /**
+     * The terms and the data processing agreement (and the sub-processor
+     * list and the self-hosting page, which follow them). A company accepts
+     * VERSION when it is created (companies.agreement_version,
+     * CreateCompany), so new customers are on it from EFFECTIVE_NEW, the day
+     * it is published. Existing customers get the notice the same day and are
+     * on it from EFFECTIVE, 60 days later (villkor §12); until then their
+     * earlier version applies, unless they accept VERSION early where a
+     * feature asks for it (AgreementVersion, Stripe in NONOX Connect).
+     * Owner decision 2026-11-17: 1.9 for new customers from 2026-12-05 and
+     * for existing customers from 2027-02-03 (after 1.8 from 2027-01-18).
+     */
+    public const string VERSION = '1.9';
 
-    public const string EFFECTIVE = '2027-01-18';
+    public const string EFFECTIVE = '2027-02-03';
+
+    public const string EFFECTIVE_NEW = '2026-12-05';
 
     /**
-     * The privacy policy has a version of its own: it can be published on a
-     * day of its own (2026-11-16 decision) while the terms and the data
-     * processing agreement, which a company accepts when it is created
-     * (companies.agreement_version, CreateCompany), stay on VERSION. The
-     * label cannot be mistaken for a terms version: it is the policy text of
-     * 1.8 with one change, so 1.8.1.
+     * The privacy policy has a version of its own: it is information, not an
+     * agreement, has no notice period (it says the latest version is always
+     * on the website) and applies from the day it is published. 1.9 adds
+     * Stripe in NONOX Connect, published with terms 1.9.
      */
-    public const string PRIVACY_VERSION = '1.8.1';
+    public const string PRIVACY_VERSION = '1.9';
 
-    public const string PRIVACY_EFFECTIVE = '2026-11-17';
+    public const string PRIVACY_EFFECTIVE = '2026-12-05';
+
+    /** Swedish month names, whatever the locale of the request. */
+    private const array MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
 
     /** Route name => file in docs/juridik and page title. */
     public const array DOCUMENTS = [
@@ -69,6 +85,27 @@ class LegalPageController
         return Str::markdown(strtr($markdown, self::placeholders($document)), ['html_input' => 'escape', 'allow_unsafe_links' => false]);
     }
 
+    /**
+     * The line under a document's heading: from which day it applies, and
+     * for the terms set separately for new and for existing customers.
+     */
+    public static function validity(string $document): string
+    {
+        if ($document === 'privacy') {
+            return 'gäller från '.self::longDate(self::PRIVACY_EFFECTIVE);
+        }
+
+        return 'gäller för nya kunder från '.self::longDate(self::EFFECTIVE_NEW).' och för befintliga kunder från '.self::longDate(self::EFFECTIVE);
+    }
+
+    /** 2026-12-05 => "5 december 2026". */
+    public static function longDate(string $date): string
+    {
+        $day = CarbonImmutable::parse($date);
+
+        return $day->day.' '.self::MONTHS[$day->month - 1].' '.$day->year;
+    }
+
     /** The contact shown in the security policy: the one in security.txt, without mailto:. */
     private static function securityContact(): string
     {
@@ -93,6 +130,7 @@ class LegalPageController
             '{webbplats}' => url('/'),
             '{version}' => $document === 'privacy' ? self::PRIVACY_VERSION : self::VERSION,
             '{datum}' => $document === 'privacy' ? self::PRIVACY_EFFECTIVE : self::EFFECTIVE,
+            '{giltighet}' => self::validity($document),
             '{session}' => (string) config('session.lifetime'),
             '{pub}' => route('legal.dpa'),
             '{integritet}' => route('legal.privacy'),
