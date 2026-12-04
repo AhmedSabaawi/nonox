@@ -1,6 +1,30 @@
 {
   "punkter": [
     {
+      "id": "signering-forsegling",
+      "rubrik": "Försegling och kontroll av signerade dokument på nonox.app",
+      "beskrivning": "Försegling av den färdiga PDF:en, långtidsvalidering, den publika kontrollsidan och underskrift hos en extern tjänst är byggda och används vid egen drift. På nonox.app är de avstängda: de slås på när juristen har besvarat frågan om betrodda tjänster enligt eIDAS.",
+      "status": "Pågår",
+      "omrade": "Avtal",
+      "uppdaterad": "2026-12-04"
+    },
+    {
+      "id": "signering-bankid",
+      "rubrik": "Signering med BankID",
+      "beskrivning": "Ramen för externa underskriftstjänster finns, men en BankID-koppling är inte byggd. BankID byggs inte nu, och beslutet tas upp igen senare.",
+      "status": "Planerat",
+      "omrade": "Avtal",
+      "uppdaterad": "2026-12-04"
+    },
+    {
+      "id": "ne-bilaga",
+      "rubrik": "NE-bilaga för enskild firma",
+      "beskrivning": "NE-bilagan som SRU-fil är byggd men spärrad: den släpps när en person har kontrollerat årets satser.",
+      "status": "Pågår",
+      "omrade": "Bokslut",
+      "uppdaterad": "2026-12-04"
+    },
+    {
       "id": "crm-kalender",
       "rubrik": "CRM steg 6: synk åt båda hållen med Google Kalender och Outlook",
       "beskrivning": "Kalenderlänken, kalenderfilerna och mötesinbjudningarna finns. Synken åt båda hållen med Google Kalender och Outlook är byggd och slås på när tjänsten är registrerad och granskad hos Google och Microsoft. Synk av e-post kommer efter det.",
@@ -19,10 +43,10 @@
     {
       "id": "lansering-1-0",
       "rubrik": "Lansering av version 1.0 den 1 februari 2027",
-      "beskrivning": "NONOX är i öppen beta. Nya företag ställer sig i kö och släpps in i den takt vi hinner hjälpa dem. Den 1 februari 2027 lanseras version 1.0 skarpt, och det som lagts in under betan ligger kvar.",
+      "beskrivning": "NONOX är i öppen beta. Nya företag ställer sig i kö och släpps in i den takt vi hinner hjälpa dem. Den 1 februari 2027 lanseras version 1.0 skarpt, och det som lagts in under betan ligger kvar. Det som återstår före dess står på den här sidan, och det som är klart flyttas till ändringsloggen.",
       "status": "Pågår",
       "omrade": "Övrigt",
-      "uppdaterad": "2026-11-02"
+      "uppdaterad": "2026-12-04"
     },
     {
       "id": "juristgranskning",
@@ -94,11 +118,11 @@
     },
     {
       "id": "koncernredovisning",
-      "rubrik": "Koncernredovisning",
-      "beskrivning": "Koncernöversikten ger resultat och balans för dina företag bredvid varandra, som ett internt underlag med förslag på elimineringar. En koncernredovisning enligt årsredovisningslagen, med konsolidering, finns inte.",
-      "status": "Önskemål",
+      "rubrik": "Koncernredovisning enligt årsredovisningslagen",
+      "beskrivning": "Koncernstruktur, koncernmarkeringar, elimineringar med en egen koncernjournal, koncernrapporter som CSV och PDF och koncernfakturor mellan bolagen finns som internt underlag. Nästa steg är en koncernredovisning enligt årsredovisningslagen: förvärvsanalys och goodwill, minoritetsintressen och koncernens årsredovisning. Det väntar på redovisningskonsultens svar på våra frågor om hur reglerna ska tillämpas.",
+      "status": "Planerat",
       "omrade": "Bokslut",
-      "uppdaterad": "2026-11-06",
+      "uppdaterad": "2026-12-04",
       "kommentar": "Vi har inte bestämt oss ännu."
     },
     {
@@ -169,22 +193,6 @@
       "kommentar": "Vi har inte bestämt oss ännu."
     },
     {
-      "id": "signering-toppklass",
-      "rubrik": "Signering med flera undertecknare, fält och förseglad PDF",
-      "beskrivning": "Vi bygger ut signeringen: flera undertecknare i ordning och kopiemottagare, fält i dokumentet, engångskod till undertecknaren, en förseglad PDF med tidsstämpel, en sida där vem som helst kan kontrollera ett dokument, mallar, påminnelser och signering av valfri PDF.",
-      "status": "Pågår",
-      "omrade": "CRM",
-      "uppdaterad": "2026-11-18"
-    },
-    {
-      "id": "erp",
-      "rubrik": "Koncern, budget, inköp och lager på djupet",
-      "beskrivning": "Vi bygger det som gör NONOX till ett affärssystem för mindre koncerner och tillverkande företag: koncernredovisning med eliminering, budget och prognos per konto, kostnadsställe och projekt, inköp med anmodan och attest, batch- och serienummer och flera lagerställen, materialbehovsplanering, projektredovisning, en rapportbyggare, egna attestflöden, dokumenthantering och behörigheter per enhet.",
-      "status": "Pågår",
-      "omrade": "Övrigt",
-      "uppdaterad": "2026-11-18"
-    },
-    {
       "id": "fraga-siffrorna",
       "rubrik": "Fråga siffrorna: varför ändrades resultatet?",
       "beskrivning": "Du frågar till exempel varför marginalen sjönk i oktober och får svaret i klartext: vilka konton, kunder och kostnadsställen som förklarar skillnaden mot jämförelseperioden, med länk ner till verifikationerna. Siffrorna räknas fram ur bokföringen. AI formulerar bara texten och hittar aldrig på ett belopp. Med AI avstängt visar NONOX samma uppdelning utan text.",
@@ -220,46 +228,37 @@
     {
       "id": "kundportal",
       "rubrik": "Kundportal",
-      "beskrivning": "Dina kunder loggar in med en kod i mejlet och ser sina fakturor, kontoutdrag och offerter, ser hur de betalar med rätt OCR-nummer, godkänner offerter och skickar frågor till dig. Byggd och väntar på juristgranskning innan den kan slås på.",
+      "beskrivning": "Dina kunder loggar in med en kod i mejlet och ser sina fakturor, kontoutdrag och offerter, ser hur de betalar med rätt OCR-nummer, godkänner offerter och skickar frågor till dig. Portalen är byggd men avstängd: den slås på när juristen har besvarat hur kontaktpersonernas uppgifter får behandlas.",
       "status": "Pågår",
       "omrade": "Fakturering",
-      "uppdaterad": "2026-11-09",
+      "uppdaterad": "2026-12-04",
       "kommentar": "Byggd. Slås på när en jurist har granskat hur kontaktpersonernas uppgifter får behandlas."
     },
     {
       "id": "flytt-fran-fler-program",
       "rubrik": "Flytt från fler bokföringsprogram",
-      "beskrivning": "Bokföringen går redan att flytta från alla program som kan ta fram en SIE-fil. Inläsning av kunder, leverantörer, artiklar, obetalda fakturor och underlag finns. Kvar är en flyttguide per program.",
+      "beskrivning": "Bokföringen går redan att flytta från alla program som kan ta fram en SIE-fil. Inläsning av kunder, leverantörer, artiklar, obetalda fakturor och underlag är i drift. Kvar är en flyttguide per program: guiderna är skrivna men publiceras när juristen har granskat dem.",
       "status": "Pågår",
       "omrade": "Bokföring",
-      "uppdaterad": "2026-11-09",
+      "uppdaterad": "2026-12-04",
       "kommentar": "Inläsningen är i drift. Flyttguiderna per program publiceras när en jurist har granskat dem."
-    },
-    {
-      "id": "prova-utan-att-registrera",
-      "rubrik": "Prova NONOX utan att registrera dig",
-      "beskrivning": "Ett påhittat demoföretag med ett års bokföring, fakturor och lön, som vem som helst kan öppna och klicka runt i.",
-      "status": "Pågår",
-      "omrade": "Webbplats",
-      "uppdaterad": "2026-11-09",
-      "kommentar": "Byggd med en egen demodatabas. Slås på när driften har satt upp den."
     },
     {
       "id": "statussida-och-sakerhet",
       "rubrik": "Statussida och säkerhetspolicy",
-      "beskrivning": "En sida som visar om tjänsten är i drift och vilka störningar som har varit, en publicerad säkerhetspolicy med en adress för att rapportera sårbarheter, och resultatet från ett oberoende penetrationstest.",
+      "beskrivning": "En sida som visar om tjänsten är i drift och vilka störningar som har varit, en publicerad säkerhetspolicy med en adress för att rapportera sårbarheter, och resultatet från ett oberoende penetrationstest. Statussidan och security.txt är i drift. Säkerhetspolicyn publiceras när juristen har läst den, och penetrationstestet är inte beställt ännu.",
       "status": "Pågår",
       "omrade": "Kvalitet",
-      "uppdaterad": "2026-11-09",
+      "uppdaterad": "2026-12-04",
       "kommentar": "Statussidan och security.txt är i drift. Säkerhetspolicyn publiceras när en jurist har läst den, och penetrationstestet är inte beställt ännu."
     },
     {
       "id": "egna-moduler",
       "rubrik": "Bygg egna moduler",
-      "beskrivning": "En beskrivning och en exempelmodul som visar hur du bygger ett eget tillägg till NONOX, på samma sätt som de moduler som finns i dag.",
+      "beskrivning": "En beskrivning och en exempelmodul som visar hur du bygger ett eget tillägg till NONOX, på samma sätt som de moduler som finns i dag. Säkerheten kom först: modulregistret är härdat och separata databasanvändare är byggda. Omställningen av den driftade tjänsten till separata databasanvändare görs i ett underhållsfönster, och appar via NONOX API kommer därefter.",
       "status": "Pågår",
       "omrade": "Connect/API",
-      "uppdaterad": "2026-11-09",
+      "uppdaterad": "2026-12-04",
       "kommentar": "Säkerheten först: modulregistret är härdat och separata databasanvändare är byggda. Appar via NONOX API kommer därefter."
     },
     {
@@ -301,18 +300,18 @@
     {
       "id": "orderportal-for-kunder",
       "rubrik": "Kunder lägger order själva",
-      "beskrivning": "Företagskunder loggar in och beställer ur sitt sortiment med sina priser, eller skickar en specifikation som NONOX tolkar till ett orderutkast. Någon hos dig granskar och sparar ordern, och kunden får en bekräftelse med ett preliminärt leveransdatum räknat ur hur lång tid produkterna brukat ta.",
+      "beskrivning": "Företagskunder loggar in och beställer ur sitt sortiment med sina priser, eller skickar en specifikation som NONOX tolkar till ett orderutkast. Någon hos dig granskar och sparar ordern, och kunden får en bekräftelse med ett preliminärt leveransdatum räknat ur hur lång tid produkterna brukat ta. Prislistor, kundavtal, tillverkningsorder och efterkalkyl, som det bygger på, finns nu; portalen själv är inte påbörjad.",
       "status": "Planerat",
       "omrade": "Fakturering",
-      "uppdaterad": "2026-11-08"
+      "uppdaterad": "2026-12-04"
     },
     {
       "id": "nonox-saas",
       "rubrik": "NONOX SaaS: MRR, ARR och churn",
-      "beskrivning": "En modul för företag med återkommande intäkter, som SaaS, abonnemang och serviceavtal. Den visar månads- och årsintäkt från avtal och avtalsfakturering, hur intäkten ändras genom nya kunder, utökningar, minskningar och förlorade kunder, churn, kvarvarande intäkt och kohorter. Siffrorna räknas ur NONOX egna avtal och fakturor, och med Stripe kopplat via NONOX Connect även ur Stripes prenumerationer. Siffrorna ur NONOX egna avtal finns i modulen NONOX SaaS. Kopplingen till Stripe, med en begränsad nyckel som bara kan läsa, är byggd och slås på i nonox.app när personuppgiftsbiträdesavtalet har uppdaterats; bokföring av Stripes utbetalningar och avgifter och periodiseringen kommer därefter.",
+      "beskrivning": "En modul för företag med återkommande intäkter, som SaaS, abonnemang och serviceavtal. Siffrorna ur NONOX egna avtal och fakturor finns i modulen NONOX SaaS: månads- och årsintäkt, förändring genom nya kunder, utökningar, minskningar och förlorade kunder, churn, kvarvarande intäkt och kohorter. Kopplingen till Stripe, med en begränsad nyckel som bara kan läsa, är byggd men avstängd på nonox.app: den slås på när det uppdaterade personuppgiftsbiträdesavtalet gäller. Bokföring av Stripes utbetalningar och avgifter och periodiseringen kommer därefter.",
       "status": "Pågår",
       "omrade": "Fakturering",
-      "uppdaterad": "2026-11-16"
+      "uppdaterad": "2026-12-04"
     }
   ]
 }
