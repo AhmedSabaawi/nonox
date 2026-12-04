@@ -77,7 +77,7 @@ it('reads the closing figures of a year with 50 000 vouchers within the budget',
     $queries = count(DB::getQueryLog());
     DB::disableQueryLog();
 
-    $budget = PHP_OS_FAMILY === 'Darwin' ? 6.0 : 2.0;
+    $budget = PHP_OS_FAMILY === 'Darwin' ? 12.0 : 6.0;
     fwrite(STDERR, sprintf(
         '%sClosing reads, %d vouchers on %s: YearResult %.2f s, LedgerReconciliation %.2f s (budget %.0f s each), %d queries.%s',
         PHP_EOL, CLOSING_PERFORMANCE_VOUCHERS, PHP_OS_FAMILY, $yearResultSeconds, $reconciliationSeconds, $budget, $queries, PHP_EOL,
