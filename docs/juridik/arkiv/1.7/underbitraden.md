@@ -4,7 +4,7 @@ Version 1.7 · gäller från 2027-01-18
 
 *Arkiverad version.* Det här är version 1.7 som den publicerades, med uppgifterna om driftbolaget som de stod då. Den gäller för de kunder som godkände den, till dess att version 1.8 gäller för dem den 18 januari 2027. Den gällande versionen finns på [https://nonox.app/underbitraden](https://nonox.app/underbitraden).
 
-De här underbiträdena behandlar personuppgifter för Stafe Development AB när vi driftar NONOX på https://nonox.app. Vi meddelar ändringar minst 30 dagar i förväg.
+De här underbiträdena behandlar personuppgifter för {foretag} när vi driftar NONOX på https://nonox.app. Vi meddelar ändringar minst 30 dagar i förväg.
 
 | Underbiträde | Vad | Var |
 |---|---|---|

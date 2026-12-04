@@ -496,7 +496,7 @@ lawyer pass on GDPR and VAT), Lead merges. Step 3b waits for the L-answers it na
 - **O3** Usage-based (metered) revenue: outside MRR with its own line (proposed), or inside?
 - **O4** Pauses: MRR 0 with "Paus"/"Återupptagen" and re-classified as churn after 12 months
   (proposed), or another period, or churn at once?
-- **O5** A Stripe App listing for one-click key generation: wanted, and is AI Reports Sweden AB
+- **O5** A Stripe App listing for one-click key generation: wanted, and is the operating company
   the party that registers it with Stripe, as for the other external agreements?
 - **O6** Closing: automatically on the 10th of the following month (proposed), another day, or
   only by a person?

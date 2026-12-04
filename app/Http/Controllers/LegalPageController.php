@@ -55,8 +55,10 @@ class LegalPageController
     /**
      * Earlier versions kept readable while they still apply to someone
      * (docs/juridik/arkiv/<version>/<file>.md): frozen copies of the text as
-     * published, with the operator's details of that time written in, so a
-     * later change of a placeholder never changes them. Newest first.
+     * published. Only the operator's details are placeholders, filled in from
+     * that version's own configuration (app.landing.archived_operators), so a
+     * later change of operator never changes them and no operator is named
+     * in the repository. Newest first.
      */
     public const array ARCHIVE = [
         '1.8' => ['terms', 'dpa', 'subprocessors'],
@@ -113,12 +115,46 @@ class LegalPageController
         ]);
     }
 
-    /** The frozen text: no placeholders are filled in, so nothing about it changes later. */
+    /** The placeholders an archived text may hold: the operator's details and nothing else. */
+    public const array ARCHIVE_PLACEHOLDERS = ['{foretag}', '{orgnr}', '{adress}', '{epost}'];
+
+    /** The frozen text, with only the operator of that version filled in. */
     public static function archivedHtml(string $document, string $version): string
     {
         $markdown = (string) file_get_contents(base_path("docs/juridik/arkiv/{$version}/".self::DOCUMENTS[$document]['file'].'.md'));
 
+        // Read the whole map: a version such as "1.8" has a dot, which config() would take as a nested key.
+        /** @var array<string, array{name?: ?string, org_number?: ?string, address?: ?string, email?: ?string}> $operators */
+        $operators = (array) config('app.landing.archived_operators', []);
+        $operator = $operators[$version] ?? [];
+
+        $markdown = self::fillOperator(
+            $markdown,
+            (string) ($operator['name'] ?? ''),
+            (string) ($operator['org_number'] ?? ''),
+            (string) ($operator['address'] ?? ''),
+            (string) ($operator['email'] ?? ''),
+        );
+
         return Str::markdown($markdown, ['html_input' => 'escape', 'allow_unsafe_links' => false]);
+    }
+
+    /**
+     * Fills in the operator: the name, or the neutral "driftbolaget" when
+     * none is configured; an empty organisation number or address is left out
+     * together with its brackets or comma.
+     */
+    private static function fillOperator(string $markdown, string $name, string $orgnr, string $address, string $email): string
+    {
+        $markdown = $orgnr === '' ? str_replace([' ({orgnr})', ', {orgnr}'], '', $markdown) : $markdown;
+        $markdown = $address === '' ? str_replace(', {adress}', '', $markdown) : $markdown;
+
+        return strtr($markdown, [
+            '{foretag}' => $name !== '' ? $name : 'driftbolaget',
+            '{orgnr}' => $orgnr !== '' ? "org.nr {$orgnr}" : '',
+            '{adress}' => $address,
+            '{epost}' => $email !== '' ? $email : 'kontaktuppgifterna på webbplatsen',
+        ]);
     }
 
     /** The "Tidigare versioner" line under the heading; empty for a document without earlier versions. */
@@ -143,6 +179,13 @@ class LegalPageController
         $markdown = (string) file_get_contents(base_path('docs/juridik/'.self::DOCUMENTS[$document]['file'].'.md'));
         $markdown = $document === 'securityPolicy' ? SecurityPolicy::filter($markdown) : $markdown;
         $markdown = (string) preg_replace('/<!--.*?-->/s', '', $markdown);
+        $markdown = self::fillOperator(
+            $markdown,
+            (string) config('app.landing.company_name'),
+            (string) config('app.landing.org_number'),
+            (string) config('app.landing.company_address'),
+            (string) config('app.landing.privacy_email'),
+        );
 
         return Str::markdown(strtr($markdown, self::placeholders($document)), ['html_input' => 'escape', 'allow_unsafe_links' => false]);
     }
@@ -184,16 +227,16 @@ class LegalPageController
     /** @return array<string, string> */
     public static function placeholders(string $document = ''): array
     {
-        $company = (string) (config('app.landing.company_name') ?: 'Stafe Development AB');
+        $company = (string) config('app.landing.company_name');
         $orgnr = (string) config('app.landing.org_number');
         $email = (string) config('app.landing.privacy_email');
         $address = (string) config('app.landing.company_address');
 
         return [
-            '{foretag}' => $company,
-            '{orgnr}' => $orgnr !== '' ? "org.nr {$orgnr}" : 'del av Stafe Group AB',
+            '{foretag}' => $company !== '' ? $company : 'driftbolaget',
+            '{orgnr}' => $orgnr !== '' ? "org.nr {$orgnr}" : '',
             '{epost}' => $email !== '' ? $email : 'kontaktuppgifterna på webbplatsen',
-            '{adress}' => $address !== '' ? $address : '',
+            '{adress}' => $address,
             '{webbplats}' => url('/'),
             '{version}' => $document === 'privacy' ? self::PRIVACY_VERSION : self::VERSION,
             '{datum}' => $document === 'privacy' ? self::PRIVACY_EFFECTIVE : self::EFFECTIVE,

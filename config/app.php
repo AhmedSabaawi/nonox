@@ -41,6 +41,27 @@ return [
         // The public security policy page, off until the hosted service's lawyer has read its safe-harbour text (ADR-078).
         'security_policy_published' => (bool) env('NONOX_SECURITY_POLICY_PUBLISHED', false),
         'company_address' => env('NONOX_COMPANY_ADDRESS'),
+        /*
+        | The operator named in each archived version of the terms, the data
+        | processing agreement and the sub-processor list
+        | (docs/juridik/arkiv/<version>), as it was when that version was
+        | published. Set per version, so a later change of operator never
+        | changes an earlier text. Left empty, the texts say "driftbolaget".
+        */
+        'archived_operators' => [
+            '1.8' => [
+                'name' => env('NONOX_OPERATOR_1_8_NAME'),
+                'org_number' => env('NONOX_OPERATOR_1_8_ORG_NUMBER'),
+                'address' => env('NONOX_OPERATOR_1_8_ADDRESS'),
+                'email' => env('NONOX_OPERATOR_1_8_EMAIL'),
+            ],
+            '1.7' => [
+                'name' => env('NONOX_OPERATOR_1_7_NAME'),
+                'org_number' => env('NONOX_OPERATOR_1_7_ORG_NUMBER'),
+                'address' => env('NONOX_OPERATOR_1_7_ADDRESS'),
+                'email' => env('NONOX_OPERATOR_1_7_EMAIL'),
+            ],
+        ],
     ],
 
     /*

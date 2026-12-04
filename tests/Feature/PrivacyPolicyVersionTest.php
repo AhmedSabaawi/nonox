@@ -48,6 +48,11 @@ it('is not published before the day it says it applies from', function () {
 });
 
 it('keeps the earlier versions readable, frozen and linked from the current pages', function () {
+    config(['app.landing.archived_operators' => [
+        '1.8' => ['name' => 'Exempeldrift AB', 'org_number' => '556000-0000', 'address' => 'Exempelgatan 1, 111 11 Exempelstad', 'email' => 'drift@example.test'],
+        '1.7' => ['name' => 'Exempeldrift AB', 'org_number' => '556000-0000', 'address' => 'Exempelgatan 1, 111 11 Exempelstad', 'email' => 'drift@example.test'],
+    ]]);
+
     foreach (['legal.termsVersion', 'legal.dpaVersion', 'legal.subprocessorsVersion'] as $route) {
         foreach (['1-7', '1-8'] as $version) {
             $this->get(route($route, ['version' => $version]))
@@ -59,7 +64,15 @@ it('keeps the earlier versions readable, frozen and linked from the current page
             $html = LegalPageController::archivedHtml($document, str_replace('-', '.', $version));
 
             expect($html)->not->toMatch('/\{[a-z]+\}/')
-                ->and($html)->toContain('Stafe Development AB');
+                ->and($html)->toContain('Exempeldrift AB');
+
+            if ($document !== 'subprocessors') {
+                expect($html)->toContain('Exempeldrift AB (org.nr 556000-0000)');
+            }
+
+            if ($document === 'terms') {
+                expect($html)->toContain('Kontakt: Exempeldrift AB, Exempelgatan 1, 111 11 Exempelstad, ')->toContain('drift@example.test');
+            }
         }
     }
 
@@ -73,12 +86,38 @@ it('keeps the earlier versions readable, frozen and linked from the current page
     $this->get('/villkor/version/1-6')->assertNotFound();
 });
 
-it('has no unfilled placeholders in the archived texts', function () {
+it('has no placeholders in the archived texts other than the operator of that version', function () {
     foreach (glob(base_path('docs/juridik/arkiv/*/*.md')) ?: [] as $file) {
-        expect((string) file_get_contents($file))->not->toMatch('/\{[a-z]+\}/');
+        $text = str_replace(LegalPageController::ARCHIVE_PLACEHOLDERS, '', (string) file_get_contents($file));
+
+        expect($text)->not->toMatch('/\{[a-z]+\}/');
     }
 
     expect(glob(base_path('docs/juridik/arkiv/*/*.md')) ?: [])->toHaveCount(6);
+});
+
+it('names no operator in the repository: the archived versions and the fallback are neutral', function () {
+    config(['app.landing.archived_operators' => [], 'app.landing.company_name' => null, 'app.landing.org_number' => null, 'app.landing.company_address' => null]);
+
+    $sources = [
+        ...(glob(base_path('docs/juridik/arkiv/*/*.md')) ?: []),
+        app_path('Http/Controllers/LegalPageController.php'),
+        base_path('docs/gdpr/registerforteckning.md'),
+    ];
+
+    foreach ($sources as $file) {
+        expect((string) file_get_contents($file))->not->toMatch('/\b[A-ZÅÄÖ][\wåäö-]* (Development|Group|Sweden) AB\b/u')
+            ->not->toMatch('/\b\d{6}-\d{4}\b/');
+    }
+
+    $html = LegalPageController::archivedHtml('terms', '1.8');
+
+    expect($html)->toContain('som driftbolaget driftar')
+        ->and($html)->toContain('Kontakt: driftbolaget, kontaktuppgifterna på webbplatsen.')
+        ->not->toContain('({orgnr})')
+        ->not->toContain('()');
+
+    $this->get(route('legal.terms'))->assertOk()->assertSee('som driftbolaget driftar')->assertDontSee('driftbolaget ()');
 });
 
 it('dates 1.9 as decided: new customers from the deploy day, existing customers 60 days later', function () {

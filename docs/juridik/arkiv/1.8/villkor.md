@@ -4,7 +4,7 @@ Version 1.8 · gäller från 2027-01-18
 
 *Arkiverad version.* Det här är version 1.8 som den publicerades, med uppgifterna om driftbolaget som de stod då. Den gäller för befintliga kunder från den 18 januari 2027 och för de kunder som godkände den, till dess att version 1.9 gäller för dem den 3 februari 2027. Den gällande versionen finns på [https://nonox.app/villkor](https://nonox.app/villkor).
 
-Villkoren gäller när ett företag (**Kunden**) använder tjänsten NONOX som Stafe Development AB (org.nr 559420-6665) driftar på https://nonox.app. Den som godkänner villkoren intygar att hen får företräda Kunden. Tjänsten är till för företag, föreningar och andra som använder den i sin verksamhet, inte för konsumenter.
+Villkoren gäller när ett företag (**Kunden**) använder tjänsten NONOX som {foretag} ({orgnr}) driftar på https://nonox.app. Den som godkänner villkoren intygar att hen får företräda Kunden. Tjänsten är till för företag, föreningar och andra som använder den i sin verksamhet, inte för konsumenter.
 
 Villkoren gäller bara den driftade tjänsten. Den som laddar ner NONOX och kör programmet själv gör det enligt licensen AGPL-3.0 och ansvarar själv för driften, se [NONOX i egen drift](https://nonox.app/egen-drift).
 
@@ -91,5 +91,5 @@ Vi får överlåta avtalet, och biträdesavtalet, till ett annat bolag i samma k
 
 Svensk lag gäller. Tvist avgörs av svensk allmän domstol.
 
-Kontakt: Stafe Development AB, Blomstergatan 6, 591 70 Motala, nonox@stafe.se.
+Kontakt: {foretag}, {adress}, {epost}.
 

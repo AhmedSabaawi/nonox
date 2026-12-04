@@ -4,7 +4,7 @@ Version 1.7 · gäller från 2027-01-18
 
 *Arkiverad version.* Det här är version 1.7 som den publicerades, med uppgifterna om driftbolaget som de stod då. Den gäller för de kunder som godkände den, till dess att version 1.8 gäller för dem den 18 januari 2027. Den gällande versionen finns på [https://nonox.app/personuppgiftsbitradesavtal](https://nonox.app/personuppgiftsbitradesavtal).
 
-Avtalet ingås mellan företaget som använder NONOX (**den personuppgiftsansvarige**) och Stafe Development AB (org.nr 559420-6665) (**biträdet**), och gäller när biträdet behandlar personuppgifter för den personuppgiftsansvariges räkning i tjänsten NONOX, enligt artikel 28 i dataskyddsförordningen (GDPR). Avtalet gäller bara den tjänst som biträdet driftar. När NONOX körs i egen drift är biträdet inte personuppgiftsbiträde, se [NONOX i egen drift](https://nonox.app/egen-drift).
+Avtalet ingås mellan företaget som använder NONOX (**den personuppgiftsansvarige**) och {foretag} ({orgnr}) (**biträdet**), och gäller när biträdet behandlar personuppgifter för den personuppgiftsansvariges räkning i tjänsten NONOX, enligt artikel 28 i dataskyddsförordningen (GDPR). Avtalet gäller bara den tjänst som biträdet driftar. När NONOX körs i egen drift är biträdet inte personuppgiftsbiträde, se [NONOX i egen drift](https://nonox.app/egen-drift).
 
 ## 1. Behandlingen
 
