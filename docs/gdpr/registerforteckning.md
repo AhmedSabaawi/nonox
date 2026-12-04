@@ -1,6 +1,6 @@
 # Registerförteckning (artikel 30)
 
-Stafe Development AB, del av Stafe Group AB, för tjänsten NONOX på nonox.app. Senast uppdaterad 2026-11-18.
+Stafe Development AB, del av Stafe Group AB, för tjänsten NONOX på nonox.app. Senast uppdaterad 2026-12-04.
 
 ## A. Som personuppgiftsansvarig (art. 30.1)
 
@@ -144,3 +144,5 @@ Mallar för signering (ADR-046 tillägg 2026-11-18, lucka 8, paket S14): företa
 Prislistor och kundgrupper (ADR-082, P4): prislistor, priser, kampanjer och kundgrupper är företagets egna affärsuppgifter och innehåller inga personuppgifter. Kopplingen mellan en kund och en kundgrupp eller prislista (`customers.price_group_id`, `price_list_id`) och kundens pris på en dag i fliken Priser följer kundens rättsliga grund (avtal, art. 6.1 b), lagringstid och radering; är kunden en enskild firma kan den vara en fysisk person, och kopplingen raderas eller anonymiseras då med kunden. Behandlingshistoriken får bara id:n, valuta, typ och fältnamn, aldrig namn eller fritext.
 
 Prisavtal (ADR-082, P5): ett prisavtal är ett avtal om en kunds priser och följer kundens rättsliga grund (avtal, art. 6.1 b); är kunden en enskild firma kan den vara en fysisk person. Signeras avtalet med länk behandlas den som signerar som för andra dokument i signeringen (ADR-046: namn, titel, namnteckning, tidpunkt, IP-adress, webbläsare och e-postadressen länken gick till). Aktiveras det för hand sparas vem som aktiverade det, när och ett skäl i fritext; sidan visar ett exempel utan personuppgifter, men skälet kan av misstag innehålla ett namn. Behandlingshistoriken får bara id:n, datum, status och fältnamn, aldrig skälet. För kontaktpersoner och den som signerar för ett företag är grunden berättigat intresse (art. 6.1 f). Skälet finns med i kundens registerutdrag och ersätts med en fast text när kunden raderas enligt GDPR. TODO(legal-verify): gallringsfrist för skälet.
+
+Godkännande under lägsta täckningsgrad (ADR-082, P7): när ett företag kräver godkännande av priser under sin lägsta täckningsgrad sparas för varje version av en faktura, offert eller order vem som begärde godkännandet (`requested_by`), vem som godkände eller avslog det och när (`decided_by`, `decided_at`) och ett skäl i fritext (högst 500 tecken, krävs vid avslag). Registrerade: företagets medlemmar. Ändamål: intern kontroll av priser under företagets golv. Rättslig grund: berättigat intresse (art. 6.1 f) av intern kontroll. Behandlingshistoriken får bara dokumentets typ och id, aldrig skälet. Godkännandena kan inte tas bort av appen och gallras inte i dag. TODO(legal-verify): lagringstiden och om skälet ska tas bort tidigare (frågor till jurist, fråga 47).
