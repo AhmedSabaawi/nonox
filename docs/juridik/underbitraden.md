@@ -22,7 +22,7 @@ De här underbiträdena behandlar personuppgifter för {foretag} när vi driftar
 |---|---|---|
 | OpenAI, Anthropic eller Google (företagets eget val och egen nyckel) | Tolkning av kvitton och leverantörsfakturor i AI-modulen | Kan vara utanför EU/EES |
 | Fortnox | Källa vid flytt från Fortnox; vi läser bara | Sverige |
-| Enable Banking Oy (modulen Bank) | Läser saldon och transaktioner på de bankkonton företaget kopplar med BankID; NONOX kan inte betala | Finland (EU) |
+| Enable Banking Oy (modulen Bank, inte tillgänglig ännu) | Läser saldon och transaktioner på de bankkonton företaget kopplar med BankID; NONOX kan inte betala | Finland (EU) |
 
 **Inte underbiträden, men mottagare om företaget tillåter det (koppling till Google- eller Microsoft-kalender i CRM, inte tillgänglig ännu):** när en användare kopplar sin egen Google- eller Microsoft-kalender skriver NONOX användarens planerade CRM-aktiviteter dit (som standard bara typ och företag). Google och Microsoft är då företagets eller användarens egen leverantör, inte vårt underbiträde. Det kan bara ske om företaget har slagit på det under CRM:s inställningar. Google LLC och Microsoft Corporation är certifierade under EU–US Data Privacy Framework, och uppgifterna kan lagras utanför EU/EES.
 
@@ -39,6 +39,6 @@ De här underbiträdena behandlar personuppgifter för {foretag} när vi driftar
 TODO(legal-verify): underbiträdesavtal (DPA) med operatören och var operatören lagrar uppgifterna; om operatören är personuppgiftsansvarig för sin kundkännedom. -->
 <!-- TODO(legal-verify): Google och Microsoft som mottagare på företagets instruktion och inte underbiträden, överföringsgrunden, och om ett privat Google- eller Microsoft-konto ska tillåtas (ADR-049). -->
 
-<!-- TODO(legal-verify): Enable Banking som underbiträde eller företagets egen leverantör, DPA, och om Stafe behöver registreras hos Finansinspektionen (ADR-034, frågor till jurist 30–31). Modulen Bank erbjuds inte i den driftade tjänsten förrän det är klart. -->
+<!-- TODO(legal-verify): Enable Banking som underbiträde eller företagets egen leverantör, DPA, och om driftbolaget behöver registreras hos Finansinspektionen (ADR-034, frågor till jurist 30–31). Modulen Bank erbjuds inte i den driftade tjänsten förrän det är klart. -->
 <!-- TODO(legal-verify): Bolagsverket som mottagare av personnummer vid hämtning av företagsuppgifter, och villkoren för vidareanvändning (ADR-035, frågor till jurist 32–34). -->
 <!-- TODO(legal-verify): bekräfta Laravel Forges certifiering under EU–US Data Privacy Framework och avtal (DPA) med varje underbiträde. -->

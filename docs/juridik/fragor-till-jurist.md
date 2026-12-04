@@ -220,7 +220,7 @@ Frågorna 40–46 fördes över från utkastet till 1.9 om signering (`docs/juri
 **47. Godkännanden under lägsta täckningsgrad.**
 *Bakgrund:* När ett företag kräver godkännande av priser under sin lägsta täckningsgrad sparas vem som begärde och vem som godkände eller avslog, när och ett skäl i fritext (högst 500 tecken), för varje version av en faktura, offert eller order (`price_floor_approvals`, ADR-082 P7). Raderna kan inte tas bort av appen och har ingen gallring.
 *Fråga:* Hur länge får godkännandena och skälen sparas (artikel 5.1 e)? Är ett godkännande av en utfärdad faktura behandlingshistorik som ska sparas som räkenskapsinformation, och ska skälet tas bort tidigare?
-*Varför det spelar roll:* Biträdesavtalet 1.9 nämner godkännandena, men registerförteckningen och lagringstiderna har ingen tid för dem.
+*Varför det spelar roll:* Biträdesavtalet 1.9 och lagringstiderna säger att godkännandena sparas så länge företagets uppgifter finns i tjänsten och inte gallras; någon tid är inte bestämd.
 
 **48. Namn på den som gjorde något i en koncern.**
 *Bakgrund:* Konsolideringens körlogg och koncernjournalen visar namnet på den som körde eller bokade för dem som får se koncernen, också i de andra företagen i koncernen (ADR-081 E24, E25). Varje företag är eget personuppgiftsansvarigt.

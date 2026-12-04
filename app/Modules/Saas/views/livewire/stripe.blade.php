@@ -118,7 +118,7 @@
                                         'date' => e(LegalPageController::longDate(LegalPageController::EFFECTIVE)),
                                     ]) !!}</span>
                                 </label>
-                                <p class="mt-1 text-sm text-gray-600">{{ __('Det är version :version som beskriver hur NONOX läser ditt Stripe-konto.', ['version' => LegalPageController::VERSION]) }}</p>
+                                <p class="mt-1 text-sm text-gray-600">{{ __('Det är version :version som beskriver hur NONOX läser ditt Stripe-konto.', ['version' => LegalPageController::VERSION]) }} <a href="{{ route('changelog') }}#{{ LegalPageController::EFFECTIVE_NEW }}-villkor-{{ str_replace('.', '-', LegalPageController::VERSION) }}" target="_blank" rel="noopener" class="font-medium text-accent-600 underline" data-testid="stripe-agreement-changes">{{ __('Vad som ändras i version :version', ['version' => LegalPageController::VERSION]) }}</a></p>
                             </div>
                         @endif
                         <x-button type="submit" wire:loading.attr="disabled">{{ $active ? __('Byt nyckel') : __('Koppla Stripe') }}</x-button>

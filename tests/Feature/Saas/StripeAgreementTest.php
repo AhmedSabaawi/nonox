@@ -108,6 +108,8 @@ it('shows the checkbox with links to the 1.9 terms only while the company needs 
         ->assertSeeHtml('data-testid="stripe-agreement"')
         ->assertSeeHtml(route('legal.terms'))
         ->assertSeeHtml(route('legal.dpa'))
+        ->assertSeeHtml(route('changelog').'#2026-12-05-villkor-1-9')
+        ->assertSee('Vad som ändras i version 1.9')
         ->assertSee('i stället för från 3 februari 2027');
 
     l19OnVersion($this->company, '1.9');

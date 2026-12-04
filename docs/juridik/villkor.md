@@ -64,7 +64,7 @@ Funktioner som är märkta Beta i tjänsten är nya och inte färdigprövade. De
 
 Med NONOX API kan Kunden koppla egna program, integrationer och AI-assistenter till sina uppgifter, med en nyckel eller en app som Kunden själv skapar, väljer behörigheter för och kan återkalla när som helst.
 
-En AI-assistent som Kunden kopplar genom NONOX:s MCP-server kan läsa det som nyckeln tillåter, skapa utkast och lägga till kunder, artiklar och leverantörer. Den kan aldrig bokföra, skicka eller betala något; det gör en person i NONOX. MCP-servern är en Betafunktion.
+En AI-assistent som Kunden kopplar genom NONOX:s MCP-server (inte tillgänglig ännu) kan läsa det som nyckeln tillåter, skapa utkast och lägga till kunder, artiklar och leverantörer. Den kan aldrig bokföra, skicka eller betala något; det gör en person i NONOX. MCP-servern är en Betafunktion.
 
 Vilken AI-assistent och vilken leverantör Kunden använder väljer Kunden själv. Leverantören tar emot uppgifterna enligt Kundens eget avtal med den, se [integritetspolicyn]({integritet}) och [biträdesavtalet]({pub}). Vi ansvarar inte för vad ett program eller en AI-assistent som Kunden har kopplat gör med uppgifterna, eller för dess svar och förslag.
 
