@@ -1,6 +1,8 @@
 # NONOX i egen drift
 
-Version {version} · gäller från {datum}
+Version {version} · {giltighet}
+
+<!-- Open source-mall: texten är skriven för den driftade tjänsten på nonox.app och är inte granskad av jurist. Den som använder texten i sin egen verksamhet, eller kör NONOX i egen drift med egna villkor, ska låta en jurist kontrollera den först. -->
 
 NONOX finns på två sätt, och ansvaret skiljer sig åt.
 

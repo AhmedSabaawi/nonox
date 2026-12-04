@@ -15184,5 +15184,8 @@
     "Begränsar uppdateringen till kundgruppens prislista och kampanjer riktade till den. Gäller inte grundpriserna.": "Limits the update to the customer group's price list and the campaigns aimed at it. Does not apply to base prices.",
     "Alla kundgrupper": "All customer groups",
     "Önskad täckningsgrad i procent": "Wanted contribution margin in percent",
-    "30 ger ett pris där 30 % av priset exklusive moms blir kvar efter inköpspriset. Samma beräkning som lägsta täckningsgrad. Artiklar utan inköpspris hoppas över och visas i förhandsgranskningen.": "30 gives a price where 30 % of the price excluding VAT is left after the purchase price. Same calculation as the lowest contribution margin. Articles without a purchase price are skipped and shown in the preview."
+    "30 ger ett pris där 30 % av priset exklusive moms blir kvar efter inköpspriset. Samma beräkning som lägsta täckningsgrad. Artiklar utan inköpspris hoppas över och visas i förhandsgranskningen.": "30 gives a price where 30 % of the price excluding VAT is left after the purchase price. Same calculation as the lowest contribution margin. Articles without a purchase price are skipped and shown in the preview.",
+    "Godkänn villkoren och personuppgiftsbiträdesavtalet version :version för att koppla Stripe.": "Accept the terms and the data processing agreement version :version to connect Stripe.",
+    "Jag godkänner :terms och :dpa version :version för företaget och intygar att jag får företräda företaget. De gäller då för företaget från i dag, i stället för från :date.": "I accept :terms and :dpa version :version for the company and confirm that I may represent the company. They then apply to the company from today, instead of from :date.",
+    "Det är version :version som beskriver hur NONOX läser ditt Stripe-konto.": "Version :version is the one that describes how NONOX reads your Stripe account."
 }

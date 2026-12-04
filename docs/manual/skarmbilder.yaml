@@ -402,6 +402,8 @@ fakturering/aterkommande-intakter-rorelser: { foretag: konsult, rutt: saas.movem
 fakturering/stang-en-manad-i-aterkommande-intakter: { foretag: konsult, rutt: saas.months }
 fakturering/stripe-i-aterkommande-intakter: { foretag: konsult, rutt: saas.stripe, text: Appstudion }
 fakturering/stripe-i-aterkommande-intakter-kunder: { foretag: konsult, rutt: saas.stripe, text: Appstudion, visa: '#granska' }
+# Needs NONOX_HOSTED=true when serving: the 1.9 checkbox only shows on the hosted service before 2027-02-03.
+fakturering/stripe-i-aterkommande-intakter-villkor: { foretag: konsult, rutt: saas.stripe, visa: '[data-testid=stripe-agreement]' }
 fakturering/betalningsplan: { foretag: hantverkare, rutt: workOrders.show, modell: { tabell: work_orders, dar: { title: 'Altan med trappa' } }, visa: 'text=Betalningsplan' }
 bokslut/pagaende-arbeten: { foretag: hantverkare, rutt: workOrders.ongoing }
 bokslut/pagaende-projekt: { foretag: konsult, rutt: accounting.projectWip, del: 'main' }
