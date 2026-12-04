@@ -1,6 +1,6 @@
 # Avisering: juridiska dokument version 1.9
 
-Status: **underlag för aviseringsmejlet, inte skickat.** Skrivet 2026-12-04. Ingen jurist har
+Status: **skickat 2026-12-04** efter ägarens ja till förhandsgranskningen: ett mejl per ägare (sex ägare till nio företag), genom `mail:send` på den driftade tjänsten, med kopia till svarsadressen. Mejlet listar tio ändringar till kundens nackdel. Skrivet 2026-12-04. Ingen jurist har
 granskat texterna; varje dokument i `docs/juridik` säger det själv. Mejlet skrivs av ägaren utifrån
 listan nedan, och skickas först som förhandsgranskning till ägaren.
 
