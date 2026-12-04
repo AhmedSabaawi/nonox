@@ -32,6 +32,14 @@
   ],
   "poster": [
     {
+      "id": "2026-12-04-avtalspremier-under-regler",
+      "datum": "2026-12-04T20:10:00+01:00",
+      "rubrik": "Kollektivavtalens premier kan kontrolleras under Lön → Regler",
+      "beskrivning": "Premierna för Avtalspension SAF-LO, ITP 1 och avtalsförsäkringarna via Fora visas nu under Lön → Regler, med värdena utskrivna, så att företaget kan kontrollera varje års version. Tidigare gick en ny version inte att kontrollera där, och lönen för anställda med ett sådant avtal stoppades. En okontrollerad regel som inte hör till listan över obligatoriska regler nämns nu vid namn i lönekörningen, med en länk till reglerna.",
+      "typ": "Rättat",
+      "omrade": "Lön"
+    },
+    {
       "id": "2026-12-04-skattetabell-kolumn-7",
       "datum": "2026-12-04T19:45:00+01:00",
       "rubrik": "Ny kolumn i skattetabellerna 2027 för personer födda 1960",

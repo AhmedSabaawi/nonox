@@ -61,6 +61,10 @@ final class RulePresenter
         'tax.one_off_without_regular_salary' => 'Skatt på engångsbelopp utan fast lön',
         'tax.side_income' => 'Skatt på sidoinkomst',
         'tax.table_column_by_birth_year' => 'Skattetabellens kolumn efter födelseår',
+        'pension.saf_lo' => 'Avtalspension SAF-LO, premier',
+        'pension.itp1' => 'ITP 1, premier',
+        'insurance.fora.arbetare' => 'Avtalsförsäkringar via Fora, arbetare',
+        'insurance.fora.tjansteman' => 'Avtalsförsäkringar via Fora, tjänstemän',
     ];
 
     /**
@@ -130,6 +134,8 @@ final class RulePresenter
                 : [self::say('Gäller inte under perioden')],
             'tax.rounding' => [($value['mode'] ?? null) === 'DOWN_TO_KRONA' ? self::say('Till hela kronor, ören faller bort') : (string) ($value['mode'] ?? '')],
             'tax.one_off' => self::oneOff($value),
+            'pension.saf_lo', 'pension.itp1' => self::pension($value),
+            'insurance.fora.arbetare', 'insurance.fora.tjansteman' => array_map(fn (mixed $component): string => self::insurance((array) $component), (array) ($value['components'] ?? [])),
             'tax.table_column_by_birth_year' => array_map(fn (mixed $band): string => self::columnBand((array) $band), (array) ($value['bands'] ?? [])),
             'agi.deadlines' => [
                 self::say('Beskattningsunderlag för moms upp till 40 miljoner kr: :dates', ['dates' => implode(', ', array_map(fn (mixed $date): string => (string) $date, (array) ($value['turnover_up_to_40_msek'] ?? [])))]),
@@ -205,6 +211,66 @@ final class RulePresenter
             : self::say('Födda :to eller tidigare', ['to' => $band['born_to']]);
 
         return "{$born}: ".self::percent((int) $band['bp']);
+    }
+
+    /**
+     * A pension premium rule: the rates below and above the threshold, the
+     * ceiling and the ages, with the base amounts per year.
+     *
+     * @param  array<array-key, mixed>  $value
+     * @return list<string>
+     */
+    private static function pension(array $value): array
+    {
+        $threshold = self::decimal($value['threshold_ibb'] ?? '');
+        $lines = [
+            self::say(':rate på lön upp till :count inkomstbasbelopp per år', ['rate' => self::percent((int) ($value['below_bp'] ?? 0)), 'count' => $threshold]),
+            self::say(':rate på lön över :count inkomstbasbelopp per år', ['rate' => self::percent((int) ($value['above_bp'] ?? 0)), 'count' => $threshold]),
+        ];
+
+        if (isset($value['ceiling_ibb'])) {
+            $lines[] = self::say('ingen premie på lön över :count inkomstbasbelopp per år', ['count' => self::decimal($value['ceiling_ibb'])]);
+        }
+
+        if (isset($value['from_age'])) {
+            $lines[] = self::say('från :age års ålder', ['age' => (int) $value['from_age']]);
+        }
+
+        if (isset($value['to_age_exclusive'])) {
+            $lines[] = self::say('inte från :age års ålder', ['age' => (int) $value['to_age_exclusive']]);
+        }
+
+        return $lines;
+    }
+
+    /**
+     * One premium of an insurance rule on one line.
+     *
+     * @param  array<array-key, mixed>  $component
+     */
+    private static function insurance(array $component): string
+    {
+        $parts = [(string) ($component['name'] ?? $component['key'] ?? '').' '.self::percent((int) ($component['bp'] ?? 0))];
+
+        if (isset($component['hangavtal_bp'])) {
+            $parts[] = self::say('med hängavtal :rate', ['rate' => self::percent((int) $component['hangavtal_bp'])]);
+        }
+
+        if (isset($component['cap_pbb'])) {
+            $parts[] = self::say('på lön upp till :count prisbasbelopp per år', ['count' => self::decimal($component['cap_pbb'])]);
+        }
+
+        if (isset($component['to_age_exclusive'])) {
+            $parts[] = self::say('inte från :age års ålder', ['age' => (int) $component['to_age_exclusive']]);
+        }
+
+        return implode(', ', $parts);
+    }
+
+    /** A decimal stored as text ("7.5") in Swedish form ("7,5"). */
+    private static function decimal(mixed $value): string
+    {
+        return str_replace('.', ',', is_scalar($value) ? (string) $value : '');
     }
 
     /**

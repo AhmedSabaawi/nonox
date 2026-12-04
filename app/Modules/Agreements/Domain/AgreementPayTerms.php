@@ -11,6 +11,7 @@ use App\Modules\Payroll\Domain\Engine\Steps\Additions;
 use App\Modules\Payroll\Domain\PayCodeCatalog;
 use App\Modules\Payroll\Domain\Rules\MissingPayrollRuleException;
 use App\Modules\Payroll\Domain\Units;
+use App\Modules\Payroll\Support\RulePresenter;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Carbon\CarbonImmutable;
@@ -329,7 +330,7 @@ final class AgreementPayTerms
             return [(array) $context->rules->get($key), $context->rules->version($key)->id];
         } catch (MissingPayrollRuleException) {
             throw new PayrollBlockedException(__('Regeln :rule som :agreement hänvisar till är inte kontrollerad för :date. Öppna Lön → Regler, jämför värdet med källan och markera det som kontrollerat.', [
-                'rule' => $key,
+                'rule' => RulePresenter::name($key),
                 'agreement' => $agreement,
                 'date' => $context->rules->date->toDateString(),
             ]));

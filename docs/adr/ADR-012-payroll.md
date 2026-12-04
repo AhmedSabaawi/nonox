@@ -575,3 +575,14 @@ finding and the GitHub issue.
   the meaning of every card column; which card columns it replaces (1 and 3
   assumed); the 2027 engångsbelopp table for the new column (`tax.one_off`,
   pending).
+- **Agreement premium rules on the rules page (2026-12-04).** The premium
+  rules NONOX Avtal points at (`pension.saf_lo`, `pension.itp1`,
+  `insurance.fora.arbetare`, `insurance.fora.tjansteman`;
+  `RuleSet::AGREEMENT_KEYS`, kept equal to `AgreementFileValidator`'s lists
+  by a test) were neither required nor shown under Lön → Regler, so a
+  company could only get a new year's version checked through the
+  installation-wide `payroll:verify-rule`. The list per date now shows them
+  when a version exists for the date; they stay out of `missing()` and the
+  year view, because only runs with such an agreement need them. A rule a
+  payslip needs that exists unchecked but is outside the checklist is named
+  in the run's blockers with a link to the rules page.

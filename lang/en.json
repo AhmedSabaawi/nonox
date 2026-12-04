@@ -15192,5 +15192,17 @@
     "Kolumn :column på anställdkortet kan inte räknas om automatiskt för en person född :born när lönen betalas ut :year. Kontrollera kolumnen mot Skatteverkets tabell för :year.": "Column :column on the employee card cannot be converted automatically for a person born :born when the pay is paid in :year. Check the column against Skatteverket's table for :year.",
     "Regeln Skatt på engångsbelopp har ingen procentsats för kolumn :column för utbetalningsdagen :date. Kontrollera kolumnen på anställdkortet, eller lägg in en version av regeln med kolumnen under Lön → Regler.": "The rule Tax on one-off payments has no rate for column :column on the payment date :date. Check the column on the employee card, or add a version of the rule with the column under Payroll → Rules.",
     "i stället för kolumn :columns": "instead of column :columns",
+    "Regeln :rule är inte kontrollerad för :date. Kontrollera den under Lön → Regler.": "The rule :rule is not checked for :date. Check it under Payroll → Rules.",
+    "Avtalspension SAF-LO, premier": "Agreement pension SAF-LO, premiums",
+    "ITP 1, premier": "ITP 1, premiums",
+    "Avtalsförsäkringar via Fora, arbetare": "Agreement insurances through Fora, blue-collar",
+    "Avtalsförsäkringar via Fora, tjänstemän": "Agreement insurances through Fora, white-collar",
+    ":rate på lön upp till :count inkomstbasbelopp per år": ":rate on pay up to :count income base amounts per year",
+    ":rate på lön över :count inkomstbasbelopp per år": ":rate on pay above :count income base amounts per year",
+    "ingen premie på lön över :count inkomstbasbelopp per år": "no premium on pay above :count income base amounts per year",
+    "från :age års ålder": "from age :age",
+    "inte från :age års ålder": "not from age :age",
+    "med hängavtal :rate": "with a hängavtal :rate",
+    "på lön upp till :count prisbasbelopp per år": "on pay up to :count price base amounts per year",
     "Regeln :rule har inget värde som räcker för den här lönen på utbetalningsdagen :date. Kontrollera reglerna under Lön → Regler.": "The rule :rule has no value that covers this pay on the payment date :date. Check the rules under Payroll → Rules."
 }

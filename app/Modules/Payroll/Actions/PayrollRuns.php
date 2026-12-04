@@ -302,6 +302,7 @@ class PayrollRuns
             $results = [];
             $blockers = [];
             $rulesMissing = false;
+            $rulesUnchecked = false;
 
             if ($employments->isEmpty()) {
                 throw ValidationException::withMessages(['run' => [__('Ingen är anställd under perioden.')]]);
@@ -360,6 +361,12 @@ class PayrollRuns
                     // A key the checklist lists (unchecked or missing) is named once for the run; any other (a checked rule without the needed value, a key outside the checklist) gets its own line, never an empty list.
                     if (in_array($exception->key, $rules->missing(), true)) {
                         $rulesMissing = true;
+                    } elseif ($exception->unverified) {
+                        $rulesUnchecked = true;
+                        $blockers[] = "{$name}: ".__('Regeln :rule är inte kontrollerad för :date. Kontrollera den under Lön → Regler.', [
+                            'rule' => RulePresenter::name($exception->key),
+                            'date' => $run->payment_date->toDateString(),
+                        ]);
                     } else {
                         $blockers[] = "{$name}: ".__('Regeln :rule har inget värde som räcker för den här lönen på utbetalningsdagen :date. Kontrollera reglerna under Lön → Regler.', [
                             'rule' => RulePresenter::name($exception->key),
@@ -389,7 +396,7 @@ class PayrollRuns
             if ($blockers !== []) {
                 throw ValidationException::withMessages(array_filter([
                     'run' => array_values(array_unique($blockers)),
-                    'rules' => $rulesMissing ? [$run->payment_date->toDateString()] : [],
+                    'rules' => $rulesMissing || $rulesUnchecked ? [$run->payment_date->toDateString()] : [],
                 ]));
             }
 

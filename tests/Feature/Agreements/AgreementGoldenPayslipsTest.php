@@ -199,5 +199,5 @@ it('blocks instead of guessing when a premium rule the agreement points at is no
     [$context, $agreement] = goldenAgreementContext([...$fixture['cases'][0], 'period' => '2025-12', 'payment_date' => '2025-12-23']);
 
     expect(fn () => app(AgreementContextExtension::class)->applyAgreement($context, $agreement))
-        ->toThrow(PayrollBlockedException::class, 'Regeln pension.saf_lo som Gröna Riks hänvisar till är inte kontrollerad för 2025-12-23');
+        ->toThrow(PayrollBlockedException::class, 'Regeln Avtalspension SAF-LO, premier som Gröna Riks hänvisar till är inte kontrollerad för 2025-12-23');
 });

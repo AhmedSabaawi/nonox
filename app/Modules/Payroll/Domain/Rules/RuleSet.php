@@ -74,6 +74,20 @@ final class RuleSet
     ];
 
     /**
+     * The premium rules a collective agreement points at (NONOX Avtal,
+     * ADR-033: AgreementFileValidator::PENSION_RULES and INSURANCE_RULES).
+     * Only runs with an employment bound to such an agreement need them, so
+     * they are not part of missing(); the rules page shows them so that a
+     * company can check each year's version.
+     */
+    public const array AGREEMENT_KEYS = [
+        'pension.saf_lo',
+        'pension.itp1',
+        'insurance.fora.arbetare',
+        'insurance.fora.tjansteman',
+    ];
+
+    /**
      * @param  Collection<string, PayrollRuleVersion>  $verified  by key
      * @param  list<string>  $unverified  keys that exist only unverified
      */
@@ -152,14 +166,23 @@ final class RuleSet
 
     /**
      * The keys the rules page and the year view show: every required key,
-     * and the optional keys that have a version among $keysWithVersions.
+     * and the optional keys that have a version among $keysWithVersions;
+     * the list per date also shows the agreement keys that have one (the
+     * year view does not, so a company without an agreement is not asked to
+     * check premiums it never uses).
      *
      * @param  array<array-key, int|string>  $keysWithVersions
      * @return list<string>
      */
-    public static function shownKeys(array $keysWithVersions): array
+    public static function shownKeys(array $keysWithVersions, bool $withAgreementKeys = false): array
     {
-        return [...self::REQUIRED_KEYS, ...array_filter(self::OPTIONAL_KEYS, fn (string $key): bool => in_array($key, $keysWithVersions, true))];
+        $present = fn (string $key): bool => in_array($key, $keysWithVersions, true);
+
+        return [
+            ...self::REQUIRED_KEYS,
+            ...array_filter(self::OPTIONAL_KEYS, $present),
+            ...($withAgreementKeys ? array_filter(self::AGREEMENT_KEYS, $present) : []),
+        ];
     }
 
     /**

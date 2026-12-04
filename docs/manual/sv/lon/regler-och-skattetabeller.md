@@ -55,6 +55,8 @@ Under **Lön → Regler** ser du alla, med namn på svenska och värdet utskrive
 - **Sjuklön** – sjuklönens procent, karensavdraget, arbetsgivarens sjuklöneperiod, återinsjuknande och läkarintyg.
 - **Semester** – semesterdagar, semestertillägg, procentregeln, sparad semester och semesterlönegrundande frånvaro.
 - **Arbetsgivardeklarationen** – fältkoder, filformat och deklarationsdagarna.
+- **Kollektivavtalens premier** – **Avtalspension SAF-LO, premier**, **ITP 1, premier**, **Avtalsförsäkringar via Fora, arbetare** och **Avtalsförsäkringar via Fora, tjänstemän**. De visas i listan för ett datum när det finns en version för det datumet. De behövs bara för anställda som följer ett kollektivavtal som hänvisar till dem, och stoppar då den anställdas lön tills årets version är kontrollerad.
+- **Skattetabellens kolumn efter födelseår** – visas för år då Skatteverket knyter en kolumn till ett födelseår, se nedan.
 
 > [!NOTE]
 > Regionalt stöd för arbetsgivaravgifter dras av i lönen när inställningen **Regionalt stöd** är ikryssad under Lön → Inställningar: 10 procent av avgiftsunderlaget, inom bolagets månadstak och inte under ålderspensionsavgiften, och inte för den som fyllt 67 vid årets början. Kryssa bara i om företaget uppfyller villkoren i lagen. Osäker: prata med er redovisningskonsult.
