@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Actions\Invoicing\SaveCustomer;
 use App\Actions\Privacy\EraseRegisterEntry;
+use App\Models\FiscalYear;
 use App\Modules\Inventory\Actions\PickLists;
 use App\Modules\Inventory\Actions\ReceiveStock;
 use App\Modules\Inventory\Actions\SaveReceipt;
@@ -13,6 +14,7 @@ use App\Modules\Inventory\Models\Shipment;
 use App\Modules\Inventory\Models\ShipmentPackageLine;
 use App\Support\Privacy\DataSubjectExport;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 use Tests\Support\Bookkeeping;
@@ -32,17 +34,17 @@ beforeEach(function () {
     $this->plain = Inventory::article($this->company, $this->owner, 'P-1', 'Kaffekopp');
 });
 
-function e14pReceiveSerials(object $test): void
+function e14pReceiveSerials(object $test, string $serials = "SN-A\nSN-B"): void
 {
     $receipt = app(SaveReceipt::class)($test->owner, $test->company, ['lines' => [['article_id' => $test->serial->id, 'location_id' => $test->places['bin1']->id, 'quantity' => '2', 'unit_cost' => '10']]]);
-    app(ReceiveStock::class)($test->owner, $test->company, $receipt, [$receipt->lines()->sole()->id => ['quantity' => '2', 'serials' => "SN-A\nSN-B"]], CarbonImmutable::parse('2026-03-01'));
+    app(ReceiveStock::class)($test->owner, $test->company, $receipt, [$receipt->lines()->sole()->id => ['quantity' => '2', 'serials' => $serials]], CarbonImmutable::parse('2026-03-01'));
 }
 
 /** A shipment shipped to a customer that has no order or invoice. */
-function e14pShipped(object $test, string $shippedOn = '2026-04-03'): array
+function e14pShipped(object $test, string $shippedOn = '2026-04-03', string $serials = "SN-A\nSN-B"): array
 {
     $customer = app(SaveCustomer::class)($test->owner, $test->company, ['name' => 'Privat Person', 'payment_terms_days' => 30, 'address_line1' => 'Björkvägen 4', 'postal_code' => '111 22', 'city' => 'Stockholm']);
-    e14pReceiveSerials($test);
+    e14pReceiveSerials($test, $serials);
     $list = app(PickLists::class)->manual($test->owner, $test->company, [['article_id' => $test->serial->id, 'quantity' => '1']]);
     $list->update(['customer_id' => $customer->id]);
     app(PickLists::class)->complete($test->owner, $test->company, $list, CarbonImmutable::parse('2026-04-02'));
@@ -120,6 +122,65 @@ it('empties recipient data seven calendar years after shipping and deletes old c
     $this->artisan('inventory:prune-shipments')->assertSuccessful();
     expect(Shipment::query()->whereKey($cancelled->id)->exists())->toBeFalse()
         ->and(Shipment::query()->whereKey($old->id)->exists())->toBeTrue();
+    $this->travelBack();
+});
+
+it('counts the seven years from the end of the fiscal year the shipment falls in, also for a broken fiscal year', function () {
+    // A broken fiscal year 2027-07-01 – 2028-06-30 ends in 2028: a shipment in it is kept to the end of 2035.
+    FiscalYear::query()->create(['company_id' => $this->company->id, 'start_date' => '2027-07-01', 'end_date' => '2028-06-30']);
+
+    $this->travelTo(CarbonImmutable::parse('2027-09-15 12:00'));
+    [, $broken] = e14pShipped($this, '2027-09-10');
+
+    // No fiscal year covers 2029: taken to end in 2031 (an 18-month year can), so kept to the end of 2038.
+    $this->travelTo(CarbonImmutable::parse('2029-03-05 12:00'));
+    [, $uncovered] = e14pShipped($this, '2029-03-01', "SN-C\nSN-D");
+
+    $this->travelTo(CarbonImmutable::parse('2035-01-02 12:00'));
+    $this->artisan('inventory:prune-shipments')->assertSuccessful();
+    expect($broken->fresh()->ship_to)->not->toBeNull();
+
+    $this->travelTo(CarbonImmutable::parse('2035-12-31 12:00'));
+    $this->artisan('inventory:prune-shipments')->assertSuccessful();
+    expect($broken->fresh()->ship_to)->not->toBeNull();
+
+    $this->travelTo(CarbonImmutable::parse('2036-01-02 12:00'));
+    $this->artisan('inventory:prune-shipments')->assertSuccessful();
+    expect($broken->fresh()->ship_to)->toBeNull()
+        ->and($broken->fresh()->tracking_number)->toBeNull();
+
+    $this->travelTo(CarbonImmutable::parse('2038-12-31 12:00'));
+    $this->artisan('inventory:prune-shipments')->assertSuccessful();
+    expect($uncovered->fresh()->ship_to)->not->toBeNull();
+
+    $this->travelTo(CarbonImmutable::parse('2039-01-02 12:00'));
+    $this->artisan('inventory:prune-shipments')->assertSuccessful();
+    expect($uncovered->fresh()->ship_to)->toBeNull();
+    $this->travelBack();
+});
+
+it('runs a fixed number of queries whatever the number of shipments to empty', function () {
+    e14pShipped($this, '2026-04-03');
+
+    $count = function (): int {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $this->artisan('inventory:prune-shipments')->assertSuccessful();
+        DB::disableQueryLog();
+
+        return count(DB::getQueryLog());
+    };
+
+    $this->travelTo(CarbonImmutable::parse('2034-01-02 12:00'));
+    $one = $count();
+    $this->travelBack();
+
+    e14pShipped($this, '2026-05-03', "SN-C\nSN-D");
+    e14pShipped($this, '2026-06-03', "SN-E\nSN-F");
+    Shipment::query()->update(['carrier' => 'DHL']);
+
+    $this->travelTo(CarbonImmutable::parse('2034-01-02 12:00'));
+    expect($count())->toBe($one);
     $this->travelBack();
 });
 

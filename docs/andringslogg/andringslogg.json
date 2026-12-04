@@ -32,6 +32,14 @@
   ],
   "poster": [
     {
+      "id": "2026-12-05-villkor-1-9",
+      "datum": "2026-12-05T08:00:00+01:00",
+      "rubrik": "Villkor och biträdesavtal version 1.9",
+      "beskrivning": "Version 1.9 av villkoren och personuppgiftsbiträdesavtalet tar med Stripe i NONOX Connect, Återkommande intäkter, Planering, signering av alla slags dokument med bevarandetider, prisavtal, lager, inköp, attest, dokument och koncernredovisning, och integritetspolicyn beskriver Stripe och signering. Den gäller för nya kunder från 5 december 2026 och för befintliga kunder från 3 februari 2027. Ett befintligt företag som kopplar Stripe före dess godkänner version 1.9 med en ruta i kopplingen.",
+      "typ": "Förbättrat",
+      "omrade": "Connect/API"
+    },
+    {
       "id": "2026-11-27-prisuppdatering-tackningsgrad-filter",
       "datum": "2026-11-27T18:40:00+01:00",
       "rubrik": "Prisuppdatering efter täckningsgrad, med filter på leverantör och kundgrupp",

@@ -1,4 +1,5 @@
 @php
+    use App\Http\Controllers\LegalPageController;
     use App\Modules\Saas\Stripe\Actions\ConnectStripe;
     use App\Modules\Saas\Stripe\Models\StripeConnection;
     use App\Modules\Saas\Stripe\Models\StripeCustomerLink;
@@ -106,6 +107,20 @@
                         <x-ui.field for="stripe_key" :label="$active ? __('Byt nyckel') : __('Begränsad nyckel')" error="key" :hint="__('Nyckeln sparas krypterad och visas aldrig igen. NONOX sparar bara de fyra sista tecknen.')">
                             <input id="stripe_key" type="password" autocomplete="off" spellcheck="false" class="{{ $input }} font-mono" wire:model="key" placeholder="rk_live_…">
                         </x-ui.field>
+                        @if($agreementOptIn)
+                            <div data-testid="stripe-agreement">
+                                <label class="flex items-start gap-3">
+                                    <x-checkbox wire:model="acceptAgreement" class="mt-0.5" />
+                                    <span class="text-sm text-gray-700">{!! __('Jag godkänner :terms och :dpa version :version för företaget och intygar att jag får företräda företaget. De gäller då för företaget från i dag, i stället för från :date.', [
+                                        'terms' => '<a href="'.e(route('legal.terms')).'" target="_blank" rel="noopener" class="font-medium text-accent-600 underline">'.e(__('villkoren')).'</a>',
+                                        'dpa' => '<a href="'.e(route('legal.dpa')).'" target="_blank" rel="noopener" class="font-medium text-accent-600 underline">'.e(__('personuppgiftsbiträdesavtalet')).'</a>',
+                                        'version' => e(LegalPageController::VERSION),
+                                        'date' => e(LegalPageController::longDate(LegalPageController::EFFECTIVE)),
+                                    ]) !!}</span>
+                                </label>
+                                <p class="mt-1 text-sm text-gray-600">{{ __('Det är version :version som beskriver hur NONOX läser ditt Stripe-konto.', ['version' => LegalPageController::VERSION]) }} <a href="{{ route('changelog') }}#{{ LegalPageController::EFFECTIVE_NEW }}-villkor-{{ str_replace('.', '-', LegalPageController::VERSION) }}" target="_blank" rel="noopener" class="font-medium text-accent-600 underline" data-testid="stripe-agreement-changes">{{ __('Vad som ändras i version :version', ['version' => LegalPageController::VERSION]) }}</a></p>
+                            </div>
+                        @endif
                         <x-button type="submit" wire:loading.attr="disabled">{{ $active ? __('Byt nyckel') : __('Koppla Stripe') }}</x-button>
                     </form>
                 @elseif(! $active)

@@ -94,6 +94,10 @@ Route::get('/integritetspolicy', LegalPageController::class)->defaults('document
 Route::get('/villkor', LegalPageController::class)->defaults('document', 'terms')->name('legal.terms');
 Route::get('/personuppgiftsbitradesavtal', LegalPageController::class)->defaults('document', 'dpa')->name('legal.dpa');
 Route::get('/underbitraden', LegalPageController::class)->defaults('document', 'subprocessors')->name('legal.subprocessors');
+// Earlier versions of the terms, the DPA and the sub-processor list, frozen as published (docs/juridik/arkiv).
+Route::get('/villkor/version/{version}', [LegalPageController::class, 'archived'])->defaults('document', 'terms')->where('version', '1-7|1-8')->name('legal.termsVersion');
+Route::get('/personuppgiftsbitradesavtal/version/{version}', [LegalPageController::class, 'archived'])->defaults('document', 'dpa')->where('version', '1-7|1-8')->name('legal.dpaVersion');
+Route::get('/underbitraden/version/{version}', [LegalPageController::class, 'archived'])->defaults('document', 'subprocessors')->where('version', '1-7|1-8')->name('legal.subprocessorsVersion');
 Route::get('/egen-drift', LegalPageController::class)->defaults('document', 'selfHosting')->name('legal.selfHosting');
 Route::get('/tillganglighet', LegalPageController::class)->defaults('document', 'accessibility')->name('legal.accessibility');
 Route::get('/sakerhet', SecurityPageController::class)->name('security');

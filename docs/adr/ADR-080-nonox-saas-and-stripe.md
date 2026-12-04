@@ -496,7 +496,7 @@ lawyer pass on GDPR and VAT), Lead merges. Step 3b waits for the L-answers it na
 - **O3** Usage-based (metered) revenue: outside MRR with its own line (proposed), or inside?
 - **O4** Pauses: MRR 0 with "Paus"/"Återupptagen" and re-classified as churn after 12 months
   (proposed), or another period, or churn at once?
-- **O5** A Stripe App listing for one-click key generation: wanted, and is AI Reports Sweden AB
+- **O5** A Stripe App listing for one-click key generation: wanted, and is the operating company
   the party that registers it with Stripe, as for the other external agreements?
 - **O6** Closing: automatically on the 10th of the following month (proposed), another day, or
   only by a person?
@@ -831,10 +831,17 @@ transactions, payouts, fee accounts, series S, drafts and bank reconciliation
 ### Open
 
 - `TODO(verify)`: the exact permission labels in Stripe's restricted-key form (a sandbox key).
-- `TODO(legal-verify)`: the DPA's purpose list must name NONOX SaaS and Stripe before the
-  installation switch is turned on for the hosted service; whether the privacy policy needs a
-  version for Stripe (§8 asks for one; the legal documents and their version are done separately
-  after an owner decision). The balancing test is written in `registerforteckning.md` (review C7).
+- Resolved by legal version 1.9 (owner decision 2026-11-17): the DPA names NONOX SaaS and
+  Stripe, the terms name Stripe in NONOX Connect, and the privacy policy (1.9) and the
+  sub-processor page say Stripe is the company's own supplier. 1.9 applies to new customers from
+  2026-12-05 and to existing customers from 2027-02-03; an existing company that connects Stripe
+  before then accepts 1.9 with a checkbox in the connect form (`AgreementVersion`,
+  `company.agreement_accepted` with `via = stripe`; the company row is locked and re-read, and
+  a company already on 1.9 is left as it is). `teams.agreement_version` means the version a
+  person explicitly accepted (at creation or in such an opt-in), not the version that applies
+  today: a notice moves existing customers on its date without writing the column. Earlier
+  versions stay readable as frozen copies in `docs/juridik/arkiv/` (/villkor/version/1-8 etc.).
+  The balancing test is in `registerforteckning.md` (review C7).
 - Owner: whether the NONOX Connect switch is the company's (built) or the operator's (HQ).
 
 ### Review fixes 2026-11-15 (security and legal review of step 2)

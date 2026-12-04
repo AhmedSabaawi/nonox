@@ -1,5 +1,7 @@
 # Juridisk version 1.9: text om signering (utkast)
 
+**Införd i version 1.9 den 2026-12-04.** Avsnitt A och B är förda in i personuppgiftsbiträdesavtalet, C i integritetspolicyn och E i villkoren (version 1.9, publiceras 2026-12-05). Avsnitt C2 (kontrollsidan) och C3 (underskrift hos extern tjänst) är inte införda, eftersom funktionerna är avstängda i den driftade tjänsten; de förs in i den version som publiceras innan de slås på. Frågorna till juristen står nu i [fragor-till-jurist.md](fragor-till-jurist.md), frågorna 40–46. Filen finns kvar för C2 och C3 och för hänvisningarna i ADR-046.
+
 **UTKAST till juridisk version 1.9 – inte publicerat och inte granskat av jurist.** Skrivet
 2026-11-19 i paket S16 (ADR-046 tillägg 2026-11-18, lucka 11). Texten nedan ska föras in i
 personuppgiftsbiträdesavtalet och integritetspolicyn när version 1.9 publiceras (planerat

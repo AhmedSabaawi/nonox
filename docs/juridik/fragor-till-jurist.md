@@ -1,6 +1,6 @@
 # Frågor till jurist
 
-Senast uppdaterad 2026-11-01. Det här är alla öppna juridiska frågor om NONOX, samlade på ett ställe. Del A gäller dataskydd, AI, säkerhet och avtal och är numrerad i prioritetsordning. Del B samlar de frågor om bokföring, moms, skatt och lön som står som `TODO(legal-verify)` i koden och dokumentationen, med filreferenser.
+Senast uppdaterad 2026-12-04. Det här är alla öppna juridiska frågor om NONOX, samlade på ett ställe. Del A gäller dataskydd, AI, säkerhet och avtal och är numrerad i prioritetsordning. Del B samlar de frågor om bokföring, moms, skatt och lön som står som `TODO(legal-verify)` i koden och dokumentationen, med filreferenser.
 
 Svaren förs in i respektive dokument eller ADR, och frågan stryks här. Öppna beslut följs också upp som ärenden på GitHub.
 
@@ -164,6 +164,67 @@ Svaren förs in i respektive dokument eller ADR, och frågan stryks här. Öppna
 
 **34. Villkor för vidareanvändning av Bolagsverkets data.**
 *Fråga:* Vilka villkor gäller för data från API för värdefulla datamängder (licens, krav på källangivelse, krav på att återge uppgifterna korrekt), och räcker det att källan visas vid varje svar i formuläret? Får uppgifterna sparas i kundens register utan tidsgräns när användaren sparar formuläret? Gäller något särskilt för uppgifter där SCB är dataproducent (postadress, juridisk form)?
+
+### Planering och biträdesavtalet 1.9
+
+**36. Konsekvensbedömning för schemaläggning av personal.**
+*Bakgrund:* Biträdesavtalet 1.9 beskriver modulen Planering: pass, tillgänglighet, frånvaro som bara "Frånvarande", schemaförslag med delpoäng per föreslagen person, avbockade uppgifter, schemat över flera företag och meddelanden till personalen där den som planerar ser vem som har läst och bekräftat ([ADR-037](../adr/ADR-037-nonox-planering.md), tillägget 2026-11-17; meddelandena, paket P4, är byggda och förda in i 1.9 den 2026-12-04). De registrerade är anställda i beroendeställning. Avtalet säger att den personuppgiftsansvarige bör bedöma om en konsekvensbedömning krävs (artikel 35) och att biträdet hjälper till (punkt 7), men inte att en sådan krävs.
+*Fråga:* Kräver schemaförslagen, avbockningarna eller läskvittona en konsekvensbedömning enligt artikel 35 (IMY:s förteckning: systematisk övervakning av anställda, utvärdering av personer i beroendeställning)? Ska avtalet säga det tydligare, och ska tjänsten visa en upplysning när modulen eller schemaförslagen slås på?
+*Varför det spelar roll:* Arbetsgivaren ansvarar för bedömningen; ett biträdesavtal som är för vagt kan göra att ingen gör den.
+
+**37. Planering under version 1.7 och 1.8.**
+*Bakgrund:* Modulen Planering används redan av kunder som har godkänt villkoren och biträdesavtalet 1.7 eller 1.8. De versionerna nämner inte modulen; ändamålet är "Att tillhandahålla tjänsten" med en uppräkning av moduler där Planering saknas. Version 1.9, som räknar upp Planering, gäller för befintliga kunder först från 3 februari 2027.
+*Fråga:* Räcker "Att tillhandahålla tjänsten", tillsammans med att kunden själv slår på modulen (avtalet punkt 2: "de val den personuppgiftsansvarige gör i tjänsten utgör instruktionerna"), som dokumenterad instruktion enligt artikel 28.3 a fram till dess? Eller behöver de kunder som använder Planering godkänna 1.9 tidigare, till exempel med en ruta när modulen slås på, som för Stripe?
+*Varför det spelar roll:* Biträdet får bara behandla personuppgifter enligt dokumenterade instruktioner, och uppräkningen i avtalet kan läsas som uttömmande.
+
+**38. Schemat över flera företag och ändamålsbegränsningen.**
+*Bakgrund:* Den som får se schemat i flera av sina företag kan se veckans pass i dem bredvid varandra (`/mina-foretag/schema`). NONOX varnar när samma person, igenkänd genom samma inloggning, har överlappande pass eller för kort dygnsvila mellan två av företagen. Passen samlades in av varje företag för dess egen planering (registerförteckningen, "Planering: schema över flera företag"; `app/Domain/Firm/ChainSchedule.php`).
+*Fråga:* Är det förenligt med ändamålet för insamlingen (artikel 6.4) att läsa en anställds pass i ett annat företag för kontrollen av arbetstidsreglerna? Vilken information enligt artikel 13 behöver anställda med en inloggning i flera företag få, och av vilket företag?
+*Varför det spelar roll:* Varje företag är personuppgiftsansvarigt för sina egna pass; kontrollen läser över gränsen mellan dem.
+
+### Signering, ERP och prisavtal i biträdesavtalet 1.9
+
+Frågorna 40–46 fördes över från utkastet till 1.9 om signering (`docs/juridik/utkast-1.9-signering.md`) när texten fördes in i biträdesavtalet och integritetspolicyn 2026-12-04. Underlag: registerförteckningen (avsnitt B, signering) och [ADR-046](../adr/ADR-046-crm-signing.md).
+
+**39. Det som byggdes mellan 1.8 och 1.9 under version 1.7 och 1.8.**
+*Bakgrund:* Mellan 17 november och 4 december 2026 togs signering för alla dokumenttyper (flera undertecknare, kopiemottagare, kontroll med kod, massutskick, mallar, bevarandetider, registerutdrag och radering), ERP-funktionerna (inköpsanmodan, attestflöden, försändelser, dokument, koncernredovisning, behörighet per enhet), prisavtal och meddelanden till personalen i Planering i drift. Biträdesavtalet 1.9 beskriver dem; för befintliga kunder gäller 1.9 först från 3 februari 2027, och 1.7 och 1.8 nämner dem inte. Körjournal, Kök, lager, inköp och tillverkning användes redan under 1.7 och 1.8 utan att avtalet nämnde dem.
+*Fråga:* Samma fråga som 37: räcker "Att tillhandahålla tjänsten" och kundens eget val att använda funktionen som dokumenterad instruktion (artikel 28.3 a) fram till dess, eller behöver kunderna godkänna 1.9 tidigare för någon av funktionerna, till exempel signering av egna dokument som kan vara anställningsavtal?
+*Varför det spelar roll:* Uppräkningen i avtalet kan läsas som uttömmande.
+
+**40. Standardtiden 10 år för signerade dokument.**
+*Bakgrund:* Signerade dokument som inte är räkenskapsinformation sparas förvalt 10 år (den allmänna preskriptionstiden, preskriptionslagen 2 §), och företaget kan välja 7–25 år.
+*Fråga:* Håller förvalet mot lagringsminimeringen i artikel 5.1 e, och är spannet 7–25 år rimligt?
+*Varför det spelar roll:* Tiden står i biträdesavtalet 1.9.
+
+**41. Är signerade avtal räkenskapsinformation?**
+*Fråga:* Är alla signerade avtal i CRM räkenskapsinformation (bokföringslagen 5 kap. 7 §), eller bara de som har betydelse för en affärshändelse? NONOX räknar signerade offerter, avtal och ÄTA som räkenskapsinformation.
+
+**42. Signeringar som inte blev klara.**
+*Fråga:* Räcker 12 månader för en signering där några men inte alla hann signera, särskilt en som gick ut när två av tre hade signerat: en part som signerat kan hävda ett bindande anbud enligt avtalslagen.
+
+**43. Golvet för räkenskapsinformation med kontantmetoden.**
+*Fråga:* Flyttar en betalning som bokförs enligt kontantmetoden i ett senare räkenskapsår golvet för hur länge det signerade dokumentet sparas? NONOX räknar med den, för säkerhets skull.
+
+**44. Uppladdade dokument som aldrig skickas.**
+*Fråga:* Kan ett uppladdat dokument som aldrig skickas för signering gallras efter 90 dagar, som biträdesavtalet 1.9 säger?
+
+**45. Massutskick för signering.**
+*Bakgrund:* Villkoren 1.9 förbjuder massutskick för signering för marknadsföring utan stöd i marknadsföringslagen och för skräppost. Åtkomstkoderna i en uppladdad fil sparas krypterade tills signeringen har skickats; resultatlistan utan adresser sparas tolv månader.
+*Fråga:* Räcker förbudet i villkoren och skyddet för åtkomstkoderna, och är tolv månader för resultatlistan rimligt?
+
+**46. Underskrift med BankID eller annan extern tjänst, kontrollsidan och försegling.**
+*Bakgrund:* Funktionerna är byggda men avstängda i den driftade tjänsten och beskrivs inte i 1.9. Utkasttexterna finns i `docs/juridik/utkast-1.9-signering.md`, avsnitt C2 och C3.
+*Fråga:* (a) Är en signeringstjänst med BankID, eller en tjänst för underskrift (CSC API v2) som företaget själv har avtal med, företagets personuppgiftsbiträde eller självständigt personuppgiftsansvarig, och vad gäller om driftbolaget sluter avtalet och tar betalt via NONOX Connect (underbiträde eller förmedling)? (b) Räcker meningarna i C3 som information till undertecknaren (artikel 13 och 14) när tjänsten lägger ett personnummer i certifikatet och certifikatet följer med till alla mottagare? (c) Är svaret på kontrollsidan (företagets namn, antal undertecknare och kontrollsätt) personuppgifter för den som har filen, särskilt när företagsnamnet är en enskild näringsidkares namn, och håller intresseavvägningen enligt artikel 6.1 f? (d) Är kontrollsidan en tjänst för validering, eller förseglingen med företagets nyckel hos driftbolaget en förvaltning av utrustning för stämplar på distans, som är en betrodd tjänst enligt eIDAS artikel 3.16 i lydelsen enligt förordning (EU) 2024/1183 (se också artikel 3.41)? Verifiera punkterna mot den konsoliderade texten.
+*Varför det spelar roll:* Funktionerna slås inte på förrän frågorna är besvarade (ägarbeslut 2026-11-18).
+
+**47. Godkännanden under lägsta täckningsgrad.**
+*Bakgrund:* När ett företag kräver godkännande av priser under sin lägsta täckningsgrad sparas vem som begärde och vem som godkände eller avslog, när och ett skäl i fritext (högst 500 tecken), för varje version av en faktura, offert eller order (`price_floor_approvals`, ADR-082 P7). Raderna kan inte tas bort av appen och har ingen gallring.
+*Fråga:* Hur länge får godkännandena och skälen sparas (artikel 5.1 e)? Är ett godkännande av en utfärdad faktura behandlingshistorik som ska sparas som räkenskapsinformation, och ska skälet tas bort tidigare?
+*Varför det spelar roll:* Biträdesavtalet 1.9 och lagringstiderna säger att godkännandena sparas så länge företagets uppgifter finns i tjänsten och inte gallras; någon tid är inte bestämd.
+
+**48. Namn på den som gjorde något i en koncern.**
+*Bakgrund:* Konsolideringens körlogg och koncernjournalen visar namnet på den som körde eller bokade för dem som får se koncernen, också i de andra företagen i koncernen (ADR-081 E24, E25). Varje företag är eget personuppgiftsansvarigt.
+*Fråga:* Är det ett utlämnande mellan personuppgiftsansvariga som behöver en egen grund eller information enligt artikel 13, eller räcker biträdesavtalets beskrivning och att användaren själv arbetar i koncernens företag?
 
 ## Del B. Bokföring, moms, skatt och lön (TODO(legal-verify) i koden)
 

@@ -543,8 +543,11 @@ is its own ledger, ADR-039), valuation per batch.
   string. The delivery note (`inventory.shipments.deliveryNote`) has no prices.
 - **Retention and erasure** (review): `inventory:prune-shipments` runs nightly
   (04:38). A shipped shipment keeps `ship_to`, `carrier` and `tracking_number`
-  to the end of the seventh calendar year after `shipped_at`, then they are
-  emptied (packages, lots and serials stay); a cancelled shipment is deleted
+  for seven years after the end of the calendar year in which the fiscal year
+  containing `shipped_at` ended (BFL 7 kap. 2 §; without such a fiscal year the
+  second year after shipping is taken as its end, the latest an 18-month fiscal
+  year can end, so nothing is emptied early;
+  addendum 2026-12-04, legal review of 1.9), then they are emptied (packages, lots and serials stay); a cancelled shipment is deleted
   90 days after it was cancelled. `TODO(legal-verify)`: seven years assumes the
   delivery note is räkenskapsinformation. `EraseRegisterEntry::customer`
   counts a shipment as use (the customer is anonymised, never deleted) and

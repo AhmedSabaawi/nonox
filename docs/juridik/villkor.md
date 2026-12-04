@@ -1,6 +1,10 @@
 # Allmänna villkor för NONOX
 
-Version {version} · gäller från {datum}
+Version {version} · {giltighet}
+
+{tidigare}
+
+<!-- Open source-mall: texten är skriven för den driftade tjänsten på nonox.app och är inte granskad av jurist. Den som använder texten i sin egen verksamhet, eller kör NONOX i egen drift med egna villkor, ska låta en jurist kontrollera den först. -->
 
 Villkoren gäller när ett företag (**Kunden**) använder tjänsten NONOX som {foretag} ({orgnr}) driftar på {webbplats}. Den som godkänner villkoren intygar att hen får företräda Kunden. Tjänsten är till för företag, föreningar och andra som använder den i sin verksamhet, inte för konsumenter.
 
@@ -12,7 +16,7 @@ Villkoren gäller bara den driftade tjänsten. Den som laddar ner NONOX och kör
 
 NONOX är ett bokförings-, fakturerings- och lönesystem med öppen källkod (AGPL-3.0). NONOX är ett initiativ med öppen källkod, och programvaran tillhandahålls i befintligt skick. Vi driftar den, säkerhetskopierar Kundens uppgifter dagligen och installerar uppdateringar.
 
-I tjänsten ingår alla moduler och NONOX API, som Kunden kan använda för att koppla egna program och AI-assistenter till sina uppgifter (avsnitt 7). Kopplingar till andra aktörer som tar betalt av oss när Kunden använder dem, NONOX Connect, är ett tillägg som Kunden själv väljer och betalar för separat (avsnitt 5).
+I tjänsten ingår alla moduler och NONOX API, som Kunden kan använda för att koppla egna program och AI-assistenter till sina uppgifter (avsnitt 7). Kopplingar till andra aktörer, NONOX Connect, är tillägg som Kunden själv väljer. Tar leverantören betalt av oss för en koppling betalar Kunden för den separat (avsnitt 5).
 
 ## 2. Kundens ansvar
 
@@ -26,6 +30,8 @@ Kunden ansvarar för vilka användare som får tillgång och med vilken roll, oc
 
 Skickar Kunden utskick eller mejl med mall från CRM ansvarar Kunden för att de följer marknadsföringslagen och dataskyddsförordningen: att det finns stöd i lag för att skicka till varje mottagare, till exempel samtycke eller kundundantaget, att innehållet är korrekt och att den som inte vill ha fler utskick tas bort. Utskick får inte användas för skräppost, och inte till köpta eller hyrda adresslistor eller till adresser som samlats in automatiskt, till exempel från webbplatser. Vi får pausa Kundens utskick när mottagarna klagar eller adresser studsar över de gränser som e-posttjänsterna tillämpar, eller vid missbruk, och meddelar Kunden när det sker.
 
+Massutskick för signering får inte användas för marknadsföring utan stöd i marknadsföringslagen eller för skräppost.
+
 ## 3. Personuppgifter
 
 När Kunden lägger in personuppgifter är Kunden personuppgiftsansvarig och vi personuppgiftsbiträde. [Personuppgiftsbiträdesavtalet]({pub}) är en del av dessa villkor och godkänns när företaget skapas. Hur vi själva behandlar personuppgifter beskrivs i [integritetspolicyn]({integritet}).
@@ -38,7 +44,7 @@ Priset för tjänsten framgår av {webbplats}#priser vid beställningen och avse
 
 ## 5. NONOX Connect
 
-NONOX Connect är kopplingar till andra aktörer som tar betalt av oss när Kunden använder dem, till exempel e-faktura genom Peppol, Skatteverkets tjänster för deklarationer och skattekontot, och bankkopplingar. Vilka kopplingar som finns, och vad var och en kostar, visas i tjänsten.
+NONOX Connect är kopplingar till andra aktörer som Kunden själv slår på, till exempel e-faktura genom Peppol, Skatteverkets tjänster för deklarationer och skattekontot, bankkopplingar och Stripe. Tar leverantören betalt av oss när Kunden använder kopplingen betalar Kunden det priset plus påslaget nedan; tar leverantören inget betalt kostar kopplingen ingenting. Vilka kopplingar som finns, och vad var och en kostar, visas i tjänsten.
 
 - **Kunden väljer.** En koppling är avstängd tills Kunden själv slår på den, och Kunden kan stänga av den när som helst. En avstängd koppling kostar ingenting.
 - **Pris: leverantörens pris plus 10 %.** För varje koppling betalar Kunden det som leverantören tar betalt av oss för Kundens användning, till exempel per meddelande, per konto eller per månad, och ett påslag på 10 % av det beloppet. Innan Kunden slår på en koppling visar vi leverantörens pris och påslaget var för sig. Fakturan anger samma sak. Priserna är exklusive moms.
@@ -58,7 +64,7 @@ Funktioner som är märkta Beta i tjänsten är nya och inte färdigprövade. De
 
 Med NONOX API kan Kunden koppla egna program, integrationer och AI-assistenter till sina uppgifter, med en nyckel eller en app som Kunden själv skapar, väljer behörigheter för och kan återkalla när som helst.
 
-En AI-assistent som Kunden kopplar genom NONOX:s MCP-server kan läsa det som nyckeln tillåter, skapa utkast och lägga till kunder, artiklar och leverantörer. Den kan aldrig bokföra, skicka eller betala något; det gör en person i NONOX. MCP-servern är en Betafunktion.
+En AI-assistent som Kunden kopplar genom NONOX:s MCP-server (inte tillgänglig ännu) kan läsa det som nyckeln tillåter, skapa utkast och lägga till kunder, artiklar och leverantörer. Den kan aldrig bokföra, skicka eller betala något; det gör en person i NONOX. MCP-servern är en Betafunktion.
 
 Vilken AI-assistent och vilken leverantör Kunden använder väljer Kunden själv. Leverantören tar emot uppgifterna enligt Kundens eget avtal med den, se [integritetspolicyn]({integritet}) och [biträdesavtalet]({pub}). Vi ansvarar inte för vad ett program eller en AI-assistent som Kunden har kopplat gör med uppgifterna, eller för dess svar och förslag.
 
