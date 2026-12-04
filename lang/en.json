@@ -15184,5 +15184,9 @@
     "Begränsar uppdateringen till kundgruppens prislista och kampanjer riktade till den. Gäller inte grundpriserna.": "Limits the update to the customer group's price list and the campaigns aimed at it. Does not apply to base prices.",
     "Alla kundgrupper": "All customer groups",
     "Önskad täckningsgrad i procent": "Wanted contribution margin in percent",
-    "30 ger ett pris där 30 % av priset exklusive moms blir kvar efter inköpspriset. Samma beräkning som lägsta täckningsgrad. Artiklar utan inköpspris hoppas över och visas i förhandsgranskningen.": "30 gives a price where 30 % of the price excluding VAT is left after the purchase price. Same calculation as the lowest contribution margin. Articles without a purchase price are skipped and shown in the preview."
+    "30 ger ett pris där 30 % av priset exklusive moms blir kvar efter inköpspriset. Samma beräkning som lägsta täckningsgrad. Artiklar utan inköpspris hoppas över och visas i förhandsgranskningen.": "30 gives a price where 30 % of the price excluding VAT is left after the purchase price. Same calculation as the lowest contribution margin. Articles without a purchase price are skipped and shown in the preview.",
+    "Skattetabellens kolumn efter födelseår": "Tax table column by year of birth",
+    "Födda :year": "Born :year",
+    "kolumn :column": "column :column",
+    "Kolumn :column används för personer födda :year i stället för kolumn :card på anställdkortet.": "Column :column is used for people born :year instead of column :card on the employee card."
 }

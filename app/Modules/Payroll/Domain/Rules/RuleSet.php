@@ -65,6 +65,15 @@ final class RuleSet
     ];
 
     /**
+     * Keys only some years have. Without a version for the date the run goes
+     * on without them; a version that exists but is not checked blocks the
+     * run like a required key (PAYROLL_MODULE.md B.6).
+     */
+    public const array OPTIONAL_KEYS = [
+        'tax.table_column_by_birth_year',
+    ];
+
+    /**
      * @param  Collection<string, PayrollRuleVersion>  $verified  by key
      * @param  list<string>  $unverified  keys that exist only unverified
      */
@@ -113,14 +122,44 @@ final class RuleSet
     }
 
     /**
-     * The required keys that cannot be used on this date, for the run's
-     * checklist.
+     * The value of an optional key, or null when the key has no version on
+     * this date.
+     *
+     * @throws MissingPayrollRuleException when a version exists but is not checked
+     */
+    public function optional(string $key): mixed
+    {
+        if (! $this->verified->has($key) && ! in_array($key, $this->unverified, true)) {
+            return null;
+        }
+
+        return $this->get($key);
+    }
+
+    /**
+     * The required keys that cannot be used on this date, and the optional
+     * keys that have a version not checked yet, for the run's checklist.
      *
      * @return list<string>
      */
     public function missing(): array
     {
-        return array_values(array_filter(self::REQUIRED_KEYS, fn (string $key): bool => ! $this->verified->has($key)));
+        return [
+            ...array_values(array_filter(self::REQUIRED_KEYS, fn (string $key): bool => ! $this->verified->has($key))),
+            ...array_filter(self::OPTIONAL_KEYS, fn (string $key): bool => in_array($key, $this->unverified, true)),
+        ];
+    }
+
+    /**
+     * The keys the rules page and the year view show: every required key,
+     * and the optional keys that have a version among $keysWithVersions.
+     *
+     * @param  array<array-key, int|string>  $keysWithVersions
+     * @return list<string>
+     */
+    public static function shownKeys(array $keysWithVersions): array
+    {
+        return [...self::REQUIRED_KEYS, ...array_filter(self::OPTIONAL_KEYS, fn (string $key): bool => in_array($key, $keysWithVersions, true))];
     }
 
     /**

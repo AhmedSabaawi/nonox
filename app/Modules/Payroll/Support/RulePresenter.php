@@ -60,6 +60,7 @@ final class RulePresenter
         'tax.one_off' => 'Skatt på engångsbelopp',
         'tax.one_off_without_regular_salary' => 'Skatt på engångsbelopp utan fast lön',
         'tax.side_income' => 'Skatt på sidoinkomst',
+        'tax.table_column_by_birth_year' => 'Skattetabellens kolumn efter födelseår',
     ];
 
     /**
@@ -129,6 +130,7 @@ final class RulePresenter
                 : [self::say('Gäller inte under perioden')],
             'tax.rounding' => [($value['mode'] ?? null) === 'DOWN_TO_KRONA' ? self::say('Till hela kronor, ören faller bort') : (string) ($value['mode'] ?? '')],
             'tax.one_off' => self::oneOff($value),
+            'tax.table_column_by_birth_year' => array_map(fn (mixed $band): string => self::columnBand((array) $band), (array) ($value['bands'] ?? [])),
             'agi.deadlines' => [
                 self::say('Beskattningsunderlag för moms upp till 40 miljoner kr: :dates', ['dates' => implode(', ', array_map(fn (mixed $date): string => (string) $date, (array) ($value['turnover_up_to_40_msek'] ?? [])))]),
                 self::say('Beskattningsunderlag för moms över 40 miljoner kr: den :day:e i månaden', ['day' => $value['turnover_over_40_msek_declare_day'] ?? '']),
@@ -203,6 +205,18 @@ final class RulePresenter
             : self::say('Födda :to eller tidigare', ['to' => $band['born_to']]);
 
         return "{$born}: ".self::percent((int) $band['bp']);
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $band
+     */
+    private static function columnBand(array $band): string
+    {
+        $born = (int) $band['born_from'] === (int) $band['born_to']
+            ? self::say('Födda :year', ['year' => $band['born_from']])
+            : self::say('Födda :from–:to', ['from' => $band['born_from'], 'to' => $band['born_to']]);
+
+        return $born.': '.self::say('kolumn :column', ['column' => $band['column']]);
     }
 
     /**

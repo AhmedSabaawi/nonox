@@ -264,8 +264,9 @@ it('downloads the tables from Skatteverket\'s open data, page by page, into the 
 it('says when Skatteverket has not published the year, and refuses rows it cannot read', function () {
     Http::fake([TaxTableOpenData::URL.'*' => Http::sequence()
         ->push(['resultCount' => 0, 'results' => []])
-        ->push(['resultCount' => 1, 'results' => [
-            ['år' => '2029', 'tabellnr' => '33', 'antal dgr' => '30B', 'inkomst fr.o.m.' => '1', 'inkomst t.o.m.' => '', 'kolumn 1' => '0', 'kolumn 2' => '0', 'kolumn 3' => '0', 'kolumn 4' => '0', 'kolumn 5' => '0', 'kolumn 6' => '0', 'kolumn 7' => '12'],
+        ->push(['resultCount' => 2, 'results' => [
+            ['år' => '2029', 'tabellnr' => '33', 'antal dgr' => '30B', 'inkomst fr.o.m.' => '1', 'inkomst t.o.m.' => '100', 'kolumn 1' => '0', 'kolumn 2' => '0', 'kolumn 3' => '0', 'kolumn 4' => '0', 'kolumn 5' => '0', 'kolumn 6' => '0', 'kolumn 7' => ''],
+            ['år' => '2029', 'tabellnr' => '33', 'antal dgr' => '30B', 'inkomst fr.o.m.' => '101', 'inkomst t.o.m.' => '', 'kolumn 1' => '0', 'kolumn 2' => '0', 'kolumn 3' => '0', 'kolumn 4' => '0', 'kolumn 5' => '0', 'kolumn 6' => '0', 'kolumn 7' => '12'],
         ]]),
     ]);
 

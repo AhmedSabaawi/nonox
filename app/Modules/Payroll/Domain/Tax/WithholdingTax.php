@@ -9,6 +9,7 @@ use App\Modules\Payroll\Domain\Rules\RuleSet;
 use App\Modules\Payroll\Support\Tax\TaxTableLookup;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
+use Carbon\CarbonImmutable;
 use InvalidArgumentException;
 
 /**
@@ -56,6 +57,41 @@ final class WithholdingTax
             'interval' => [$row['income_from'], $row['income_to']],
             'percent' => $row['value'],
         ]);
+    }
+
+    /**
+     * The table column for pay to an employee: the column a band of the rule
+     * tax.table_column_by_birth_year gives for the birth year, otherwise the
+     * column on the employee card. The rule exists only for years where
+     * Skatteverket ties a column to a birth year (from 2027: a new column for
+     * pay to people born 1960, Skatteverket "Skattetabeller", read
+     * 2026-12-04); for other years the card's column is used as before.
+     * TODO(legal-verify): Skatteverket had not stated the new column's
+     * number on 2026-12-04 (7 is assumed in the 2027 rule file), and whether
+     * it replaces every column on the card (it is stated for "lön, arvoden
+     * och andra ersättningar") is unconfirmed.
+     *
+     * @return array{column: int, rule: ?int}
+     *
+     * @throws MissingPayrollRuleException when the year's rule exists but is not checked
+     */
+    public function column(int $cardColumn, CarbonImmutable $birthDate, RuleSet $rules): array
+    {
+        $value = $rules->optional('tax.table_column_by_birth_year');
+
+        if ($value === null) {
+            return ['column' => $cardColumn, 'rule' => null];
+        }
+
+        foreach ((array) ((array) $value)['bands'] as $band) {
+            $band = (array) $band;
+
+            if ($birthDate->year >= (int) $band['born_from'] && $birthDate->year <= (int) $band['born_to']) {
+                return ['column' => (int) $band['column'], 'rule' => $rules->version('tax.table_column_by_birth_year')->id];
+            }
+        }
+
+        return ['column' => $cardColumn, 'rule' => null];
     }
 
     /**

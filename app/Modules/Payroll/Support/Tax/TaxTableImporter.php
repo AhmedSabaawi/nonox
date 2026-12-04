@@ -16,11 +16,16 @@ use InvalidArgumentException;
 final class TaxTableImporter
 {
     /**
+     * A seventh column is read when the year's record layout with seven
+     * columns is published (TaxTableFile::SEVEN_COLUMN_LAYOUTS), or when the
+     * contents were written by TaxTableOpenData from Skatteverket's open
+     * data ($fromOpenData), whose rows name each column.
+     *
      * @return array{rows: int, tables: int}
      */
-    public function import(int $year, string $fileName, string $contents): array
+    public function import(int $year, string $fileName, string $contents, bool $fromOpenData = false): array
     {
-        $rows = TaxTableFile::parse($contents);
+        $rows = TaxTableFile::parse($contents, $fromOpenData || array_key_exists($year, TaxTableFile::SEVEN_COLUMN_LAYOUTS));
 
         if ($rows === []) {
             throw new InvalidArgumentException('The file holds no tax tables.');

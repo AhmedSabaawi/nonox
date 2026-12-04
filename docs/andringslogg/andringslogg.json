@@ -32,6 +32,14 @@
   ],
   "poster": [
     {
+      "id": "2026-12-04-skattetabell-kolumn-7",
+      "datum": "2026-12-04T19:45:00+01:00",
+      "rubrik": "Ny kolumn i skattetabellerna 2027 för personer födda 1960",
+      "beskrivning": "Skatteverket inför en ny kolumn i skattetabellerna från 1 januari 2027 för lön till personer födda 1960, och NONOX kan nu läsa in den från Skatteverkets öppna data. För lön som betalas ut 2027 används kolumn 7 för anställda födda 1960 när regeln *Skattetabellens kolumn efter födelseår* är kontrollerad under Lön → Regler. Lön som betalas ut 2026 räknas som förut.",
+      "typ": "Förbättrat",
+      "omrade": "Lön"
+    },
+    {
       "id": "2026-12-04-loneaar-2027-nya-varden",
       "datum": "2026-12-04T19:00:00+01:00",
       "rubrik": "Fler värden för löneåret 2027 att kontrollera",

@@ -531,3 +531,35 @@ finding and the GitHub issue.
   payment lowering the contribution basis (61 kap. 11 § through 2 kap. 10 a
   §); avgiftsfri fuel (ruta 134) has no 098 of its own, so the payment
   lowers 134.
+
+## Addendum 2026-12-04: a seventh tax table column from 2027
+
+- **Source.** Skatteverket, "Skattetabeller" (read 2026-12-04): "Ny kolumn
+  införs i skattetabellerna 1 januari 2027. Kolumnen ska användas vid
+  utbetalning av lön, arvoden och andra ersättningar till personer som är
+  födda 1960." The page does not give the column's number. The 2023 tables
+  also had a column 7 (pay to people who had turned 65 but not 66), with the
+  record layout "Postbeskrivning allmänna tabeller – 7 kolumner"
+  (2022-10-27): column 7 at position 50, five characters. The 2026 layout
+  (postbeskrivning allmänna tabeller 2026) has six columns, positions 20–49.
+  The open data (RowStore dataset 88320397-…) has a field "kolumn 7" on every
+  row: filled for 2023, empty for 2024–2026.
+- **Decision.** `TaxTableOpenData` writes a seventh field when "kolumn 7" is
+  filled on every row of the year (a year with it on only some rows is
+  refused). `TaxTableFile::parse` accepts six or seven columns, the same on
+  every line; a seventh column is read only for the open-data import or for
+  a year listed in `TaxTableFile::SEVEN_COLUMN_LAYOUTS` (2023 only). A 2027
+  text file with seven columns is refused until Skatteverket's 2027
+  postbeskrivning confirms position 50 (`TODO(legal-verify)`).
+- **Column choice.** The column stays on the employee card. A new optional
+  rule `tax.table_column_by_birth_year` (`RuleSet::OPTIONAL_KEYS`) gives a
+  column per birth-year band; it exists only in the 2027 rule file (born
+  1960 → 7, unverified). When it covers the payment date and the birth year,
+  `WithholdingTax::column` replaces the card's column for table withholding
+  and one-off tax (not a jämkning decision's column), and the explanation
+  records `card_column` and `column_rule`. An unchecked version blocks the
+  run and is listed under Lön → Regler; without a version (2023–2026) the
+  card's column is used as before.
+- `TODO(legal-verify)`: the new column's number (7 is assumed); whether it
+  replaces every card column for people born 1960; the 2027 engångsbelopp
+  table for the new column (`tax.one_off`, pending).

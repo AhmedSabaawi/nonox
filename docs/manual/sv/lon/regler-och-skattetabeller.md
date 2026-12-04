@@ -69,6 +69,17 @@ Saknas tabellen och kolumnen för en anställd det året stoppas lönekörningen
 
 Skatteavdraget på lönebeskedet visar vilken tabell, kolumn och inkomst som användes.
 
+### Ny kolumn 2027 för personer födda 1960
+
+Från 1 januari 2027 får skattetabellerna en ny kolumn. Skatteverket skriver att den ska användas för lön, arvoden och andra ersättningar till personer som är födda 1960. NONOX läser in den sjunde kolumnen från Skatteverkets öppna data.
+
+För lön som betalas ut 2027 väljer NONOX själv kolumn 7 för anställda födda 1960, i stället för kolumnen på den anställda. Det sker först när regeln **Skattetabellens kolumn efter födelseår** är kontrollerad under **Lön → Regler**. Fram till dess stoppas lönekörningen. Ett jämkningsbeslut med en egen tabell och kolumn gäller fortfarande före regeln. I lönekörningen syns en varning om att kolumn 7 användes i stället för kolumnen på anställdkortet.
+
+> [!WARNING]
+> Skatteverket hade den 4 december 2026 inte skrivit vilket nummer den nya kolumnen får. Kontrollera i 2027 års tabeller att det är kolumn 7 innan du markerar regeln som kontrollerad.
+
+För lön som betalas ut 2026 och tidigare används kolumnen på den anställda som förut.
+
 ## Vanliga frågor
 
 **Måste vi kontrollera reglerna varje år?**

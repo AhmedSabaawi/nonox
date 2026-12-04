@@ -356,6 +356,24 @@
             "source_url": "https://www.fora.se/foretag/kostnad-och-faktura/prislistor/prislista-2027---foretag-med-kollektivavtal/",
             "source_quote": "Företag som är medlem i Svenskt Näringsliv: 0,55 procent. Övriga företag: 0,95 procent.",
             "source_read_on": "2026-12-04"
+        },
+        {
+            "key": "tax.table_column_by_birth_year",
+            "valid_from": "2027-01-01",
+            "valid_to": "2027-12-31",
+            "value": {
+                "bands": [
+                    {
+                        "born_from": 1960,
+                        "born_to": 1960,
+                        "column": 7
+                    }
+                ],
+                "note": "Skatteverket: \"Ny kolumn införs i skattetabellerna 1 januari 2027 ... Tillägget beror på att åldersgränsen för det förhöjda grundavdraget höjs, medan åldersgränsen för jobbskatteavdraget för seniorer är oförändrat.\" TODO(legal-verify): the page does not number the new column; 7 is assumed (the tables have six columns 2024–2026, and the open data has a field \"kolumn 7\"). Confirm against the 2027 tables before checking this rule."
+            },
+            "source_url": "https://www.skatteverket.se/foretag/arbetsgivare/arbetsgivaravgifterochskatteavdrag/skattetabeller.4.96cca41179bad4b1aa8a46.html",
+            "source_quote": "Kolumnen ska användas vid utbetalning av lön, arvoden och andra ersättningar till personer som är födda 1960.",
+            "source_read_on": "2026-12-04"
         }
     ],
     "pending": [

@@ -4,8 +4,8 @@ Systemdokumentation och behandlingshistorik enligt bokföringslagen och BFNAR
 2013:2 (`AGENTS.md` §10). Dokumentet beskriver hur systemet faktiskt fungerar i
 den här versionen och uppdateras i varje ändring som påverkar bokföringen.
 
-- Version: 0.162
-- Datum: 2026-11-26
+- Version: 0.163
+- Datum: 2026-12-04
 - Omfattning: företag, kontoplan, räkenskapsår, verifikationsserier,
   verifikationer och bokföring, underlag, konteringsmallar, rättelser,
   kontroll av huvudboken, ingående balanser, SIE-export och SIE-import,
@@ -5052,6 +5052,22 @@ lönebeskeden låsta i databasen.
   antal tabeller); till skillnad från lönereglerna är de ingen tolkning som
   en person måste godkänna, men varje företag får notisen och kontrollerar
   de anställdas tabell och kolumn.
+  Tabellerna har sex kolumner 2024–2026. 2023 hade de sju, och från 1 januari
+  2027 inför Skatteverket en ny kolumn för lön, arvoden och andra ersättningar
+  till personer födda 1960 (version 0.163). Öppna data har fältet "kolumn 7"
+  och läses med sju kolumner när fältet är ifyllt på varje rad. En textfil med
+  sju kolumner läses bara för ett år vars postbeskrivning med sju kolumner är
+  publicerad (2023: kolumn 7 på position 50, fem tecken); för 2027 var den inte
+  publicerad 2026-12-04, så 2027 läses tills vidare från öppna data. Vilken
+  kolumn en person ska ha efter sitt födelseår styrs av regeln "Skattetabellens kolumn efter
+  födelseår" (2027: födda 1960 får kolumn 7). Den finns bara de år Skatteverket
+  knyter en kolumn till ett födelseår, ersätter då kolumnen på anställdkortet
+  (men inte kolumnen i ett jämkningsbeslut), skrivs i skatteförklaringen och
+  som en varning i lönekörningen, och stoppar lönekörningen tills den är
+  kontrollerad i Lön → Regler. Skatteverket hade inte angett den nya
+  kolumnens nummer 2026-12-04; att den är kolumn 7 ska bekräftas mot 2027 års
+  tabeller innan regeln kontrolleras. Övriga år används kolumnen på anställdkortet
+  som förut.
 
 Nyckeltal för lön visas överst på alla lönesidor för den som får se lönen:
 månadens lönekostnad (bruttolön och arbetsgivaravgifter för attesterade
@@ -7165,3 +7181,4 @@ påverkar bokföringen och fakturan:
 | 0.160 | 2026-11-22 | Underskrift hos extern tjänst (ADR-046 tillägg, lucka 12, paket S17): en undertecknare kan skriva under hos en tjänst med Cloud Signature Consortiums API v2 som företaget har lagt in; underskriften (PAdES) läggs in i undertecknarens version, som sparas som `AFTER_SIGNER`, och hashkedjan får `PROVIDER_SIGNED`. Avstängd tills den slås på för installationen. Ingenting bokförs och ingen verifikation, numrering eller hashkedja för bokföringen ändras. |
 | 0.161 | 2026-11-23 | Arkivpaketet får `kundfakturor/Prisuppgifter.csv` (avsnitt 7a, ADR-082 §5): hur varje fakturarads pris valdes (`price_source`, `price_explanation`) för årets utfärdade kund- och kreditfakturor, med kontrollsumma i manifestet. Ingenting bokförs och ingen verifikation, numrering eller hashkedja ändras; SIE är oförändrad. |
 | 0.162 | 2026-11-26 | Priser inklusive moms (ADR-082): en sparad rad från en prislista med priser inklusive moms vars momssats ändras får à-priset uträknat på nytt av det sparade bruttopriset med den nya momssatsen (avrundat nedåt, källan kvar), så att en konsument aldrig betalar mer än listpriset. Ett pris som skrivits för hand och rader från listor utan moms ändras inte. Ingenting bokförs och ingen verifikation, numrering eller hashkedja ändras. |
+| 0.163 | 2026-12-04 | Skattetabellernas sjunde kolumn (avsnittet om lönemodulen): öppna data med fältet "kolumn 7" läses in med sju kolumner, en textfil med sju kolumner bara för ett år med publicerad postbeskrivning (2023), och regeln "Skattetabellens kolumn efter födelseår" ger från 2027 kolumn 7 för personer födda 1960 i stället för anställdkortets kolumn, först när regeln är kontrollerad. Skatteavdraget på 2710 kan därmed bli ett annat för dessa personer; verifikationens uppbyggnad, numrering och hashkedja ändras inte. |

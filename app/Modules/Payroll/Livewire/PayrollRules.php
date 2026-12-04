@@ -85,7 +85,7 @@ class PayrollRules extends Component
         $years = [$today->year, $today->year + 1];
         $year = in_array((int) $this->year, $years, true) ? (int) $this->year : YearReadiness::defaultYear($today);
         $versions = PayrollRuleVersion::query()
-            ->whereIn('key', RuleSet::REQUIRED_KEYS)
+            ->whereIn('key', [...RuleSet::REQUIRED_KEYS, ...RuleSet::OPTIONAL_KEYS])
             ->whereDate('valid_from', '<=', $date->toDateString())
             ->where(fn ($query) => $query->whereNull('valid_to')->orWhereDate('valid_to', '>=', $date->toDateString()))
             ->orderBy('valid_from')
@@ -99,7 +99,7 @@ class PayrollRules extends Component
             'rows' => array_map(fn (string $key): array => [
                 'key' => $key,
                 'versions' => $versions->get($key, collect())->values(),
-            ], RuleSet::REQUIRED_KEYS),
+            ], RuleSet::shownKeys($versions->keys()->all())),
             'missing' => RuleSet::for($date)->missing(),
             'readiness' => YearReadiness::for($year),
             'years' => $years,

@@ -16,6 +16,13 @@ use InvalidArgumentException;
  * the official text file, so they pass through exactly the same checks in
  * TaxTableFile and TaxTableImporter as a downloaded file. The download
  * links on skatteverket.se change every year; the dataset address does not.
+ *
+ * Every row has the fields "kolumn 1" to "kolumn 7"; "kolumn 7" is empty in
+ * the years with six columns (2024–2026) and filled in years with seven
+ * (2023, and from 2027 the new column for people born 1960). A seventh
+ * column is written at position 50, five characters, as in Skatteverket's
+ * record layout with seven columns (TaxTableFile::SEVEN_COLUMN_LAYOUTS). A
+ * year must have it on every row or on none.
  */
 final class TaxTableOpenData
 {
@@ -34,20 +41,21 @@ final class TaxTableOpenData
      */
     public function fetch(int $year): ?string
     {
-        $lines = [];
+        /** @var list<array<array-key, mixed>> $rows */
+        $rows = [];
         $total = 0;
 
         for ($page = 0; $page < self::MAX_PAGES; $page++) {
             $response = Http::acceptJson()->timeout(30)->retry(3, 1000)->get(self::URL, ['år' => $year, '_limit' => self::PAGE, '_offset' => $page * self::PAGE]);
             $response->throw();
             $total = $page === 0 ? (int) $response->json('resultCount') : $total;
-            $rows = (array) $response->json('results', []);
+            $pageRows = (array) $response->json('results', []);
 
-            foreach ($rows as $row) {
-                $lines[] = $this->line((array) $row, $year);
+            foreach ($pageRows as $row) {
+                $rows[] = (array) $row;
             }
 
-            if ($rows === [] || count($lines) >= $total) {
+            if ($pageRows === [] || count($rows) >= $total) {
                 break;
             }
         }
@@ -56,24 +64,26 @@ final class TaxTableOpenData
             return null;
         }
 
-        if (count($lines) !== $total) {
-            throw new InvalidArgumentException("Skatteverket's open data gave ".count($lines)." of {$total} rows for {$year}.");
+        if (count($rows) !== $total) {
+            throw new InvalidArgumentException("Skatteverket's open data gave ".count($rows)." of {$total} rows for {$year}.");
         }
 
-        return implode("\n", $lines)."\n";
+        $columns = array_filter($rows, fn (array $row): bool => trim((string) ($row['kolumn 7'] ?? '')) !== '') === [] ? 6 : 7;
+
+        return implode("\n", array_map(fn (array $row): string => $this->line($row, $year, $columns), $rows))."\n";
     }
 
     /**
      * @param  array<array-key, mixed>  $row
      */
-    private function line(array $row, int $year): string
+    private function line(array $row, int $year, int $columnCount): string
     {
         if ((string) ($row['år'] ?? '') !== (string) $year) {
             throw new InvalidArgumentException("Skatteverket's open data returned a row for another year.");
         }
 
-        if (trim((string) ($row['kolumn 7'] ?? '')) !== '') {
-            throw new InvalidArgumentException('The tables have a seventh column, which the record layout here does not know.');
+        if ($columnCount === 7 && trim((string) ($row['kolumn 7'] ?? '')) === '') {
+            throw new InvalidArgumentException('Some rows of the tables have a seventh column and this one has not.');
         }
 
         if (! preg_match('/^(30|14)([B%])$/', (string) ($row['antal dgr'] ?? ''), $period)) {
@@ -82,7 +92,7 @@ final class TaxTableOpenData
 
         $columns = '';
 
-        for ($column = 1; $column <= 6; $column++) {
+        for ($column = 1; $column <= $columnCount; $column++) {
             $columns .= $this->field((string) ($row["kolumn {$column}"] ?? ''), 5);
         }
 
