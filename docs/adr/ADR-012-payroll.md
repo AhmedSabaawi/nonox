@@ -553,13 +553,25 @@ finding and the GitHub issue.
   postbeskrivning confirms position 50 (`TODO(legal-verify)`).
 - **Column choice.** The column stays on the employee card. A new optional
   rule `tax.table_column_by_birth_year` (`RuleSet::OPTIONAL_KEYS`) gives a
-  column per birth-year band; it exists only in the 2027 rule file (born
-  1960 → 7, unverified). When it covers the payment date and the birth year,
-  `WithholdingTax::column` replaces the card's column for table withholding
-  and one-off tax (not a jämkning decision's column), and the explanation
-  records `card_column` and `column_rule`. An unchecked version blocks the
-  run and is listed under Lön → Regler; without a version (2023–2026) the
-  card's column is used as before.
-- `TODO(legal-verify)`: the new column's number (7 is assumed); whether it
-  replaces every card column for people born 1960; the 2027 engångsbelopp
-  table for the new column (`tax.one_off`, pending).
+  column per birth-year band and the card columns it `replaces`; it exists
+  only in the 2027 rule file (born 1960 → 7 for card columns 1 and 3, the
+  salary columns, unverified). When it covers the payment date and the
+  birth year, `WithholdingTax::column` replaces those card columns for
+  table withholding and one-off tax (not a jämkning decision's column), and
+  the explanation records `card_column` and `column_rule`. Any other card
+  column for someone in the band (pension, sjuk- och aktivitetsersättning,
+  other ersättningar) blocks that payslip with a Swedish message; it is
+  never converted silently. An unchecked version blocks every run of the
+  year and is listed under Lön → Regler: an unchecked value must not decide
+  who is exempt, and 2027 runs need the 2027 tables and `tax.one_off`
+  anyway. Without a version (2023–2026) the card's column is used as before.
+- A checked rule that lacks a value a payslip needs (for example
+  `tax.one_off` without the new column) blocks that payslip with its own
+  message; the run no longer shows "0 regler är inte kontrollerade" with an
+  empty list.
+- `TODO(legal-verify)`: the column exists only if the Riksdag passes prop.
+  2026/27:1 (bet. 2026/27:FiU1, decision planned 2026-12-09); the new
+  column's number (7 is assumed) and, if the 2027 tables insert it mid-way,
+  the meaning of every card column; which card columns it replaces (1 and 3
+  assumed); the 2027 engångsbelopp table for the new column (`tax.one_off`,
+  pending).

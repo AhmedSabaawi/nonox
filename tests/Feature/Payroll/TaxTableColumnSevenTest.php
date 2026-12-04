@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 use App\Modules\Payroll\Actions\ImportPayrollRules;
 use App\Modules\Payroll\Actions\PayrollRuns;
+use App\Modules\Payroll\Domain\Engine\PayrollBlockedException;
 use App\Modules\Payroll\Domain\Rules\MissingPayrollRuleException;
 use App\Modules\Payroll\Domain\Rules\RuleSet;
 use App\Modules\Payroll\Domain\Tax\WithholdingTax;
+use App\Modules\Payroll\Models\PayCode;
 use App\Modules\Payroll\Models\PayrollRuleVersion;
 use App\Modules\Payroll\Models\Payslip;
 use App\Modules\Payroll\Support\RulePresenter;
@@ -60,7 +62,7 @@ function bornIn(int $year): string
 /** A test version of the 2027 column rule, verified only here when asked. */
 function columnRule2027(bool $verified = true): PayrollRuleVersion
 {
-    $rule = PayrollRuleVersion::create(['key' => 'tax.table_column_by_birth_year', 'valid_from' => '2027-01-01', 'valid_to' => '2027-12-31', 'value' => ['bands' => [['born_from' => 1960, 'born_to' => 1960, 'column' => 7]]], 'source_url' => 'https://example.test']);
+    $rule = PayrollRuleVersion::create(['key' => 'tax.table_column_by_birth_year', 'valid_from' => '2027-01-01', 'valid_to' => '2027-12-31', 'value' => ['bands' => [['born_from' => 1960, 'born_to' => 1960, 'column' => 7, 'replaces' => [1, 3]]]], 'source_url' => 'https://example.test']);
 
     if ($verified) {
         $rule->forceFill(['verified_by' => 'Testperson', 'verified_at' => now()])->save();
@@ -82,6 +84,15 @@ it('reads a seventh column from the text file only when its layout is known', fu
 
 it('keeps six-column files as before', function () {
     expect(TaxTableFile::parse((string) file_get_contents(base_path('tests/Fixtures/payroll/skattetabell-2027-syntetisk-tabell-33.txt'))))->toHaveCount(18);
+});
+
+it('never reads trailing spaces as a seventh column of zeros', function () {
+    $padded = implode("\n", array_map(fn (string $line): string => "{$line}     ", explode("\n", trim((string) file_get_contents(base_path('tests/Fixtures/payroll/skattetabell-2027-syntetisk-tabell-33.txt'))))))."\n";
+    $rows = TaxTableFile::parse($padded, allowSeventhColumn: true);
+
+    expect($rows)->toHaveCount(18)
+        ->and(array_unique(array_column($rows, 'column_no')))->toBe([1, 2, 3, 4, 5, 6])
+        ->and(app(TaxTableImporter::class)->import(2027, 'mellanslag.txt', $padded))->toBe(['rows' => 18, 'tables' => 1]);
 });
 
 it('imports a seven-column text file for 2023, whose layout Skatteverket published, but not yet for 2027', function () {
@@ -116,17 +127,45 @@ it('refuses open data where only some rows have a seventh column', function () {
 });
 
 describe('the column for people born 1960 from 2027', function () {
-    it('uses the rule\'s column for the birth year and the card\'s column for everyone else', function (int $born, int $card, int $expected) {
+    it('turns the salary columns 1 and 3 into 7 for people born 1960, and leaves everyone else\'s card column', function (int $born, int $card, int $expected) {
         columnRule2027();
         $rules = RuleSet::for(CarbonImmutable::parse('2027-01-25'));
 
         expect(app(WithholdingTax::class)->column($card, CarbonImmutable::create($born, 6, 15), $rules)['column'])->toBe($expected);
     })->with([
-        'born 1960' => [1960, 1, 7],
-        'born 1960, card says 3' => [1960, 3, 7],
-        'born 1959' => [1959, 3, 3],
-        'born 1961' => [1961, 1, 1],
+        'born 1960, card column 1' => [1960, 1, 7],
+        'born 1960, card column 3' => [1960, 3, 7],
+        'born 1959, card column 3' => [1959, 3, 3],
+        'born 1959, card column 2' => [1959, 2, 2],
+        'born 1961, card column 1' => [1961, 1, 1],
+        'born 1961, card column 6' => [1961, 6, 6],
     ]);
+
+    it('never converts another card column for people born 1960: the payslip is blocked', function (int $card) {
+        columnRule2027();
+        $rules = RuleSet::for(CarbonImmutable::parse('2027-01-25'));
+
+        expect(fn () => app(WithholdingTax::class)->column($card, CarbonImmutable::create(1960, 6, 15), $rules))
+            ->toThrow(PayrollBlockedException::class, "Kolumn {$card} på anställdkortet kan inte räknas om automatiskt för en person född 1960 när lönen betalas ut 2027.");
+    })->with([
+        'card column 2' => [2],
+        'card column 4' => [4],
+        'card column 5' => [5],
+        'card column 6' => [6],
+        'card column 8' => [8],
+        'card column 9' => [9],
+    ]);
+
+    it('has no rate for a column the checked one-off rule lacks, and says so', function (int $column) {
+        PayrollRuleVersion::create(['key' => 'tax.rounding', 'valid_from' => '2026-01-01', 'value' => ['mode' => 'DOWN_TO_KRONA'], 'source_url' => 'https://example.test'])
+            ->forceFill(['verified_by' => 'Testperson', 'verified_at' => now()])->save();
+        PayrollRuleVersion::create(['key' => 'tax.one_off', 'valid_from' => '2026-01-01', 'value' => ['columns' => ['1' => [[0, null, 3000]]]], 'source_url' => 'https://example.test'])
+            ->forceFill(['verified_by' => 'Testperson', 'verified_at' => now()])->save();
+        $rules = RuleSet::for(CarbonImmutable::parse('2027-01-25'));
+
+        expect(fn () => app(WithholdingTax::class)->oneOff(1_000_000, 36_000_000, $column, $rules))
+            ->toThrow(PayrollBlockedException::class, "ingen procentsats för kolumn {$column} för utbetalningsdagen 2027-01-25");
+    })->with([7, 8, 9]);
 
     it('leaves 2026 as it was: the card\'s column, also for people born 1960', function (int $born, int $card) {
         columnRule2027();
@@ -150,13 +189,14 @@ describe('the column for people born 1960 from 2027', function () {
     it('is in the 2027 rule file, unverified, with its source', function () {
         $rule = collect(ImportPayrollRules::file(2027)['rules'])->firstWhere('key', 'tax.table_column_by_birth_year');
 
-        expect($rule['value']['bands'])->toBe([['born_from' => 1960, 'born_to' => 1960, 'column' => 7]])
+        expect($rule['value']['bands'])->toBe([['born_from' => 1960, 'born_to' => 1960, 'column' => 7, 'replaces' => [1, 3]]])
+            ->and($rule['value']['note'])->toContain('prop. 2026/27:1')->toContain('mid-way')
             ->and($rule['source_url'])->toStartWith('https://www.skatteverket.se/')
             ->and($rule['source_quote'])->toContain('födda 1960')
             ->and($rule['source_read_on'])->toBe('2026-12-04')
             ->and(collect(ImportPayrollRules::file(2026)['rules'])->firstWhere('key', 'tax.table_column_by_birth_year'))->toBeNull()
             ->and(RulePresenter::name('tax.table_column_by_birth_year'))->toBe('Skattetabellens kolumn efter födelseår')
-            ->and(RulePresenter::lines('tax.table_column_by_birth_year', $rule['value']))->toBe(['Födda 1960: kolumn 7']);
+            ->and(RulePresenter::lines('tax.table_column_by_birth_year', $rule['value']))->toBe(['Födda 1960: kolumn 7 i stället för kolumn 1, 3']);
     });
 
     it('shows the rule in the 2027 year view to be checked', function () {
@@ -205,5 +245,36 @@ describe('a run paid in January 2027', function () {
         $run = $this->runs->create($this->owner, $this->company, '2026-12', CarbonImmutable::parse('2027-01-25'));
 
         expect(fn () => $this->runs->calculate($this->owner, $run))->toThrow(ValidationException::class, 'Skattetabellens kolumn efter födelseår');
+    });
+
+    it('blocks the payslip of someone born 1960 whose card has a column that is not for salary', function () {
+        columnRule2027();
+        Payroll::employee($this->owner, $this->company, ['personal_number' => bornIn(1960), 'first_name' => 'Sextio', 'last_name' => 'Pension', 'tax_column' => 2]);
+        $run = $this->runs->create($this->owner, $this->company, '2026-12', CarbonImmutable::parse('2027-01-25'));
+
+        try {
+            $this->runs->calculate($this->owner, $run);
+            $this->fail('The run should be blocked.');
+        } catch (ValidationException $exception) {
+            expect($exception->errors()['run'])->toBe(['Sextio Pension: Kolumn 2 på anställdkortet kan inte räknas om automatiskt för en person född 1960 när lönen betalas ut 2027. Kontrollera kolumnen mot Skatteverkets tabell för 2027.']);
+        }
+    });
+
+    it('names the missing one-off column instead of an empty list of unchecked rules', function () {
+        columnRule2027();
+        $employee = Payroll::employee($this->owner, $this->company, ['personal_number' => bornIn(1960), 'first_name' => 'Sextio', 'last_name' => 'Bonus']);
+        $run = $this->runs->create($this->owner, $this->company, '2026-12', CarbonImmutable::parse('2027-01-25'));
+        $this->runs->addInput($this->owner, $run->fresh(), ['employee_id' => $employee->id, 'pay_code_id' => PayCode::query()->where('code', 'BONUS')->value('id'), 'amount' => '10 000']);
+
+        try {
+            $this->runs->calculate($this->owner, $run->fresh());
+            $this->fail('The run should be blocked.');
+        } catch (ValidationException $exception) {
+            $messages = implode(' ', $exception->errors()['run']);
+
+            expect($messages)->toContain('Sextio Bonus: Regeln Skatt på engångsbelopp har ingen procentsats för kolumn 7 för utbetalningsdagen 2027-01-25')
+                ->and($messages)->not->toContain('0 regler är inte kontrollerade')
+                ->and($exception->errors())->not->toHaveKey('rules');
+        }
     });
 });

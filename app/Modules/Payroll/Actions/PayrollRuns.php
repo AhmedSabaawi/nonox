@@ -356,8 +356,16 @@ class PayrollRuns
                     $blockers[] = $exception->yearMissing ? $exception->getMessage() : "{$name}: {$exception->getMessage()}";
                 } catch (PayrollBlockedException $exception) {
                     $blockers[] = "{$name}: {$exception->getMessage()}";
-                } catch (MissingPayrollRuleException) {
-                    $rulesMissing = true;
+                } catch (MissingPayrollRuleException $exception) {
+                    // A key the checklist lists (unchecked or missing) is named once for the run; any other (a checked rule without the needed value, a key outside the checklist) gets its own line, never an empty list.
+                    if (in_array($exception->key, $rules->missing(), true)) {
+                        $rulesMissing = true;
+                    } else {
+                        $blockers[] = "{$name}: ".__('Regeln :rule har inget värde som räcker för den här lönen på utbetalningsdagen :date. Kontrollera reglerna under Lön → Regler.', [
+                            'rule' => RulePresenter::name($exception->key),
+                            'date' => $run->payment_date->toDateString(),
+                        ]);
+                    }
                 }
             }
 

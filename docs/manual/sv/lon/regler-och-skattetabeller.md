@@ -73,10 +73,12 @@ Skatteavdraget på lönebeskedet visar vilken tabell, kolumn och inkomst som anv
 
 Från 1 januari 2027 får skattetabellerna en ny kolumn. Skatteverket skriver att den ska användas för lön, arvoden och andra ersättningar till personer som är födda 1960. NONOX läser in den sjunde kolumnen från Skatteverkets öppna data.
 
-För lön som betalas ut 2027 väljer NONOX själv kolumn 7 för anställda födda 1960, i stället för kolumnen på den anställda. Det sker först när regeln **Skattetabellens kolumn efter födelseår** är kontrollerad under **Lön → Regler**. Fram till dess stoppas lönekörningen. Ett jämkningsbeslut med en egen tabell och kolumn gäller fortfarande före regeln. I lönekörningen syns en varning om att kolumn 7 användes i stället för kolumnen på anställdkortet.
+För lön som betalas ut 2027 väljer NONOX själv kolumn 7 för anställda födda 1960 som har kolumn 1 eller 3 på anställdkortet, alltså kolumnerna för lön. Det sker först när regeln **Skattetabellens kolumn efter födelseår** är kontrollerad under **Lön → Regler**. Har en anställd född 1960 någon annan kolumn, till exempel en kolumn för pension, räknar NONOX inte om den. Lönen för den personen stoppas i stället tills du har kontrollerat kolumnen mot Skatteverkets tabell för 2027 och ändrat den på anställdkortet. Ett jämkningsbeslut med en egen tabell och kolumn gäller fortfarande före regeln. I lönekörningen syns en varning om att kolumn 7 användes i stället för kolumnen på anställdkortet.
+
+Så länge regeln inte är kontrollerad stoppas alla lönekörningar med utbetalning 2027, även för anställda som inte är födda 1960. Det är avsiktligt: ett okontrollerat värde ska inte avgöra vilka som berörs. Lönekörningar 2027 behöver dessutom 2027 års skattetabeller och regeln **Skatt på engångsbelopp** för 2027, så de kan ändå inte göras förrän Skatteverket har publicerat dem.
 
 > [!WARNING]
-> Skatteverket hade den 4 december 2026 inte skrivit vilket nummer den nya kolumnen får. Kontrollera i 2027 års tabeller att det är kolumn 7 innan du markerar regeln som kontrollerad.
+> Den nya kolumnen kommer bara om riksdagen beslutar som regeringen föreslår i budgetpropositionen (beslutet var planerat till den 9 december 2026). Skatteverket hade den 4 december 2026 inte heller skrivit vilket nummer den nya kolumnen får. Kontrollera i 2027 års tabeller att den är kolumn 7 innan du markerar regeln som kontrollerad. Läggs den nya kolumnen in mitt bland de andra i stället för sist, byter alla kolumner efter den betydelse, och då måste kolumnen på varje anställd kontrolleras.
 
 För lön som betalas ut 2026 och tidigare används kolumnen på den anställda som förut.
 

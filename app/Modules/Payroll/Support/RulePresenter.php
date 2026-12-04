@@ -216,7 +216,10 @@ final class RulePresenter
             ? self::say('Födda :year', ['year' => $band['born_from']])
             : self::say('Födda :from–:to', ['from' => $band['born_from'], 'to' => $band['born_to']]);
 
-        return $born.': '.self::say('kolumn :column', ['column' => $band['column']]);
+        $replaces = array_map('intval', (array) ($band['replaces'] ?? []));
+        $line = $born.': '.self::say('kolumn :column', ['column' => $band['column']]);
+
+        return $replaces === [] ? $line : $line.' '.self::say('i stället för kolumn :columns', ['columns' => implode(', ', $replaces)]);
     }
 
     /**

@@ -48,6 +48,9 @@ final class TaxTableFile
         $columns = null;
 
         foreach (preg_split('/\r\n|\r|\n/', $contents) ?: [] as $index => $line) {
+            // Every field ends in a digit, so trailing spaces are padding: they must never read as a seventh column of zeros.
+            $line = rtrim($line, ' ');
+
             if (trim($line) === '') {
                 continue;
             }

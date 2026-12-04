@@ -23,7 +23,10 @@ use Brick\Math\RoundingMode;
  *
  * TODO(legal-verify): the premium basis of each insurance (the rules say
  * "lönesumma"/"premieunderlag"), whether TGL is capped per month, and the
- * ages each premium is paid for.
+ * ages each premium is paid for. Fora's price list 2027 says only
+ * pay to employees under 65 is the basis for the Fora premiums for
+ * arbetare; no age limit is applied here (insurance.fora.arbetare has
+ * none), so the premiums are over-calculated for employees aged 65 or older.
  */
 final class AgreementCostsStep implements Step
 {

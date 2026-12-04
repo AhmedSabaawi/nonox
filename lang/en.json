@@ -15188,5 +15188,9 @@
     "Skattetabellens kolumn efter födelseår": "Tax table column by year of birth",
     "Födda :year": "Born :year",
     "kolumn :column": "column :column",
-    "Kolumn :column används för personer födda :year i stället för kolumn :card på anställdkortet.": "Column :column is used for people born :year instead of column :card on the employee card."
+    "Kolumn :column används för personer födda :year i stället för kolumn :card på anställdkortet.": "Column :column is used for people born :year instead of column :card on the employee card.",
+    "Kolumn :column på anställdkortet kan inte räknas om automatiskt för en person född :born när lönen betalas ut :year. Kontrollera kolumnen mot Skatteverkets tabell för :year.": "Column :column on the employee card cannot be converted automatically for a person born :born when the pay is paid in :year. Check the column against Skatteverket's table for :year.",
+    "Regeln Skatt på engångsbelopp har ingen procentsats för kolumn :column för utbetalningsdagen :date. Kontrollera kolumnen på anställdkortet, eller lägg in en version av regeln med kolumnen under Lön → Regler.": "The rule Tax on one-off payments has no rate for column :column on the payment date :date. Check the column on the employee card, or add a version of the rule with the column under Payroll → Rules.",
+    "i stället för kolumn :columns": "instead of column :columns",
+    "Regeln :rule har inget värde som räcker för den här lönen på utbetalningsdagen :date. Kontrollera reglerna under Lön → Regler.": "The rule :rule has no value that covers this pay on the payment date :date. Check the rules under Payroll → Rules."
 }
