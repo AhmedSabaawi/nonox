@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Payroll\Domain\Engine\PayrollBlockedException;
 use App\Modules\Payroll\Domain\Rules\MissingPayrollRuleException;
 use App\Modules\Payroll\Domain\Rules\RuleSet;
 use App\Modules\Payroll\Domain\Tax\WithholdingTax;
@@ -93,5 +94,5 @@ it('withholds a one-off payment from the expected annual income and column', fun
 
     expect($this->tax->oneOff(1_000_000, 36_000_000, 1, $rules)->taxOre)->toBe(260_000)
         ->and($this->tax->oneOff(1_000_000, 2_000_000, 1, $rules)->taxOre)->toBe(0)
-        ->and(fn () => $this->tax->oneOff(1_000_000, 36_000_000, 3, $rules))->toThrow(MissingPayrollRuleException::class);
+        ->and(fn () => $this->tax->oneOff(1_000_000, 36_000_000, 3, $rules))->toThrow(PayrollBlockedException::class, 'kolumn 3');
 });

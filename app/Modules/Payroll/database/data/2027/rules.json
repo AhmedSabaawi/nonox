@@ -1,6 +1,6 @@
 {
     "year": 2027,
-    "note": "Researched from the cited primary sources on 2026-11-02. Every version is imported unverified (TODO(legal-verify)); each company checks it against its source in Lön → Regler before use. The budget bill for 2027 (prop. 2026/27:1) had not been presented on 2026-11-02 (due 12 November 2026, election year), so values set by law are taken from the law text in force with the amendments already decided for 2027-01-01; check them again after the Riksdag's December decision. Keys under \"pending\" are left out on purpose: the authority has not published the 2027 value yet. Keys under \"continued\" have an open-ended earlier version (valid_to null) that already covers 2027. Rechecked 2026-11-10 (L1): none of the pending values had been published; the government had not decided the inkomstbasbelopp for 2027, the budget bill is due 12 November 2026, and Skatteverket, Fora, Collectum and Avtalat publish their 2027 amounts in December.",
+    "note": "Researched from the cited primary sources on 2026-11-02. Every version is imported unverified (TODO(legal-verify)); each company checks it against its source in Lön → Regler before use. The budget bill for 2027 (prop. 2026/27:1) had not been presented on 2026-11-02 (due 12 November 2026, election year), so values set by law are taken from the law text in force with the amendments already decided for 2027-01-01; check them again after the Riksdag's December decision. Keys under \"pending\" are left out on purpose: the authority has not published the 2027 value yet. Keys under \"continued\" have an open-ended earlier version (valid_to null) that already covers 2027. Rechecked 2026-11-10 (L1): none of the pending values had been published; the government had not decided the inkomstbasbelopp for 2027, the budget bill is due 12 November 2026, and Skatteverket, Fora, Collectum and Avtalat publish their 2027 amounts in December. Rechecked 2026-12-04: the government's statement of the inkomstbasbelopp for 2027 was published 12 November 2026 (publicerat 12 november 2026) and Riksgälden set the statslåneränta at 30 November 2026 on 26 November 2026, so inkomstbasbelopp and benefit.car.formula now have 2027 versions; Fora's price list 2027 gives pension.saf_lo, insurance.fora.arbetare and insurance.fora.tjansteman. The budget bill prop. 2026/27:1 (12 November 2026) proposes an age-limit change that affects the tax tables (not a key here, apart from tax.table_column_by_birth_year); the Riksdag had not decided it on 2026-12-04 (bet. 2026/27:FiU1, decision planned 9 December 2026, data.riksdagen.se/dokumentstatus/HE01FiU1). Skatteverket describes the effect for 2027 as: the age limit of the förhöjt grundavdrag rises while the age limit of the jobbskatteavdrag for seniors is unchanged, hence a new tax table column for people born 1960. Which sections of the Inkomstskattelag the bill amends is not restated here; check it, and the new column, against the Riksdag's decision. Skatteverket's Belopp och procent 2027, the 2027 tax tables and Collectum's 2027 ITP 1 premiums were not published on 2026-12-04. When the 2027 tax tables are imported, check Skatteverket's 2027 column definitions against columns 1–6 of 2026: if the new column is inserted mid-way instead of added as column 7, every column on every employee card changes meaning.",
     "rules": [
         {
             "key": "employer_contribution.full",
@@ -222,113 +222,234 @@
             "source_url": "https://data.riksdagen.se/dokument/sfs-1999-1229.text",
             "source_quote": "IL 12 kap. 5 § andra stycket: utgifter för elektricitet till elbil dras av med 95 öre för varje kilometer.",
             "source_read_on": "2026-11-08"
+        },
+        {
+            "key": "inkomstbasbelopp",
+            "valid_from": "2027-01-01",
+            "valid_to": "2027-12-31",
+            "value": {
+                "ore": 8660000
+            },
+            "source_url": "https://arkiv.regeringen.se/artiklar/2026/11/inkomstbasbelopp-och-inkomstindex-for-ar-2027-faststallt/",
+            "source_quote": "Inkomstbasbeloppet för år 2027 har fastställts till 86 600 kronor.",
+            "source_read_on": "2026-12-04"
+        },
+        {
+            "key": "benefit.car.formula",
+            "valid_from": "2027-01-01",
+            "valid_to": "2027-12-31",
+            "value": {
+                "prisbasbelopp_share_bp": 2900,
+                "interest": {
+                    "state_rate_share_bp": 7000,
+                    "plus_bp": 100,
+                    "min_bp": 50,
+                    "state_rate_bp": 288
+                },
+                "price_share_bp": 1300,
+                "reductions_ore": {
+                    "electric": 35000000,
+                    "hydrogen": 35000000,
+                    "plug_in_hybrid": 14000000,
+                    "gas": 10000000
+                },
+                "reduction_max_bp": 5000,
+                "long_service_mil": 3000,
+                "long_service_share_bp": 7500
+            },
+            "source_url": "https://www.riksgalden.se/press-och-publicerat/pressmeddelanden-och-nyheter/nyheter/2026/riksgalden-har-faststallt-statslanerantan-per-den-30-november-2026/",
+            "source_quote": "Statslåneräntan har fastställts till 2,88 procent.",
+            "source_read_on": "2026-12-04",
+            "note": "Riksgälden's news of 26 November 2026 sets the statslåneränta per 30 November 2026. The other parts are law: IL 61 kap. 5, 8 a and 9 §§ (https://data.riksdagen.se/dokument/sfs-1999-1229.text, ändrad t.o.m. SFS 2026:1929, read 2026-12-04) hold no amendment in force from 2027-01-01, and prop. 2026/27:1 proposes none. TODO(legal-verify): compare with Skatteverket's Belopp och procent 2027 when it is published."
+        },
+        {
+            "key": "pension.saf_lo",
+            "valid_from": "2027-01-01",
+            "valid_to": "2027-12-31",
+            "value": {
+                "name": "Avtalspension SAF-LO",
+                "below_bp": 450,
+                "above_bp": 3000,
+                "threshold_ibb": "7.5",
+                "from_age": 22,
+                "to_age_exclusive": 65,
+                "note": "Fora's price list 2027: 4,5 % below 7,5 inkomstbasbelopp/12 (54 125 kr a month in 2027) and 30 % above, for workers between 22 and 65; the 2026 surplus reduction to 4,40 % is not in the 2027 list. TODO(legal-verify): the month rule for the ages (2026: from the month the employee turns 22 up to and including the month before 65, avtalat.se) is not restated for 2027; Avtalat's 2027 premium sheet was not published on 2026-12-04."
+            },
+            "source_url": "https://www.fora.se/foretag/kostnad-och-faktura/prislistor/prislista-2027---foretag-med-kollektivavtal/",
+            "source_quote": "För de delar av lönen som ligger under 7,5 inkomstbasbelopp/12 betalas 4,5 procent.",
+            "source_read_on": "2026-12-04"
+        },
+        {
+            "key": "insurance.fora.arbetare",
+            "valid_from": "2027-01-01",
+            "valid_to": "2027-12-31",
+            "value": {
+                "components": [
+                    {
+                        "key": "AGS",
+                        "name": "AGS",
+                        "bp": 0,
+                        "cap_pbb": "7.5"
+                    },
+                    {
+                        "key": "AGB",
+                        "name": "AGB",
+                        "bp": 0,
+                        "cap_pbb": "7.5"
+                    },
+                    {
+                        "key": "PBF",
+                        "name": "PBF",
+                        "bp": 0
+                    },
+                    {
+                        "key": "FPT",
+                        "name": "FPT",
+                        "bp": 0
+                    },
+                    {
+                        "key": "TFA",
+                        "name": "TFA",
+                        "bp": 1
+                    },
+                    {
+                        "key": "TGL",
+                        "name": "TGL",
+                        "bp": 10,
+                        "cap_pbb": "7.5"
+                    },
+                    {
+                        "key": "TSL",
+                        "name": "Omställningsstöd (TSL)",
+                        "bp": 34,
+                        "hangavtal_bp": 74,
+                        "cap_pbb": "7.5"
+                    }
+                ],
+                "note": "Fora's price list 2027: AGS, FPT and PBF no cost; TGL 0,10 % and AGB below 7,5 prisbasbelopp/12; TFA 0,01 %. AGB is 0,00 % with Huvudavtal but 0,15 % with Omställningsavtal only (0,00 % in 2026) or with neither. TSL with Huvudavtal 0,34 % (member of Svenskt Näringsliv) or 0,74 % (other employers' organisation or none); with Omställningsavtal only 0,15 % / 0,55 %. TODO(legal-verify): which row applies per agreement area, and Fora's rule (price list 2027) that only pay to employees who have not turned 65 is the basis: no age limit is applied here, as in 2026, so the premiums are over-calculated for employees aged 65 or older."
+            },
+            "source_url": "https://www.fora.se/foretag/kostnad-och-faktura/prislistor/prislista-2027---foretag-med-kollektivavtal/",
+            "source_quote": "Företag som är medlem i Svenskt Näringsliv: 0,34 procent. Företag som är medlem i annat arbetsgivarförbund och övriga företag: 0,74 procent.",
+            "source_read_on": "2026-12-04"
+        },
+        {
+            "key": "insurance.fora.tjansteman",
+            "valid_from": "2027-01-01",
+            "valid_to": "2027-12-31",
+            "value": {
+                "components": [
+                    {
+                        "key": "TFA",
+                        "name": "TFA",
+                        "bp": 2
+                    },
+                    {
+                        "key": "TRR",
+                        "name": "Omställning (TRR)",
+                        "bp": 55,
+                        "hangavtal_bp": 95,
+                        "to_age_exclusive": 67
+                    }
+                ],
+                "note": "Fora's price list 2027: TFA 0,02 % of the whole pay for employees under 65; TRR Trygghetsrådet 0,55 % (member of Svenskt Näringsliv) or 0,95 % (other companies) of the whole pay for employees under 67, up from 0,40 % / 0,80 % in 2026. TGL for tjänstemän is an amount per person, not a percentage: not calculated. TODO(legal-verify): TFA's age limit is not applied here, as in 2026."
+            },
+            "source_url": "https://www.fora.se/foretag/kostnad-och-faktura/prislistor/prislista-2027---foretag-med-kollektivavtal/",
+            "source_quote": "Företag som är medlem i Svenskt Näringsliv: 0,55 procent. Övriga företag: 0,95 procent.",
+            "source_read_on": "2026-12-04"
+        },
+        {
+            "key": "tax.table_column_by_birth_year",
+            "valid_from": "2027-01-01",
+            "valid_to": "2027-12-31",
+            "value": {
+                "bands": [
+                    {
+                        "born_from": 1960,
+                        "born_to": 1960,
+                        "column": 7,
+                        "replaces": [
+                            1,
+                            3
+                        ]
+                    }
+                ],
+                "note": "Skatteverket: \"Ny kolumn införs i skattetabellerna 1 januari 2027 ... Tillägget beror på att åldersgränsen för det förhöjda grundavdraget höjs, medan åldersgränsen för jobbskatteavdraget för seniorer är oförändrat.\" The new column is for lön, arvoden and andra ersättningar, so it replaces only the salary columns: 1 (lön, not 66 at the start of the year) and 3 (lön, 66 or older, förhöjt jobbskatteavdrag); someone born 1960 had column 1 in 2026 and would otherwise get column 3 in 2027. Any other card column (pension, sjuk- och aktivitetsersättning, other ersättningar) is not converted: the payslip is blocked until a person checks it. Unchecked, this rule blocks every run paid in 2027, not only for people born 1960: an unchecked value must not decide who is exempt, and 2027 runs need the 2027 tax tables and tax.one_off anyway. TODO(legal-verify): (1) the column exists only if the Riksdag passes prop. 2026/27:1 (bet. 2026/27:FiU1, decision planned 2026-12-09); (2) the page does not number the new column; 7 is assumed (six columns 2024–2026, the open data has a field \"kolumn 7\"); (3) which card columns it replaces (1 and 3 assumed). If the 2027 tables number the columns differently (a new column inserted mid-way), every column on every employee card changes meaning: check all column definitions when the 2027 tables are imported, before checking this rule."
+            },
+            "source_url": "https://www.skatteverket.se/foretag/arbetsgivare/arbetsgivaravgifterochskatteavdrag/skattetabeller.4.96cca41179bad4b1aa8a46.html",
+            "source_quote": "Kolumnen ska användas vid utbetalning av lön, arvoden och andra ersättningar till personer som är födda 1960.",
+            "source_read_on": "2026-12-04"
         }
     ],
     "pending": [
-        {
-            "key": "inkomstbasbelopp",
-            "authority": "Regeringen",
-            "expected": "november 2026",
-            "source_url": "https://www.regeringen.se/artiklar/2025/11/inkomstbasbelopp-och-inkomstindex-for-ar-2026-faststallt/",
-            "note": "Pensionsmyndigheten has published a calculation; the government had not decided the 2027 amount on 2026-11-02."
-        },
         {
             "key": "benefit.meal.free_day",
             "authority": "Skatteverket",
             "expected": "december 2026",
             "source_url": "https://www.skatteverket.se/foretag/arbetsgivare/lonochersattning/formaner/kostforman.4.3016b5d91791bf546791816.html",
-            "note": "Set each year by Skatteverket (IL 61 kap. 3 §); no 2027 value published on 2026-11-02."
+            "note": "Set each year by Skatteverket (IL 61 kap. 3 §); no 2027 value published on 2026-11-02. Checked again 2026-12-04: the kostförmån page lists only 2026 and 2025."
         },
         {
             "key": "benefit.meal.breakfast",
             "authority": "Skatteverket",
             "expected": "december 2026",
             "source_url": "https://www.skatteverket.se/foretag/arbetsgivare/lonochersattning/formaner/kostforman.4.3016b5d91791bf546791816.html",
-            "note": "Set each year by Skatteverket; no 2027 value published on 2026-11-02."
+            "note": "Set each year by Skatteverket; no 2027 value published on 2026-11-02. Checked again 2026-12-04: still not published."
         },
         {
             "key": "benefit.meal.lunch_or_dinner",
             "authority": "Skatteverket",
             "expected": "december 2026",
             "source_url": "https://www.skatteverket.se/foretag/arbetsgivare/lonochersattning/formaner/kostforman.4.3016b5d91791bf546791816.html",
-            "note": "Set each year by Skatteverket; no 2027 value published on 2026-11-02."
-        },
-        {
-            "key": "benefit.car.formula",
-            "authority": "Skatteverket",
-            "expected": "december 2026",
-            "source_url": "https://data.riksdagen.se/dokument/sfs-1999-1229.text",
-            "note": "IL 61 kap. 5 § uses the statslåneränta at the end of November 2026, which is not known until then."
+            "note": "Set each year by Skatteverket; no 2027 value published on 2026-11-02. Checked again 2026-12-04: still not published."
         },
         {
             "key": "per_diem.domestic.meal_reductions",
             "authority": "Skatteverket",
             "expected": "december 2026",
             "source_url": "https://skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html",
-            "note": "Skatteverket's page Belopp och procent for 2027 was not published on 2026-11-02."
+            "note": "Skatteverket's page Belopp och procent for 2027 was not published on 2026-11-02. Checked again 2026-12-04: the newest year listed is 2026."
         },
         {
             "key": "per_diem.foreign.by_country",
             "authority": "Skatteverket",
             "expected": "december 2026",
             "source_url": "https://www.skatteverket.se/privat/skatter/arbeteochinkomst/traktamente.4.dfe345a107ebcc9baf80006547.html",
-            "note": "Normalbelopp per country are published yearly; not researched for 2026 either."
+            "note": "Normalbelopp per country are published yearly; not researched for 2026 either. Checked again 2026-12-04: Skatteverket lists utlandstraktamenten up to 2026."
         },
         {
             "key": "gift.tax_free_limits",
             "authority": "Skatteverket",
             "expected": "december 2026",
             "source_url": "https://skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html",
-            "note": "Christmas and anniversary gift limits are Skatteverket's yearly amounts; the memorial gift limit (15 000 kr) is in IL 11 kap. 14 §."
+            "note": "Christmas and anniversary gift limits are Skatteverket's yearly amounts; the memorial gift limit (15 000 kr) is in IL 11 kap. 14 §. Checked again 2026-12-04: Belopp och procent 2027 not published."
         },
         {
             "key": "wellness.tax_free_limit",
             "authority": "Skatteverket",
             "expected": "december 2026",
             "source_url": "https://www.skatteverket.se/foretag/arbetsgivare/lonochersattning/formaner/personalvardsformanmotionochfriskvard.4.3016b5d91791bf546791431.html",
-            "note": "The 5 000 kr limit is Skatteverket's guidance, not law; confirm it for 2027."
+            "note": "The 5 000 kr limit is Skatteverket's guidance, not law; confirm it for 2027. Checked again 2026-12-04: the page still says 5 000 kronor per year and does not mention 2027."
         },
         {
             "key": "agi.deadlines",
             "authority": "Skatteverket",
             "expected": "december 2026",
             "source_url": "https://www.skatteverket.se/foretag/arbetsgivare/lamnaarbetsgivardeklaration/narskajaglamnaarbetsgivardeklaration.4.361dc8c15312eff6fd13c11.html",
-            "note": "On 2026-11-02 only 18 January 2027 (period December 2026) was published; it is in the 2026 version."
+            "note": "On 2026-11-02 only 18 January 2027 (period December 2026) was published; it is in the 2026 version. Checked again 2026-12-04: still only the January dates (18 and 26 January 2027)."
         },
         {
             "key": "tax.one_off",
             "authority": "Skatteverket",
             "expected": "december 2026",
             "source_url": "https://www.skatteverket.se/privat/skatter/arbeteochinkomst/askattsedelochskattetabeller/engangsbelopp.4.70ac421612e2a997f85800014872.html",
-            "note": "The table for one-off payments comes with the 2027 tax tables."
-        },
-        {
-            "key": "pension.saf_lo",
-            "authority": "Fora (avtalsparterna Svenskt Näringsliv och LO)",
-            "expected": "december 2026",
-            "source_url": "https://www.avtalat.se/media/10ql04hg/2026-premier_asl_22-12-2025.pdf",
-            "note": "Agreement premium; the 2026 version ends 2026-12-31 and the 2027 premium had not been published on 2026-11-02."
+            "note": "The table for one-off payments comes with the 2027 tax tables. Checked again 2026-12-04: the page has tables up to 2026; Skatteverket announces a new column in the tax tables from 1 January 2027 for people born 1960."
         },
         {
             "key": "pension.itp1",
             "authority": "Collectum (avtalsparterna Svenskt Näringsliv och PTK)",
             "expected": "december 2026",
             "source_url": "https://collectum.se/avtal-och-faktura/faktura-och-premier/aktuella-premier-och-basbelopp",
-            "note": "Agreement premium; the 2026 version ends 2026-12-31 and the 2027 premium had not been published on 2026-11-02."
-        },
-        {
-            "key": "insurance.fora.arbetare",
-            "authority": "Fora",
-            "expected": "december 2026",
-            "source_url": "https://www.avtalat.se/media/10ql04hg/2026-premier_asl_22-12-2025.pdf",
-            "note": "Agreement premium; the 2026 version ends 2026-12-31 and the 2027 premium had not been published on 2026-11-02."
-        },
-        {
-            "key": "insurance.fora.tjansteman",
-            "authority": "Fora",
-            "expected": "december 2026",
-            "source_url": "https://www.fora.se/foretag/kostnad-och-faktura/prislistor/prislista-2026---foretag-med-kollektivavtal/",
-            "note": "Agreement premium; the 2026 version ends 2026-12-31 and the 2027 premium had not been published on 2026-11-02."
+            "note": "Agreement premium; the 2026 version ends 2026-12-31 and the 2027 premium had not been published on 2026-11-02. Checked again 2026-12-04: Collectum's and Avtalat's pages show no 2027 ålderspension premium (Alecta lists 2027 sjukpension and premiebefrielse only, which are not calculated here)."
         }
     ],
     "continued": [
@@ -381,7 +502,7 @@
                 "tax.side_income"
             ],
             "source_url": "https://data.riksdagen.se/dokument/sfs-2011-1244.text",
-            "note": "Skatteförfarandelagen 11 kap. 20 § (30 % on pay that is not the main income), added 2026-11-02 for #75. TODO(legal-verify): amendments in force from 2027-01-01 not checked."
+            "note": "Skatteförfarandelagen 11 kap. 20 § (30 % on pay that is not the main income), added 2026-11-02 for #75. Rechecked 2026-12-04: skatteförfarandelagen, ändrad t.o.m. SFS 2026:1921, holds amendments in force from 2027-01-01 only in other chapters (7, 33, 39, 42 and 50 kap. among them), none in 11 kap. 20 §."
         },
         {
             "keys": [
@@ -389,7 +510,7 @@
                 "benefit.fuel.factor"
             ],
             "source_url": "https://data.riksdagen.se/dokument/sfs-1999-1229.text",
-            "note": "Inkomstskattelagen 61 kap. 7 och 10 §§ and the transitional provisions of SFS 2021:479 and 2022:479, ändrad t.o.m. SFS 2026:1393, and socialavgiftslagen 2 kap. 10 a §, ändrad t.o.m. SFS 2026:493 (read 2026-11-06). TODO(legal-verify): amendments in force from 2027-01-01 after the budget bill."
+            "note": "Inkomstskattelagen 61 kap. 7 och 10 §§ and the transitional provisions of SFS 2021:479 and 2022:479, ändrad t.o.m. SFS 2026:1393, and socialavgiftslagen 2 kap. 10 a §, ändrad t.o.m. SFS 2026:493 (read 2026-11-06). Rechecked 2026-12-04: inkomstskattelagen, ändrad t.o.m. SFS 2026:1929, and socialavgiftslagen, ändrad t.o.m. SFS 2026:493, hold no amendment of these sections in force from 2027-01-01, and prop. 2026/27:1 changes only IL 67 kap. 7 and 8 §§. TODO(legal-verify): the Riksdag's decision on prop. 2026/27:1 (planned 9 December 2026)."
         },
         {
             "keys": [

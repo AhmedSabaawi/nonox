@@ -52,7 +52,7 @@ final class YearReadiness
         $start = CarbonImmutable::parse("{$year}-01-01");
         $end = CarbonImmutable::parse("{$year}-12-31");
         $versions = PayrollRuleVersion::query()
-            ->whereIn('key', RuleSet::REQUIRED_KEYS)
+            ->whereIn('key', [...RuleSet::REQUIRED_KEYS, ...RuleSet::OPTIONAL_KEYS])
             ->whereDate('valid_from', '<=', $end->toDateString())
             ->where(fn ($query) => $query->whereNull('valid_to')->orWhereDate('valid_to', '>=', $start->toDateString()))
             ->orderBy('valid_from')
@@ -62,7 +62,7 @@ final class YearReadiness
         $pending = collect(in_array($year, ImportPayrollRules::years(), true) ? ImportPayrollRules::file($year)['pending'] : [])->keyBy('key');
         $rows = [];
 
-        foreach (RuleSet::REQUIRED_KEYS as $key) {
+        foreach (RuleSet::shownKeys($versions->keys()->all()) as $key) {
             /** @var Collection<int, PayrollRuleVersion> $all */
             $all = $versions->get($key, collect())->values();
             [$own, $gap] = self::effective($all, $start, $end);

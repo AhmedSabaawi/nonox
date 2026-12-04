@@ -62,7 +62,7 @@ class ImportTaxTablesCommand extends Command
                 return self::FAILURE;
             }
 
-            return $this->import($importer, $year, "skatteverket-oppna-data-{$year}.txt", $contents);
+            return $this->import($importer, $year, "skatteverket-oppna-data-{$year}.txt", $contents, fromOpenData: true);
         }
 
         $path = (string) $path;
@@ -78,10 +78,10 @@ class ImportTaxTablesCommand extends Command
         return $this->import($importer, $year, basename($path), (string) file_get_contents($path));
     }
 
-    private function import(TaxTableImporter $importer, int $year, string $name, string $contents): int
+    private function import(TaxTableImporter $importer, int $year, string $name, string $contents, bool $fromOpenData = false): int
     {
         try {
-            $result = $importer->import($year, $name, $contents);
+            $result = $importer->import($year, $name, $contents, $fromOpenData);
         } catch (InvalidArgumentException $exception) {
             $this->error("Tabellerna lästes inte in: {$exception->getMessage()}");
 

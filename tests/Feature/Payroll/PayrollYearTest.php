@@ -78,7 +78,8 @@ it('imports the 2027 rules unverified, and again without changing anything', fun
     expect($first)->not->toBeEmpty()
         ->and($first->every(fn (PayrollRuleVersion $rule): bool => ! $rule->isVerified()))->toBeTrue()
         ->and(PayrollRuleVersion::query()->where('key', 'sink.rate')->whereDate('valid_from', '2027-01-01')->sole()->value)->toBe(['bp' => 2000, 'seafarers_bp' => 1500])
-        ->and(PayrollRuleVersion::query()->where('key', 'inkomstbasbelopp')->whereYear('valid_from', 2027)->exists())->toBeFalse();
+        ->and(PayrollRuleVersion::query()->where('key', 'inkomstbasbelopp')->whereDate('valid_from', '2027-01-01')->sole()->value)->toBe(['ore' => 8_660_000])
+        ->and(PayrollRuleVersion::query()->where('key', 'benefit.meal.free_day')->whereYear('valid_from', 2027)->exists())->toBeFalse();
 
     $result = app(ImportPayrollRules::class)(2027);
 
@@ -132,8 +133,8 @@ it('shows what is missing, unpublished, unchecked and checked for 2027, per comp
     expect($status($mine, 'sink.rate'))->toBe(YearReadiness::VERIFIED)
         ->and($status($theirs, 'sink.rate'))->toBe(YearReadiness::UNVERIFIED)
         ->and($status($mine, 'prisbasbelopp'))->toBe(YearReadiness::UNVERIFIED)
-        ->and($status($mine, 'inkomstbasbelopp'))->toBe(YearReadiness::PENDING)
-        ->and($mine->firstWhere('key', 'inkomstbasbelopp')['gap_from'])->toBe('2027-01-01')
+        ->and($status($mine, 'benefit.meal.free_day'))->toBe(YearReadiness::PENDING)
+        ->and($mine->firstWhere('key', 'benefit.meal.free_day')['gap_from'])->toBe('2027-01-01')
         ->and($status($mine, 'employer_contribution.youth_reduction'))->toBe(YearReadiness::UNVERIFIED)
         ->and($mine->firstWhere('key', 'employer_contribution.youth_reduction')['versions'])->toHaveCount(2)
         ->and(CurrentCompany::run($company, fn () => YearReadiness::for(2027))['tax_tables'])->toBeNull();
@@ -263,8 +264,9 @@ it('downloads the tables from Skatteverket\'s open data, page by page, into the 
 it('says when Skatteverket has not published the year, and refuses rows it cannot read', function () {
     Http::fake([TaxTableOpenData::URL.'*' => Http::sequence()
         ->push(['resultCount' => 0, 'results' => []])
-        ->push(['resultCount' => 1, 'results' => [
-            ['år' => '2029', 'tabellnr' => '33', 'antal dgr' => '30B', 'inkomst fr.o.m.' => '1', 'inkomst t.o.m.' => '', 'kolumn 1' => '0', 'kolumn 2' => '0', 'kolumn 3' => '0', 'kolumn 4' => '0', 'kolumn 5' => '0', 'kolumn 6' => '0', 'kolumn 7' => '12'],
+        ->push(['resultCount' => 2, 'results' => [
+            ['år' => '2029', 'tabellnr' => '33', 'antal dgr' => '30B', 'inkomst fr.o.m.' => '1', 'inkomst t.o.m.' => '100', 'kolumn 1' => '0', 'kolumn 2' => '0', 'kolumn 3' => '0', 'kolumn 4' => '0', 'kolumn 5' => '0', 'kolumn 6' => '0', 'kolumn 7' => ''],
+            ['år' => '2029', 'tabellnr' => '33', 'antal dgr' => '30B', 'inkomst fr.o.m.' => '101', 'inkomst t.o.m.' => '', 'kolumn 1' => '0', 'kolumn 2' => '0', 'kolumn 3' => '0', 'kolumn 4' => '0', 'kolumn 5' => '0', 'kolumn 6' => '0', 'kolumn 7' => '12'],
         ]]),
     ]);
 

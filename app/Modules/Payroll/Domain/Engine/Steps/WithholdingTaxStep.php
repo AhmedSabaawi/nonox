@@ -108,10 +108,20 @@ final class WithholdingTaxStep implements Step
             throw new PayrollBlockedException(__('Skattetabell och kolumn saknas för den anställda.'));
         }
 
+        // A column tied to the birth year (from 2027: people born 1960) replaces the card's column; a jämkning decision's column is Skatteverket's own and stays.
+        $byBirthYear = $byDecision ? ['column' => $column, 'rule' => null] : $this->tax->column($column, $context->birthDate, $context->rules);
+        $cardColumn = $column;
+        $column = $byBirthYear['column'];
+
         $regularTax = $this->tax->fromTable($context->paymentDate->year, $table, $column, $regular, $context->rules);
 
         if ($byDecision) {
             $regularTax = new Withholding($regularTax->taxOre, [...$regularTax->explanation, 'adjustment' => true]);
+        }
+
+        if ($byBirthYear['rule'] !== null && $column !== $cardColumn) {
+            $regularTax = new Withholding($regularTax->taxOre, [...$regularTax->explanation, 'card_column' => $cardColumn, 'column_rule' => $byBirthYear['rule']]);
+            $draft->warnings[] = __('Kolumn :column används för personer födda :year i stället för kolumn :card på anställdkortet.', ['column' => $column, 'year' => $context->birthDate->year, 'card' => $cardColumn]);
         }
 
         $draft->taxOre = $regularTax->taxOre;

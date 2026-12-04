@@ -1,17 +1,73 @@
 {
     "year": 2027,
-    "note": "Inkomstår 2027 (beskattningsperiod 2027P4). NOT verified: kept blocked until the statslåneränta of 30 November 2026 is published and every value is checked against its source. The schablon band follows SAL 3 kap. 15 § as an age rule (67 at the start of the year), so for 2027 the 10 % band is born 1938–1959, not 1938–1958; NONOX derives it from self_employment_reduced_from_age instead of a birth-year band.",
+    "note": "Inkomstår 2027 (beskattningsperiod 2027P4). NOT verified: kept blocked until every value is checked against its source. Rechecked 2026-12-04: Riksgälden set the statslåneränta at 30 November 2026 to 2,88 procent, and the law values are read from inkomstskattelagen (ändrad t.o.m. SFS 2026:1929) and socialavgiftslagen (ändrad t.o.m. SFS 2026:493), which hold no amendment of these sections in force from 2027-01-01; prop. 2026/27:1 changes only IL 67 kap. 7 and 8 §§. Still missing: self_employment_deduction_bp, because the 10 % schablon for those who only pay the ålderspensionsavgift is Skatteverket's amount, not law, and Skatteverket's Belopp och procent 2027 was not published on 2026-12-04 (IL 16 kap. 30 § gives 25 % and 20 %). Do not mark the year verified before that key is added. The schablon band follows SAL 3 kap. 15 § as an age rule (67 at the start of the year), so for 2027 the 10 % band is born 1938–1959, not 1938–1958; NONOX derives it from self_employment_reduced_from_age instead of a birth-year band.",
     "verified": false,
     "parameters": {
         "statslaneranta_bp": {
-            "value": null,
-            "source_url": "",
-            "source_quote": "Not published yet: the statslåneränta at 30 November 2026."
+            "value": 288,
+            "source_url": "https://www.riksgalden.se/press-och-publicerat/pressmeddelanden-och-nyheter/nyheter/2026/riksgalden-har-faststallt-statslanerantan-per-den-30-november-2026/",
+            "source_quote": "Statslåneräntan har fastställts till 2,88 procent.",
+            "source_read_on": "2026-12-04"
+        },
+        "interest_allocation_positive_add_bp": {
+            "value": 600,
+            "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+            "source_quote": "IL 33 kap. 3 §: Ett positivt fördelningsbelopp beräknas genom att ett positivt kapitalunderlag för räntefördelning multipliceras med statslåneräntan vid utgången av november året närmast före det kalenderår under vilket beskattningsåret går ut ökad med sex procentenheter. Statslåneräntan ska dock som lägst anses vara 0 procent.",
+            "source_read_on": "2026-12-04"
+        },
+        "interest_allocation_negative_add_bp": {
+            "value": 100,
+            "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+            "source_quote": "IL 33 kap. 3 §: Ett negativt fördelningsbelopp beräknas genom att ett negativt kapitalunderlag för räntefördelning multipliceras med statslåneräntan vid samma tidpunkt ökad med en procentenhet.",
+            "source_read_on": "2026-12-04"
+        },
+        "interest_allocation_negative_floor_bp": {
+            "value": 50,
+            "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+            "source_quote": "IL 33 kap. 3 §: Statslåneräntan ska dock som lägst anses vara 0,5 procent.",
+            "source_read_on": "2026-12-04"
+        },
+        "interest_allocation_negative_threshold_ore": {
+            "value": -50000000,
+            "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+            "source_quote": "IL 33 kap. 4 §: Negativ räntefördelning ska inte göras om det negativa kapitalunderlaget är högst 500 000 kronor. Om den skattskyldige ska beräkna mer än ett kapitalunderlag, gäller detta för summan av de negativa kapitalunderlagen. Lag (2024:1131).",
+            "source_read_on": "2026-12-04"
+        },
+        "tax_allocation_reserve_share_bp": {
+            "value": 3000,
+            "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+            "source_quote": "IL 30 kap. 6 §: Enskilda näringsidkare och fysiska personer som är delägare i svenska handelsbolag får dra av högst ett belopp som motsvarar 30 procent av ett för periodiseringsfond justerat positivt resultat.",
+            "source_read_on": "2026-12-04"
+        },
+        "expansion_fund_cap_bp": {
+            "value": 12594,
+            "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+            "source_quote": "IL 34 kap. 6 §: För enskilda näringsidkare får expansionsfonden uppgå till högst ett belopp som motsvarar 125,94 procent av kapitalunderlaget för expansionsfond. Lag (2018:1206).",
+            "source_read_on": "2026-12-04"
+        },
+        "expansion_fund_tax_bp": {
+            "value": 2060,
+            "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/",
+            "source_quote": "IL 65 kap. 8 §: Expansionsfondsskatten är 20,6 procent av det belopp som dras av vid avsättning till expansionsfond enligt 34 kap.",
+            "source_read_on": "2026-12-04"
         },
         "self_employment_reduced_from_age": {
             "value": 67,
             "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/socialavgiftslag-2000980_sfs-2000-980/",
             "source_quote": "SAL 3 kap. 15 §: Den som vid ingången av beskattningsåret har fyllt 67 år ska bara betala ålderspensionsavgiften. Lag (2022:889)."
+        },
+        "self_employment_none_born_until": {
+            "value": 1937,
+            "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/socialavgiftslag-2000980_sfs-2000-980/",
+            "source_quote": "SAL övergångsbestämmelse 6: Bestämmelsen i 3 kap. 15 § gäller inte för den som är född år 1937 eller tidigare. På inkomster som en sådan person har skall inga avgifter betalas, om personen har fyllt 65 år vid ingången av året före taxeringsåret.",
+            "source_read_on": "2026-12-04",
+            "note": "TODO(legal-verify): that no egenavgifter means no schablonavdrag is Skatteverket's reading (Belopp och procent 2026); its 2027 page was not published on 2026-12-04."
+        },
+        "self_employment_pension_reduced": {
+            "value": 1,
+            "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/socialavgiftslag-2000980_sfs-2000-980/",
+            "source_quote": "SAL 3 kap. 16 §: Den som har haft hel allmän ålderspension enligt socialförsäkringsbalken hela beskattningsåret ska bara betala ålderspensionsavgiften. Detsamma gäller den som har haft hel sjukersättning eller hel aktivitetsersättning enligt samma balk någon del av beskattningsåret. Lag (2011:1257).",
+            "source_read_on": "2026-12-04"
         }
     }
 }

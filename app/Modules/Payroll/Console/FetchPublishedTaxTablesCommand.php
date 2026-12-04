@@ -56,7 +56,7 @@ class FetchPublishedTaxTablesCommand extends Command
                 }
 
                 $this->guardComplete($year, $contents);
-                $result = $importer->import($year, "skatteverket-oppna-data-{$year}.txt", $contents);
+                $result = $importer->import($year, "skatteverket-oppna-data-{$year}.txt", $contents, fromOpenData: true);
             } catch (RequestException|ConnectionException|InvalidArgumentException $exception) {
                 $failed = true;
                 Log::warning('payroll.tax_tables_fetch_failed', ['year' => $year, 'error' => $exception->getMessage()]);

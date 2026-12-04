@@ -40,6 +40,30 @@
       "omrade": "Connect/API"
     },
     {
+      "id": "2026-12-04-avtalspremier-under-regler",
+      "datum": "2026-12-04T20:10:00+01:00",
+      "rubrik": "Kollektivavtalens premier kan kontrolleras under Lön → Regler",
+      "beskrivning": "Premierna för Avtalspension SAF-LO, ITP 1 och avtalsförsäkringarna via Fora visas nu under Lön → Regler, med värdena utskrivna, så att företaget kan kontrollera varje års version. Tidigare gick en ny version inte att kontrollera där, och lönen för anställda med ett sådant avtal stoppades. En okontrollerad regel som inte hör till listan över obligatoriska regler nämns nu vid namn i lönekörningen, med en länk till reglerna.",
+      "typ": "Rättat",
+      "omrade": "Lön"
+    },
+    {
+      "id": "2026-12-04-skattetabell-kolumn-7",
+      "datum": "2026-12-04T19:45:00+01:00",
+      "rubrik": "Ny kolumn i skattetabellerna 2027 för personer födda 1960",
+      "beskrivning": "Skatteverket inför en ny kolumn i skattetabellerna från 1 januari 2027 för lön till personer födda 1960, och NONOX kan nu läsa in den från Skatteverkets öppna data. För lön som betalas ut 2027 används kolumn 7 i stället för lönekolumnerna 1 och 3 för anställda födda 1960 när regeln *Skattetabellens kolumn efter födelseår* är kontrollerad under Lön → Regler. Lön som betalas ut 2026 räknas som förut.",
+      "typ": "Förbättrat",
+      "omrade": "Lön"
+    },
+    {
+      "id": "2026-12-04-loneaar-2027-nya-varden",
+      "datum": "2026-12-04T19:00:00+01:00",
+      "rubrik": "Fler värden för löneåret 2027 att kontrollera",
+      "beskrivning": "Under Lön → Regler finns nu inkomstbasbeloppet för 2027, bilförmånens beräkning med statslåneräntan 2,88 procent och Foras premier för 2027 för Avtalspension SAF-LO och försäkringarna, var och en med sin källa. Värdena gäller först när någon i företaget har jämfört dem med källan och markerat dem som kontrollerade. Kostförmån, traktamentets måltidsavdrag, skattetabellerna och ITP 1 väntar fortfarande på att myndigheterna publicerar 2027 års belopp.",
+      "typ": "Förbättrat",
+      "omrade": "Lön"
+    },
+    {
       "id": "2026-11-27-prisuppdatering-tackningsgrad-filter",
       "datum": "2026-11-27T18:40:00+01:00",
       "rubrik": "Prisuppdatering efter täckningsgrad, med filter på leverantör och kundgrupp",

@@ -531,3 +531,58 @@ finding and the GitHub issue.
   payment lowering the contribution basis (61 kap. 11 § through 2 kap. 10 a
   §); avgiftsfri fuel (ruta 134) has no 098 of its own, so the payment
   lowers 134.
+
+## Addendum 2026-12-04: a seventh tax table column from 2027
+
+- **Source.** Skatteverket, "Skattetabeller" (read 2026-12-04): "Ny kolumn
+  införs i skattetabellerna 1 januari 2027. Kolumnen ska användas vid
+  utbetalning av lön, arvoden och andra ersättningar till personer som är
+  födda 1960." The page does not give the column's number. The 2023 tables
+  also had a column 7 (pay to people who had turned 65 but not 66), with the
+  record layout "Postbeskrivning allmänna tabeller – 7 kolumner"
+  (2022-10-27): column 7 at position 50, five characters. The 2026 layout
+  (postbeskrivning allmänna tabeller 2026) has six columns, positions 20–49.
+  The open data (RowStore dataset 88320397-…) has a field "kolumn 7" on every
+  row: filled for 2023, empty for 2024–2026.
+- **Decision.** `TaxTableOpenData` writes a seventh field when "kolumn 7" is
+  filled on every row of the year (a year with it on only some rows is
+  refused). `TaxTableFile::parse` accepts six or seven columns, the same on
+  every line; a seventh column is read only for the open-data import or for
+  a year listed in `TaxTableFile::SEVEN_COLUMN_LAYOUTS` (2023 only). A 2027
+  text file with seven columns is refused until Skatteverket's 2027
+  postbeskrivning confirms position 50 (`TODO(legal-verify)`).
+- **Column choice.** The column stays on the employee card. A new optional
+  rule `tax.table_column_by_birth_year` (`RuleSet::OPTIONAL_KEYS`) gives a
+  column per birth-year band and the card columns it `replaces`; it exists
+  only in the 2027 rule file (born 1960 → 7 for card columns 1 and 3, the
+  salary columns, unverified). When it covers the payment date and the
+  birth year, `WithholdingTax::column` replaces those card columns for
+  table withholding and one-off tax (not a jämkning decision's column), and
+  the explanation records `card_column` and `column_rule`. Any other card
+  column for someone in the band (pension, sjuk- och aktivitetsersättning,
+  other ersättningar) blocks that payslip with a Swedish message; it is
+  never converted silently. An unchecked version blocks every run of the
+  year and is listed under Lön → Regler: an unchecked value must not decide
+  who is exempt, and 2027 runs need the 2027 tables and `tax.one_off`
+  anyway. Without a version (2023–2026) the card's column is used as before.
+- A checked rule that lacks a value a payslip needs (for example
+  `tax.one_off` without the new column) blocks that payslip with its own
+  message; the run no longer shows "0 regler är inte kontrollerade" with an
+  empty list.
+- `TODO(legal-verify)`: the column exists only if the Riksdag passes prop.
+  2026/27:1 (bet. 2026/27:FiU1, decision planned 2026-12-09); the new
+  column's number (7 is assumed) and, if the 2027 tables insert it mid-way,
+  the meaning of every card column; which card columns it replaces (1 and 3
+  assumed); the 2027 engångsbelopp table for the new column (`tax.one_off`,
+  pending).
+- **Agreement premium rules on the rules page (2026-12-04).** The premium
+  rules NONOX Avtal points at (`pension.saf_lo`, `pension.itp1`,
+  `insurance.fora.arbetare`, `insurance.fora.tjansteman`;
+  `RuleSet::AGREEMENT_KEYS`, kept equal to `AgreementFileValidator`'s lists
+  by a test) were neither required nor shown under Lön → Regler, so a
+  company could only get a new year's version checked through the
+  installation-wide `payroll:verify-rule`. The list per date now shows them
+  when a version exists for the date; they stay out of `missing()` and the
+  year view, because only runs with such an agreement need them. A rule a
+  payslip needs that exists unchecked but is outside the checklist is named
+  in the run's blockers with a link to the rules page.
