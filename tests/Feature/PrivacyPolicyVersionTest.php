@@ -120,6 +120,15 @@ it('names no operator in the repository: the archived versions and the fallback 
     $this->get(route('legal.terms'))->assertOk()->assertSee('som driftbolaget driftar')->assertDontSee('driftbolaget ()');
 });
 
+it('names the configured operator on the current pages', function () {
+    config(['app.landing.company_name' => 'Exempel Drift AB', 'app.landing.org_number' => '556000-0000', 'app.landing.company_address' => 'Gatan 1, 111 11 Stockholm']);
+
+    $this->get(route('legal.terms'))->assertOk()
+        ->assertSee('som Exempel Drift AB (org.nr 556000-0000) driftar')
+        ->assertSee('Kontakt: Exempel Drift AB, Gatan 1, 111 11 Stockholm');
+    $this->get(route('legal.privacy'))->assertOk()->assertSee('Exempel Drift AB (org.nr 556000-0000) behandlar');
+});
+
 it('dates 1.9 as decided: new customers from the deploy day, existing customers 60 days later', function () {
     expect(LegalPageController::VERSION)->toBe('1.9')
         ->and(LegalPageController::EFFECTIVE_NEW)->toBe('2026-12-05')

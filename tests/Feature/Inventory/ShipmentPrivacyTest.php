@@ -132,7 +132,7 @@ it('counts the seven years from the end of the fiscal year the shipment falls in
     $this->travelTo(CarbonImmutable::parse('2027-09-15 12:00'));
     [, $broken] = e14pShipped($this, '2027-09-10');
 
-    // No fiscal year covers 2029: taken to end in 2030, so kept to the end of 2037.
+    // No fiscal year covers 2029: taken to end in 2031 (an 18-month year can), so kept to the end of 2038.
     $this->travelTo(CarbonImmutable::parse('2029-03-05 12:00'));
     [, $uncovered] = e14pShipped($this, '2029-03-01', "SN-C\nSN-D");
 
@@ -149,11 +149,11 @@ it('counts the seven years from the end of the fiscal year the shipment falls in
     expect($broken->fresh()->ship_to)->toBeNull()
         ->and($broken->fresh()->tracking_number)->toBeNull();
 
-    $this->travelTo(CarbonImmutable::parse('2037-12-31 12:00'));
+    $this->travelTo(CarbonImmutable::parse('2038-12-31 12:00'));
     $this->artisan('inventory:prune-shipments')->assertSuccessful();
     expect($uncovered->fresh()->ship_to)->not->toBeNull();
 
-    $this->travelTo(CarbonImmutable::parse('2038-01-02 12:00'));
+    $this->travelTo(CarbonImmutable::parse('2039-01-02 12:00'));
     $this->artisan('inventory:prune-shipments')->assertSuccessful();
     expect($uncovered->fresh()->ship_to)->toBeNull();
     $this->travelBack();

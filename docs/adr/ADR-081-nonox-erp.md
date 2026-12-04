@@ -545,7 +545,8 @@ is its own ledger, ADR-039), valuation per batch.
   (04:38). A shipped shipment keeps `ship_to`, `carrier` and `tracking_number`
   for seven years after the end of the calendar year in which the fiscal year
   containing `shipped_at` ended (BFL 7 kap. 2 §; without such a fiscal year the
-  year after shipping is taken as its end, so nothing is emptied early;
+  second year after shipping is taken as its end, the latest an 18-month fiscal
+  year can end, so nothing is emptied early;
   addendum 2026-12-04, legal review of 1.9), then they are emptied (packages, lots and serials stay); a cancelled shipment is deleted
   90 days after it was cancelled. `TODO(legal-verify)`: seven years assumes the
   delivery note is räkenskapsinformation. `EraseRegisterEntry::customer`

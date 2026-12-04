@@ -18,7 +18,8 @@ use Illuminate\Support\Collection;
  * in which the fiscal year that contains the shipping date ended (BFL 7 kap.
  * 2 §), then those three fields are emptied; packages, quantities, batches and
  * serial numbers stay. Without a fiscal year that contains the date, the
- * fiscal year is taken to end the year after shipping, so nothing is emptied
+ * fiscal year is taken to end two years after shipping, the latest a fiscal
+ * year of up to 18 months (BFL 3 kap. 3 §) can end, so nothing is emptied
  * early. A cancelled shipment that never left is deleted 90 days after it was
  * cancelled.
  *
@@ -87,7 +88,8 @@ class PruneShipmentsCommand extends Command
 
     /**
      * The calendar year in which the fiscal year containing the shipping date
-     * ended; the shipping year + 1 when the company has no such fiscal year.
+     * ended; the shipping year + 2 (the latest an 18-month fiscal year can end)
+     * when the company has no such fiscal year.
      *
      * @param  Collection<int, FiscalYear>  $fiscalYears
      */
@@ -99,6 +101,6 @@ class PruneShipmentsCommand extends Command
 
         $fiscalYear = $fiscalYears->first(fn (FiscalYear $year): bool => $year->start_date->toDateString() <= $day && $year->end_date->toDateString() >= $day);
 
-        return $fiscalYear instanceof FiscalYear ? $fiscalYear->end_date->year : $shippedAt->year + 1;
+        return $fiscalYear instanceof FiscalYear ? $fiscalYear->end_date->year : $shippedAt->year + 2;
     }
 }
