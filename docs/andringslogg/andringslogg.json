@@ -32,6 +32,14 @@
   ],
   "poster": [
     {
+      "id": "2026-12-04-loneaar-2027-nya-varden",
+      "datum": "2026-12-04T19:00:00+01:00",
+      "rubrik": "Fler värden för löneåret 2027 att kontrollera",
+      "beskrivning": "Under Lön → Regler finns nu inkomstbasbeloppet för 2027, bilförmånens beräkning med statslåneräntan 2,88 procent och Foras premier för 2027 för Avtalspension SAF-LO och försäkringarna, var och en med sin källa. Värdena gäller först när någon i företaget har jämfört dem med källan och markerat dem som kontrollerade. Kostförmån, traktamentets måltidsavdrag, skattetabellerna och ITP 1 väntar fortfarande på att myndigheterna publicerar 2027 års belopp.",
+      "typ": "Förbättrat",
+      "omrade": "Lön"
+    },
+    {
       "id": "2026-11-27-prisuppdatering-tackningsgrad-filter",
       "datum": "2026-11-27T18:40:00+01:00",
       "rubrik": "Prisuppdatering efter täckningsgrad, med filter på leverantör och kundgrupp",

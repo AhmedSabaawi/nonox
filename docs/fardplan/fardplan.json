@@ -60,10 +60,10 @@
     {
       "id": "loneaar-2027",
       "rubrik": "Löneåret 2027",
-      "beskrivning": "Reglerna för 2027 finns redan som data. Varje värde kontrolleras mot källan när Skatteverket och andra myndigheter har publicerat det.",
+      "beskrivning": "Reglerna för 2027 finns redan som data. Varje värde kontrolleras mot källan när Skatteverket och andra myndigheter har publicerat det. Kontrollerat igen 2026-12-04: inkomstbasbeloppet, statslåneräntan för bilförmånen och egenavgifternas räntefördelning samt Foras premier för 2027 finns nu med källa. Kvar att vänta på: Skatteverkets belopp för 2027 (kostförmån, traktamentets måltidsavdrag, gåvor, deklarationsdagar och schablonavdraget för egenavgifter), skattetabellerna med den nya kolumnen för födda 1960, ITP 1 och riksdagens beslut om budgeten.",
       "status": "Pågår",
       "omrade": "Lön",
-      "uppdaterad": "2026-11-02"
+      "uppdaterad": "2026-12-04"
     },
     {
       "id": "peppol-accesspunkt",
