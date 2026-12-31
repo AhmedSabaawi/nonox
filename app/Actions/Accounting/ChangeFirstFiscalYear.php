@@ -54,6 +54,8 @@ class ChangeFirstFiscalYear
         'k3_transition_items',
         'documents',
         'budget_versions',
+        'boardroom_meetings',
+        'stock_valuations',
     ];
 
     public function __construct(private readonly CreateNextFiscalYear $createNextFiscalYear) {}
