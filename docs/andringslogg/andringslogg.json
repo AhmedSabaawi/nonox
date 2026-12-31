@@ -32,6 +32,14 @@
   ],
   "poster": [
     {
+      "id": "2026-12-31-sie-rakenskapsar-moten-lagervarden",
+      "datum": "2026-12-31T14:27:18+01:00",
+      "rubrik": "Första räkenskapsåret kan anpassas till SIE-filen, med fler spärrar",
+      "beskrivning": "Ett tomt första räkenskapsår kan nu anpassas till datumen i SIE-filen när du bekräftar inläsningen, för företag som måste ha kalenderår. Finns det redan ett styrelsemöte, en stämma eller en lagervärdering som hör till året ändras det inte. Det krävs också behörighet att hantera räkenskapsår.",
+      "typ": "Rättat",
+      "omrade": "Bokföring"
+    },
+    {
       "id": "2026-12-06-sie-forsta-rakenskapsar",
       "datum": "2026-12-06T20:10:51+01:00",
       "rubrik": "SIE-filen kan ange ett kortare eller längre första räkenskapsår",
