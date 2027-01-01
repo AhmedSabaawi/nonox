@@ -98,12 +98,6 @@ final class MileageExtras extends DemoExtra
         // The readings of each year of the demo: one year ends where the next begins.
         $readings = app(CloseVehicleYear::class);
 
-        if ($c->start->year === $c->today->year) {
-            $readings->save($c->user, $c->company, $car, $c->today->year, ['start_odometer' => 18_450]);
-
-            return;
-        }
-
         $readings->save($c->user, $c->company, $car, $c->start->year, ['start_odometer' => 18_450, 'end_odometer' => $turnOfYear]);
         $readings->save($c->user, $c->company, $car, $c->today->year, ['start_odometer' => $turnOfYear]);
     }

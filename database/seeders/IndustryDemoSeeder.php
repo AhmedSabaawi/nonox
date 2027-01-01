@@ -19,7 +19,7 @@ use RuntimeException;
 
 /**
  * One demo company per industry page (/branscher), with the bookkeeping of
- * this year, and until November of last year too, up to yesterday: daily reports or customer invoices, supplier
+ * last year and of this year up to yesterday: daily reports or customer invoices, supplier
  * invoices with approval and payment, salaries, VAT returns, employees and,
  * where the industry has one, a staff ledger. The two firm pages get an
  * accounting firm each, linked to its client companies.

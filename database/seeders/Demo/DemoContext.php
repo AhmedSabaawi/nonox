@@ -15,9 +15,10 @@ use RuntimeException;
  * What a DemoExtra gets: the company being built (the current company while
  * it runs), its owner, its entry in DemoIndustries and the dates. $fiscalYear
  * and $start are the demo's first year, which the fixed dates of the extras
- * belong to (date()); $end is yesterday, which may be in the year after
- * (DemoCompanyBuilder::firstYear). During schedule(), on() puts work in the builder's queue, which runs everything
- * in date order so voucher numbers follow the dates.
+ * belong to (date()); $end is yesterday, which is in the year after except
+ * on 1 January (DemoCompanyBuilder::firstYear). During schedule(), on() puts
+ * work in the builder's queue, which runs everything in date order so voucher
+ * numbers follow the dates.
  *
  * @phpstan-import-type Demo from DemoIndustries
  */

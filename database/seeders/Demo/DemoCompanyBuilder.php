@@ -54,11 +54,10 @@ use SplPriorityQueue;
  * is posted by PostVoucher with all its rules; nothing is written to the
  * database directly.
  *
- * The bookkeeping starts on 1 January of this year, or of last year until
- * this year holds everything the extras place on fixed days (firstYear), so
- * a demo made in January has a year behind it and not an empty ledger. This
- * year then follows as a second fiscal year, with the balances of the first
- * one carried forward.
+ * The bookkeeping starts on 1 January of last year (firstYear), so a demo
+ * has at least twelve whole months behind it on any day of the year. This
+ * year follows as a second fiscal year, with the balances of the first one
+ * carried forward.
  *
  * Salaries are booked as one voucher per month from a payroll summary, the
  * way a company with another payroll system books them; the employees are
@@ -74,9 +73,6 @@ final class DemoCompanyBuilder
     private const int EMPLOYER_SHARE = 31;
 
     private const int TAX_SHARE = 28;
-
-    /** The last fixed day (month-day) the extras use: the shop receives a stock transfer (InventoryExtras). */
-    private const string LAST_FIXED_DAY = '11-05';
 
     /** The number of events after which the planner's statistics are refreshed (analyse). */
     private const array ANALYSE_AFTER = [50, 200, 600];
@@ -188,29 +184,25 @@ final class DemoCompanyBuilder
     }
 
     /**
-     * The calendar year a demo made on $today starts in: this year once the
-     * extras' last fixed day has passed, otherwise last year.
+     * The calendar year a demo made on $today starts in: always last year, so
+     * the twelve months before this one are booked whatever the date.
      */
     public static function firstYear(CarbonImmutable $today): int
     {
-        return $today->format('m-d') > self::LAST_FIXED_DAY ? $today->year : $today->year - 1;
+        return $today->year - 1;
     }
 
     /**
      * The fiscal years of the demo, oldest first. CreateCompany has made the
-     * one today is in; a demo that starts last year moves it there and
-     * creates this year after it, through the same Actions as the app.
+     * one today is in; it is moved to last year and this year is created
+     * after it, through the same Actions as the app.
      *
-     * @return non-empty-list<FiscalYear>
+     * @return array{FiscalYear, FiscalYear}
      */
     private function fiscalYears(): array
     {
         $first = FiscalYear::query()->orderBy('start_date')->firstOrFail();
         $year = self::firstYear($this->today);
-
-        if ($first->start_date->year === $year) {
-            return [$first];
-        }
 
         app(ChangeFirstFiscalYear::class)($this->user, $first, "{$year}-01-01", "{$year}-12-31");
 
@@ -218,16 +210,14 @@ final class DemoCompanyBuilder
     }
 
     /**
-     * The last step, when every extra has booked what it books: a demo with a
-     * second fiscal year gets the balances of the first one carried forward,
-     * and then the extras' last().
+     * The last step, when every extra has booked what it books: the balances
+     * of the first fiscal year are carried forward to the second, and then
+     * the extras' last().
      */
     public function finish(DemoContext $context): void
     {
         CurrentCompany::run($context->company, function () use ($context): void {
-            if (FiscalYear::query()->where('start_date', '>', $context->fiscalYear->end_date)->exists()) {
-                app(CarryForwardBalances::class)($context->user, $context->fiscalYear);
-            }
+            app(CarryForwardBalances::class)($context->user, $context->fiscalYear);
 
             foreach (DemoExtra::for($context->slug) as $extra) {
                 $extra->last($context);
