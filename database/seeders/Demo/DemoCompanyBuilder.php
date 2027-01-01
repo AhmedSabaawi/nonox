@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Database\Seeders\Demo;
 
+use App\Actions\Accounting\CarryForwardBalances;
+use App\Actions\Accounting\ChangeFirstFiscalYear;
+use App\Actions\Accounting\CreateNextFiscalYear;
 use App\Actions\Accounting\PostVoucher;
 use App\Actions\Accounting\SaveDraftVoucher;
 use App\Actions\Company\CreateCompany;
@@ -40,15 +43,22 @@ use App\Modules\StaffLedger\StaffLedgerModule;
 use App\Support\Tenancy\CurrentCompany;
 use Carbon\CarbonImmutable;
 use Closure;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use SplPriorityQueue;
 
 /**
  * Builds one demo company (DemoIndustries) through the same Actions as the
- * app: the company, its registers, and the fiscal year up to yesterday as
+ * app: the company, its registers, and the bookkeeping up to yesterday as
  * events in date order, so voucher numbers follow the dates. Every voucher
  * is posted by PostVoucher with all its rules; nothing is written to the
  * database directly.
+ *
+ * The bookkeeping starts on 1 January of this year, or of last year until
+ * this year holds everything the extras place on fixed days (firstYear), so
+ * a demo made in January has a year behind it and not an empty ledger. This
+ * year then follows as a second fiscal year, with the balances of the first
+ * one carried forward.
  *
  * Salaries are booked as one voucher per month from a payroll summary, the
  * way a company with another payroll system books them; the employees are
@@ -64,6 +74,12 @@ final class DemoCompanyBuilder
     private const int EMPLOYER_SHARE = 31;
 
     private const int TAX_SHARE = 28;
+
+    /** The last fixed day (month-day) the extras use: the shop receives a stock transfer (InventoryExtras). */
+    private const string LAST_FIXED_DAY = '11-05';
+
+    /** The number of events after which the planner's statistics are refreshed (analyse). */
+    private const array ANALYSE_AFTER = [50, 200, 600];
 
     private const array SALES_ACCOUNTS = [2500 => [3001, 2611], 1200 => [3002, 2621], 600 => [3003, 2631]];
 
@@ -129,9 +145,9 @@ final class DemoCompanyBuilder
 
             app(SetSupplierApprovalRule::class)($this->user, $this->company, false);
 
-            $fiscalYear = FiscalYear::query()->orderBy('start_date')->firstOrFail();
-            $start = CarbonImmutable::parse($fiscalYear->start_date->toDateString());
-            $end = min(CarbonImmutable::parse($fiscalYear->end_date->toDateString()), $this->today->subDay());
+            $fiscalYears = $this->fiscalYears();
+            $start = CarbonImmutable::parse($fiscalYears[0]->start_date->toDateString());
+            $end = $this->today->subDay();
 
             $this->openingBalance($start, $demo['opening_bank']);
 
@@ -152,7 +168,11 @@ final class DemoCompanyBuilder
             $this->invoices($demo, $customers, $start, $end);
             $this->costs($demo, $start, $end);
             $this->salaries($demo, $start, $end);
-            $this->vat($fiscalYear, $end);
+
+            foreach ($fiscalYears as $fiscalYear) {
+                $this->vat($fiscalYear, $end);
+            }
+
             $this->employees($demo, $start);
 
             $context = $this->context($slug, $demo, $this->user, $this->company, fn (CarbonImmutable $date, int $order, Closure $event) => $this->on($date, $order, $event));
@@ -165,6 +185,54 @@ final class DemoCompanyBuilder
         });
 
         return $this->company;
+    }
+
+    /**
+     * The calendar year a demo made on $today starts in: this year once the
+     * extras' last fixed day has passed, otherwise last year.
+     */
+    public static function firstYear(CarbonImmutable $today): int
+    {
+        return $today->format('m-d') > self::LAST_FIXED_DAY ? $today->year : $today->year - 1;
+    }
+
+    /**
+     * The fiscal years of the demo, oldest first. CreateCompany has made the
+     * one today is in; a demo that starts last year moves it there and
+     * creates this year after it, through the same Actions as the app.
+     *
+     * @return non-empty-list<FiscalYear>
+     */
+    private function fiscalYears(): array
+    {
+        $first = FiscalYear::query()->orderBy('start_date')->firstOrFail();
+        $year = self::firstYear($this->today);
+
+        if ($first->start_date->year === $year) {
+            return [$first];
+        }
+
+        app(ChangeFirstFiscalYear::class)($this->user, $first, "{$year}-01-01", "{$year}-12-31");
+
+        return [$first->refresh(), app(CreateNextFiscalYear::class)($this->user, $this->company)];
+    }
+
+    /**
+     * The last step, when every extra has booked what it books: a demo with a
+     * second fiscal year gets the balances of the first one carried forward,
+     * and then the extras' last().
+     */
+    public function finish(DemoContext $context): void
+    {
+        CurrentCompany::run($context->company, function () use ($context): void {
+            if (FiscalYear::query()->where('start_date', '>', $context->fiscalYear->end_date)->exists()) {
+                app(CarryForwardBalances::class)($context->user, $context->fiscalYear);
+            }
+
+            foreach (DemoExtra::for($context->slug) as $extra) {
+                $extra->last($context);
+            }
+        });
     }
 
     /**
@@ -185,7 +253,7 @@ final class DemoCompanyBuilder
             company: $company,
             fiscalYear: $fiscalYear,
             start: CarbonImmutable::parse($fiscalYear->start_date->toDateString()),
-            end: min(CarbonImmutable::parse($fiscalYear->end_date->toDateString()), $today->subDay()),
+            end: $today->subDay(),
             today: $today,
             warn: $this->warn,
             schedule: $schedule,
@@ -196,6 +264,7 @@ final class DemoCompanyBuilder
     private function run(CarbonImmutable $end): void
     {
         $last = (int) $end->format('Ymd');
+        $done = 0;
 
         while (! $this->events->isEmpty()) {
             /** @var array{data: Closure(): mixed, priority: array{0: int, 1: int, 2: int}} $event */
@@ -211,7 +280,25 @@ final class DemoCompanyBuilder
             } catch (ValidationException $exception) {
                 ($this->warn)('warn', "{$this->company->name}: ".collect($exception->errors())->flatten()->implode(' '));
             }
+
+            if (in_array(++$done, self::ANALYSE_AFTER, true)) {
+                $this->analyse();
+            }
         }
+    }
+
+    /**
+     * Gives PostgreSQL statistics on the rows of this build. A demo is built
+     * in one transaction, often in an empty database, where autovacuum sees
+     * nothing: the planner takes every table to hold one row and reads the
+     * whole company for each lookup, so a build of two fiscal years takes
+     * many minutes. Raw SQL, as the query builder has no ANALYZE. It never
+     * waits for another build (SKIP_LOCKED), and a role that does not own the
+     * tables (ADR-079) only gets a warning.
+     */
+    private function analyse(): void
+    {
+        DB::statement('ANALYZE (SKIP_LOCKED) vouchers, voucher_rows, accounts, fiscal_years');
     }
 
     /** @param  Closure(): mixed  $event  later events of the same day run after lower $order */
